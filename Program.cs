@@ -912,8 +912,10 @@ namespace McDongariLauncher
         private Label _statusLbl;
         private Label _srvHint;
         private Label _verFoot;
-        private Label _linkPatch;
-        private Label _sep1, _linkMods, _sep2, _linkFolder, _sep3, _linkLog;
+        private Panel _patchBanner;
+        private bool _patchBannerHover = false;
+        private bool _patchHasNew = false;
+        private Label _sep2, _linkMods, _linkFolder, _sep3, _linkLog;
         private MinimalPrimaryButton _playBtn;
         private StringBuilder _logHistory = new StringBuilder();
         private bool _isRunning = false;
@@ -1029,8 +1031,21 @@ namespace McDongariLauncher
             sub.MouseDown += DragWindow;
             this.Controls.Add(sub);
 
+            // Prominent clickable Latest Patch Note Banner right below header
+            int y = 120;
+            _patchBanner = new Panel();
+            _patchBanner.Location = new Point(pad, y);
+            _patchBanner.Size = new Size(contentW, 44);
+            _patchBanner.BackColor = Color.Transparent;
+            _patchBanner.Cursor = Cursors.Hand;
+            _patchBanner.MouseEnter += delegate { _patchBannerHover = true; _patchBanner.Invalidate(); };
+            _patchBanner.MouseLeave += delegate { _patchBannerHover = false; _patchBanner.Invalidate(); };
+            _patchBanner.Click += OnShowPatchNotesClick;
+            _patchBanner.Paint += PaintPatchBanner;
+            this.Controls.Add(_patchBanner);
+
             // SHADER section
-            int y = 124;
+            y += 60;
             Label shHead = new Label();
             shHead.Text = "SHADER";
             shHead.Font = new Font("Segoe UI", 8f, FontStyle.Bold);
@@ -1109,29 +1124,22 @@ namespace McDongariLauncher
             this.Controls.Add(_playBtn);
 
             y += 58;
-            // Subtle minimal footer links (positions dynamically reflowed in RefreshManifestDisplay)
-            _linkPatch = CreateFooterLink("패치노트", pad, y);
-            _linkPatch.Click += OnShowPatchNotesClick;
-            this.Controls.Add(_linkPatch);
-
-            _sep1 = CreateFooterSep(pad + 60, y);
-            this.Controls.Add(_sep1);
-
-            _linkMods = CreateFooterLink("모드 안내", pad + 72, y);
+            // Clean minimal footer links (Patch Notes promoted to top banner)
+            _linkMods = CreateFooterLink("모드 안내", pad, y);
             _linkMods.Click += OnShowModsClick;
             this.Controls.Add(_linkMods);
 
-            _sep2 = CreateFooterSep(pad + 132, y);
+            _sep2 = CreateFooterSep(pad + 60, y);
             this.Controls.Add(_sep2);
 
-            _linkFolder = CreateFooterLink("게임 폴더", pad + 144, y);
+            _linkFolder = CreateFooterLink("게임 폴더", pad + 72, y);
             _linkFolder.Click += OnOpenFolderClick;
             this.Controls.Add(_linkFolder);
 
-            _sep3 = CreateFooterSep(pad + 204, y);
+            _sep3 = CreateFooterSep(pad + 132, y);
             this.Controls.Add(_sep3);
 
-            _linkLog = CreateFooterLink("로그", pad + 216, y);
+            _linkLog = CreateFooterLink("로그", pad + 144, y);
             _linkLog.Click += OnShowLogClick;
             this.Controls.Add(_linkLog);
 
@@ -1271,6 +1279,70 @@ namespace McDongariLauncher
             RefreshManifestDisplay(us.lastSyncedVersion);
         }
 
+        private void PaintPatchBanner(object sender, PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+
+            RectangleF rect = new RectangleF(0.5f, 0.5f, _patchBanner.Width - 1.5f, _patchBanner.Height - 1.5f);
+            Color fill = _patchBannerHover ? Color.FromArgb(255, 255, 255) : (_patchHasNew ? Color.FromArgb(252, 253, 251) : Color.FromArgb(255, 255, 255));
+            Color border = _patchBannerHover
+                ? Color.FromArgb(28, 27, 25)
+                : (_patchHasNew ? Color.FromArgb(146, 178, 148) : Color.FromArgb(224, 221, 213));
+
+            using (GraphicsPath gp = Gfx.RoundedRect(rect, 10f))
+            {
+                using (SolidBrush br = new SolidBrush(fill)) g.FillPath(br, gp);
+                using (Pen pen = new Pen(border, _patchHasNew ? 1.25f : 1f)) g.DrawPath(pen, gp);
+            }
+
+            // Left badge pill: NEW v1.3.0 (olive) or v1.3.0 (matte ink)
+            string badgeTxt = _patchHasNew ? ("NEW v" + _manifest.packVersion) : ("v" + _manifest.packVersion);
+            Font bf = new Font("Segoe UI", 7.6f, FontStyle.Bold);
+            SizeF bSz = g.MeasureString(badgeTxt, bf);
+            float bw = bSz.Width + 12f;
+            float bh = 21f;
+            float bx = 11f;
+            float by = (_patchBanner.Height - bh) / 2f;
+            Color badgeBg = _patchHasNew ? Color.FromArgb(77, 124, 82) : Color.FromArgb(28, 27, 25);
+            using (GraphicsPath bp = Gfx.RoundedRect(new RectangleF(bx, by, bw, bh), 6f))
+            using (SolidBrush br = new SolidBrush(badgeBg))
+                g.FillPath(br, bp);
+            using (SolidBrush tb = new SolidBrush(Color.FromArgb(250, 249, 245)))
+                g.DrawString(badgeTxt, bf, tb, bx + (bw - bSz.Width) / 2f, by + (bh - bSz.Height) / 2f);
+            bf.Dispose();
+
+            // Right label: 패치노트 ›
+            string rightTxt = "패치노트 ›";
+            Font rf = new Font("맑은 고딕", 8.1f, FontStyle.Bold);
+            SizeF rSz = g.MeasureString(rightTxt, rf);
+            float rx = _patchBanner.Width - rSz.Width - 12f;
+            using (SolidBrush rb = new SolidBrush(_patchBannerHover ? TextPrimary : Color.FromArgb(108, 104, 96)))
+                g.DrawString(rightTxt, rf, rb, rx, (_patchBanner.Height - rSz.Height) / 2f);
+            rf.Dispose();
+
+            // Center title of latest patch note (clipped with ellipsis cleanly)
+            string latestTitle = "최신 변경사항 확인하기";
+            if (_manifest.patchNotes != null && _manifest.patchNotes.Count > 0 && !string.IsNullOrEmpty(_manifest.patchNotes[0].title))
+                latestTitle = _manifest.patchNotes[0].title;
+
+            float tx = bx + bw + 9f;
+            float tw = rx - tx - 8f;
+            if (tw > 40f)
+            {
+                using (Font tf = new Font("맑은 고딕", 8.6f, FontStyle.Bold))
+                using (SolidBrush tb = new SolidBrush(TextPrimary))
+                {
+                    StringFormat sf = new StringFormat();
+                    sf.Trimming = StringTrimming.EllipsisCharacter;
+                    sf.FormatFlags = StringFormatFlags.NoWrap;
+                    sf.LineAlignment = StringAlignment.Center;
+                    g.DrawString(latestTitle, tf, tb, new RectangleF(tx, 0, tw, _patchBanner.Height), sf);
+                }
+            }
+        }
+
         private void RefreshManifestDisplay(string lastSyncedVer)
         {
             if (this.InvokeRequired)
@@ -1286,28 +1358,24 @@ namespace McDongariLauncher
             _srvHint.Text = "● " + _manifest.serverAddress;
             _srvHint.Location = new Point(w - pad - TextRenderer.MeasureText(_srvHint.Text, _srvHint.Font).Width + 4, _srvHint.Location.Y);
 
-            bool hasNew = !string.Equals(lastSyncedVer, _manifest.packVersion, StringComparison.OrdinalIgnoreCase);
-            if (hasNew)
+            _patchHasNew = !string.Equals(lastSyncedVer, _manifest.packVersion, StringComparison.OrdinalIgnoreCase);
+            _patchBanner.Invalidate();
+
+            if (_patchHasNew)
             {
-                _linkPatch.Text = "● 패치노트";
-                _linkPatch.ForeColor = Color.FromArgb(77, 124, 82);
-                _linkPatch.Font = new Font("맑은 고딕", 8.3f, FontStyle.Bold);
                 _statusLbl.Text = string.Format("새 버전 v{0} 업데이트 가능 · 모드 {1} · 셰이더 {2}",
                     _manifest.packVersion, _manifest.mods.Count, _manifest.shaders.Count);
             }
             else
             {
-                _linkPatch.Text = "패치노트";
-                _linkPatch.ForeColor = TextMuted;
-                _linkPatch.Font = new Font("맑은 고딕", 8.3f, FontStyle.Regular);
                 _statusLbl.Text = string.Format("최신 상태 (v{0}) · 모드 {1} · 리소스팩 {2} · 셰이더 {3}",
                     _manifest.packVersion, _manifest.mods.Count, _manifest.resourcePacks.Count, _manifest.shaders.Count);
             }
 
-            // Reflow footer links dynamically so nothing ever overlaps
+            // Reflow footer links cleanly
             int fx = pad;
-            int fy = _linkPatch.Location.Y;
-            Label[] footItems = new Label[] { _linkPatch, _sep1, _linkMods, _sep2, _linkFolder, _sep3, _linkLog };
+            int fy = _linkMods.Location.Y;
+            Label[] footItems = new Label[] { _linkMods, _sep2, _linkFolder, _sep3, _linkLog };
             foreach (Label fl in footItems)
             {
                 fl.Location = new Point(fx, fy);
