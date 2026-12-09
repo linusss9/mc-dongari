@@ -915,7 +915,9 @@ namespace McDongariLauncher
         private Panel _patchBanner;
         private bool _patchBannerHover = false;
         private bool _patchHasNew = false;
-        private Label _sep2, _linkMods, _linkFolder, _sep3, _linkLog;
+        private Panel _guideBanner;
+        private bool _guideBannerHover = false;
+        private Label _linkFolder, _sep3, _linkLog;
         private MinimalPrimaryButton _playBtn;
         private StringBuilder _logHistory = new StringBuilder();
         private bool _isRunning = false;
@@ -1032,10 +1034,10 @@ namespace McDongariLauncher
             this.Controls.Add(sub);
 
             // Prominent clickable Latest Patch Note Banner right below header
-            int y = 120;
+            int y = 118;
             _patchBanner = new Panel();
             _patchBanner.Location = new Point(pad, y);
-            _patchBanner.Size = new Size(contentW, 44);
+            _patchBanner.Size = new Size(contentW, 42);
             _patchBanner.BackColor = Color.Transparent;
             _patchBanner.Cursor = Cursors.Hand;
             _patchBanner.MouseEnter += delegate { _patchBannerHover = true; _patchBanner.Invalidate(); };
@@ -1044,8 +1046,21 @@ namespace McDongariLauncher
             _patchBanner.Paint += PaintPatchBanner;
             this.Controls.Add(_patchBanner);
 
+            // Prominent clickable Mods & Usage Guide Banner right below Patch Banner
+            y += 50;
+            _guideBanner = new Panel();
+            _guideBanner.Location = new Point(pad, y);
+            _guideBanner.Size = new Size(contentW, 42);
+            _guideBanner.BackColor = Color.Transparent;
+            _guideBanner.Cursor = Cursors.Hand;
+            _guideBanner.MouseEnter += delegate { _guideBannerHover = true; _guideBanner.Invalidate(); };
+            _guideBanner.MouseLeave += delegate { _guideBannerHover = false; _guideBanner.Invalidate(); };
+            _guideBanner.Click += OnShowModsClick;
+            _guideBanner.Paint += PaintGuideBanner;
+            this.Controls.Add(_guideBanner);
+
             // SHADER section
-            y += 60;
+            y += 56;
             Label shHead = new Label();
             shHead.Text = "SHADER";
             shHead.Font = new Font("Segoe UI", 8f, FontStyle.Bold);
@@ -1076,11 +1091,11 @@ namespace McDongariLauncher
                         tag = si.label.Substring(openParen + 1).TrimEnd(')').Trim();
                     }
                     AddShaderTile(si.id, mainTitle, tag, pad, y, contentW);
-                    y += 44;
+                    y += 42;
                 }
             }
             AddShaderTile("off", "셰이더 사용 안 함", "최고 프레임", pad, y, contentW);
-            y += 54;
+            y += 50;
 
             // MEMORY section (inline sleek segmented control)
             Label memHead = new Label();
@@ -1123,23 +1138,16 @@ namespace McDongariLauncher
             _playBtn.Click += OnPlayClick;
             this.Controls.Add(_playBtn);
 
-            y += 58;
-            // Clean minimal footer links (Patch Notes promoted to top banner)
-            _linkMods = CreateFooterLink("모드 안내", pad, y);
-            _linkMods.Click += OnShowModsClick;
-            this.Controls.Add(_linkMods);
-
-            _sep2 = CreateFooterSep(pad + 60, y);
-            this.Controls.Add(_sep2);
-
-            _linkFolder = CreateFooterLink("게임 폴더", pad + 72, y);
+            y += 56;
+            // Clean minimal footer links (both Patch Notes and Mods Guide promoted to top banners)
+            _linkFolder = CreateFooterLink("게임 폴더", pad, y);
             _linkFolder.Click += OnOpenFolderClick;
             this.Controls.Add(_linkFolder);
 
-            _sep3 = CreateFooterSep(pad + 132, y);
+            _sep3 = CreateFooterSep(pad + 60, y);
             this.Controls.Add(_sep3);
 
-            _linkLog = CreateFooterLink("로그", pad + 144, y);
+            _linkLog = CreateFooterLink("실행 로그", pad + 72, y);
             _linkLog.Click += OnShowLogClick;
             this.Controls.Add(_linkLog);
 
@@ -1205,7 +1213,7 @@ namespace McDongariLauncher
             tile.TitleText = title;
             tile.TagText = tag;
             tile.Location = new Point(x, y);
-            tile.Size = new Size(width, 38);
+            tile.Size = new Size(width, 36);
             tile.Click += delegate { SelectShader(id); };
             this.Controls.Add(tile);
             _tiles.Add(tile);
@@ -1343,6 +1351,67 @@ namespace McDongariLauncher
             }
         }
 
+        private void PaintGuideBanner(object sender, PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+
+            RectangleF rect = new RectangleF(0.5f, 0.5f, _guideBanner.Width - 1.5f, _guideBanner.Height - 1.5f);
+            Color fill = _guideBannerHover ? Color.FromArgb(255, 255, 255) : Color.FromArgb(251, 250, 247);
+            Color border = _guideBannerHover ? Color.FromArgb(28, 27, 25) : Color.FromArgb(224, 221, 213);
+
+            using (GraphicsPath gp = Gfx.RoundedRect(rect, 10f))
+            {
+                using (SolidBrush br = new SolidBrush(fill)) g.FillPath(br, gp);
+                using (Pen pen = new Pen(border, 1f)) g.DrawPath(pen, gp);
+            }
+
+            // Left warm sand pill badge: 가이드
+            string badgeTxt = "가이드";
+            Font bf = new Font("맑은 고딕", 7.6f, FontStyle.Bold);
+            SizeF bSz = g.MeasureString(badgeTxt, bf);
+            float bw = bSz.Width + 12f;
+            float bh = 21f;
+            float bx = 11f;
+            float by = (_guideBanner.Height - bh) / 2f;
+            using (GraphicsPath bp = Gfx.RoundedRect(new RectangleF(bx, by, bw, bh), 6f))
+            using (SolidBrush br = new SolidBrush(Color.FromArgb(238, 232, 220)))
+                g.FillPath(br, bp);
+            using (SolidBrush tb = new SolidBrush(Color.FromArgb(118, 86, 44)))
+                g.DrawString(badgeTxt, bf, tb, bx + (bw - bSz.Width) / 2f, by + (bh - bSz.Height) / 2f);
+            bf.Dispose();
+
+            // Right label: 사용법 ›
+            string rightTxt = "사용법 ›";
+            Font rf = new Font("맑은 고딕", 8.1f, FontStyle.Bold);
+            SizeF rSz = g.MeasureString(rightTxt, rf);
+            float rx = _guideBanner.Width - rSz.Width - 12f;
+            using (SolidBrush rb = new SolidBrush(_guideBannerHover ? TextPrimary : Color.FromArgb(108, 104, 96)))
+                g.DrawString(rightTxt, rf, rb, rx, (_guideBanner.Height - rSz.Height) / 2f);
+            rf.Dispose();
+
+            // Count featured mods
+            int featured = 0;
+            if (_manifest.mods != null)
+            {
+                foreach (FileItem fi in _manifest.mods)
+                    if (!string.IsNullOrEmpty(fi.category) && fi.category != "기반 라이브러리") featured++;
+            }
+            string titleTxt = string.Format("모드 {0}종 안내 · 단축키 · 공략", featured > 0 ? featured : _manifest.mods.Count);
+            float tx = bx + bw + 9f;
+            float tw = rx - tx - 8f;
+            using (Font tf = new Font("맑은 고딕", 8.6f, FontStyle.Bold))
+            using (SolidBrush tb = new SolidBrush(TextPrimary))
+            {
+                StringFormat sf = new StringFormat();
+                sf.Trimming = StringTrimming.EllipsisCharacter;
+                sf.FormatFlags = StringFormatFlags.NoWrap;
+                sf.LineAlignment = StringAlignment.Center;
+                g.DrawString(titleTxt, tf, tb, new RectangleF(tx, 0, tw, _guideBanner.Height), sf);
+            }
+        }
+
         private void RefreshManifestDisplay(string lastSyncedVer)
         {
             if (this.InvokeRequired)
@@ -1360,6 +1429,7 @@ namespace McDongariLauncher
 
             _patchHasNew = !string.Equals(lastSyncedVer, _manifest.packVersion, StringComparison.OrdinalIgnoreCase);
             _patchBanner.Invalidate();
+            _guideBanner.Invalidate();
 
             if (_patchHasNew)
             {
@@ -1374,8 +1444,8 @@ namespace McDongariLauncher
 
             // Reflow footer links cleanly
             int fx = pad;
-            int fy = _linkMods.Location.Y;
-            Label[] footItems = new Label[] { _linkMods, _sep2, _linkFolder, _sep3, _linkLog };
+            int fy = _linkFolder.Location.Y;
+            Label[] footItems = new Label[] { _linkFolder, _sep3, _linkLog };
             foreach (Label fl in footItems)
             {
                 fl.Location = new Point(fx, fy);
@@ -1667,10 +1737,10 @@ namespace McDongariLauncher
             int pad = 24;
             int contentW = 580 - pad * 2;
 
-            // Search box wrapper (rounded white card)
+            // Search box wrapper (rounded white card with placeholder & clear button)
             Panel searchWrap = CreateRoundedCard(contentW, 84);
             searchWrap.Location = new Point(pad, 84);
-            searchWrap.Size = new Size(contentW, 36);
+            searchWrap.Size = new Size(contentW, 38);
             dlg.Controls.Add(searchWrap);
 
             Label searchIcon = new Label();
@@ -1678,7 +1748,7 @@ namespace McDongariLauncher
             searchIcon.Font = new Font("맑은 고딕", 8f, FontStyle.Bold);
             searchIcon.ForeColor = TextMuted;
             searchIcon.BackColor = Color.White;
-            searchIcon.Location = new Point(12, 10);
+            searchIcon.Location = new Point(14, 11);
             searchIcon.AutoSize = true;
             searchWrap.Controls.Add(searchIcon);
 
@@ -1687,21 +1757,48 @@ namespace McDongariLauncher
             searchBox.BackColor = Color.White;
             searchBox.ForeColor = TextPrimary;
             searchBox.Font = new Font("맑은 고딕", 9f);
-            searchBox.Location = new Point(48, 9);
-            searchBox.Size = new Size(contentW - 64, 20);
+            searchBox.Location = new Point(50, 10);
+            searchBox.Size = new Size(contentW - 84, 20);
             searchWrap.Controls.Add(searchBox);
+
+            Label placeholderLbl = new Label();
+            placeholderLbl.Text = "모드 이름, 단축키, 키워드 검색 (예: 낚시, 힐러, 지도, 경비병)";
+            placeholderLbl.Font = new Font("맑은 고딕", 8.5f);
+            placeholderLbl.ForeColor = Color.FromArgb(172, 168, 159);
+            placeholderLbl.BackColor = Color.White;
+            placeholderLbl.Location = new Point(50, 10);
+            placeholderLbl.AutoSize = true;
+            placeholderLbl.Cursor = Cursors.IBeam;
+            placeholderLbl.Click += delegate { searchBox.Focus(); };
+            searchWrap.Controls.Add(placeholderLbl);
+            placeholderLbl.BringToFront();
+
+            Label clearSearch = new Label();
+            clearSearch.Text = "×";
+            clearSearch.Font = new Font("Segoe UI", 11f);
+            clearSearch.ForeColor = TextMuted;
+            clearSearch.BackColor = Color.White;
+            clearSearch.Location = new Point(contentW - 28, 7);
+            clearSearch.Size = new Size(22, 24);
+            clearSearch.TextAlign = ContentAlignment.MiddleCenter;
+            clearSearch.Cursor = Cursors.Hand;
+            clearSearch.Visible = false;
+            clearSearch.Click += delegate { searchBox.Text = ""; searchBox.Focus(); };
+            clearSearch.MouseEnter += delegate { clearSearch.ForeColor = TextPrimary; };
+            clearSearch.MouseLeave += delegate { clearSearch.ForeColor = TextMuted; };
+            searchWrap.Controls.Add(clearSearch);
 
             // Category Filter Pill Row
             FlowLayoutPanel chipBar = new FlowLayoutPanel();
-            chipBar.Location = new Point(pad, 128);
+            chipBar.Location = new Point(pad, 130);
             chipBar.Size = new Size(contentW, 32);
             chipBar.BackColor = BgCanvas;
             chipBar.WrapContents = false;
             chipBar.Padding = new Padding(0);
             dlg.Controls.Add(chipBar);
 
-            scroll.Location = new Point(pad, 168);
-            scroll.Size = new Size(contentW, 620 - 188);
+            scroll.Location = new Point(pad, 170);
+            scroll.Size = new Size(contentW, 620 - 190);
 
             string activeCategory = "전체";
             List<Panel> chipPanels = new List<Panel>();
@@ -1779,10 +1876,25 @@ namespace McDongariLauncher
                         nameLbl.ForeColor = TextPrimary;
                         nameLbl.BackColor = Color.Transparent;
                         nameLbl.Location = new Point(10, 7);
-                        nameLbl.MaximumSize = new Size(cardW - 56, 0);
+                        nameLbl.MaximumSize = new Size(cardW - 140, 0);
                         nameLbl.AutoSize = true;
                         nameLbl.Cursor = Cursors.Hand;
                         row.Controls.Add(nameLbl);
+
+                        // Optional inline compact key preview badge next to mod name
+                        Panel miniKey = null;
+                        if (fi.keys != null && fi.keys.Count > 0)
+                        {
+                            string firstKey = fi.keys[0];
+                            int bar = firstKey.IndexOf('|');
+                            if (bar > 0) firstKey = firstKey.Substring(0, bar).Trim();
+                            if (firstKey.Length <= 16 && firstKey != "자동 적용")
+                            {
+                                miniKey = CreateMiniKeyPreview(firstKey, 10 + nameLbl.PreferredWidth + 8, 7);
+                                miniKey.Cursor = Cursors.Hand;
+                                row.Controls.Add(miniKey);
+                            }
+                        }
 
                         int ry = 7 + nameLbl.PreferredHeight + 2;
                         Label descLbl = null;
@@ -1840,6 +1952,7 @@ namespace McDongariLauncher
                         nameLbl.Click += openDetail; nameLbl.MouseEnter += onEnter; nameLbl.MouseLeave += onLeave;
                         chev.Click += openDetail; chev.MouseEnter += onEnter; chev.MouseLeave += onLeave;
                         if (descLbl != null) { descLbl.Click += openDetail; descLbl.MouseEnter += onEnter; descLbl.MouseLeave += onLeave; }
+                        if (miniKey != null) { miniKey.Click += openDetail; miniKey.MouseEnter += onEnter; miniKey.MouseLeave += onLeave; }
 
                         card.Controls.Add(row);
                         cy += row.Height + 4;
@@ -1925,9 +2038,43 @@ namespace McDongariLauncher
                 chipBar.Controls.Add(chip);
             }
 
-            searchBox.TextChanged += delegate { renderList(); };
+            searchBox.TextChanged += delegate
+            {
+                bool hasTxt = !string.IsNullOrEmpty(searchBox.Text);
+                placeholderLbl.Visible = !hasTxt;
+                clearSearch.Visible = hasTxt;
+                renderList();
+            };
             renderList();
             return dlg;
+        }
+
+        private Panel CreateMiniKeyPreview(string keyText, int x, int y)
+        {
+            Font f = new Font("맑은 고딕", 7.2f, FontStyle.Bold);
+            Size measured = TextRenderer.MeasureText(keyText, f);
+            Panel p = new Panel();
+            p.Location = new Point(x, y);
+            p.Size = new Size(measured.Width + 10, 18);
+            p.BackColor = Color.Transparent;
+            p.Paint += delegate(object s, PaintEventArgs pe)
+            {
+                Graphics g = pe.Graphics;
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+                RectangleF r = new RectangleF(0.5f, 0.5f, p.Width - 1.5f, p.Height - 1.5f);
+                using (GraphicsPath gp = Gfx.RoundedRect(r, 4.5f))
+                {
+                    using (SolidBrush br = new SolidBrush(Color.FromArgb(244, 242, 236))) g.FillPath(br, gp);
+                    using (Pen pen = new Pen(Color.FromArgb(222, 218, 210), 1f)) g.DrawPath(pen, gp);
+                }
+                using (SolidBrush tb = new SolidBrush(Color.FromArgb(88, 84, 76)))
+                {
+                    SizeF sz = g.MeasureString(keyText, f);
+                    g.DrawString(keyText, f, tb, (p.Width - sz.Width) / 2f, (p.Height - sz.Height) / 2f);
+                }
+            };
+            return p;
         }
 
         public Form CreateModDetailForm(FileItem fi)
@@ -1946,6 +2093,8 @@ namespace McDongariLauncher
             dlg.BackColor = BgCanvas;
             dlg.ForeColor = TextPrimary;
             dlg.Font = new Font("맑은 고딕", 9f);
+            dlg.KeyPreview = true;
+            dlg.KeyDown += delegate(object s, KeyEventArgs ke) { if (ke.KeyCode == Keys.Escape) dlg.Close(); };
             dlg.KeyPreview = true;
             dlg.KeyDown += delegate(object s, KeyEventArgs ke) { if (ke.KeyCode == Keys.Escape) dlg.Close(); };
 
@@ -2271,6 +2420,8 @@ namespace McDongariLauncher
             dlg.BackColor = BgCanvas;
             dlg.ForeColor = TextPrimary;
             dlg.Font = new Font("맑은 고딕", 9f);
+            dlg.KeyPreview = true;
+            dlg.KeyDown += delegate(object s, KeyEventArgs ke) { if (ke.KeyCode == Keys.Escape) dlg.Close(); };
 
             dlg.HandleCreated += delegate
             {
@@ -2321,6 +2472,7 @@ namespace McDongariLauncher
             scroll.AutoScroll = true;
             dlg.Controls.Add(scroll);
             dlg.Tag = scroll;
+            dlg.Shown += delegate { scroll.Focus(); };
             return dlg;
         }
 
