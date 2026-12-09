@@ -25,6 +25,8 @@ namespace McDongariLauncher
         public string category { get; set; }
         public string name { get; set; }
         public string desc { get; set; }
+        public List<string> keys { get; set; }
+        public List<string> guide { get; set; }
     }
 
     internal class PatchNoteEntry
@@ -1589,8 +1591,7 @@ namespace McDongariLauncher
             }
 
             Form dlg = CreateBaseSheet("모드 안내",
-                string.Format("주요 모드 {0}개 · 리소스팩 {1}개 · 셰이더 {2}개 · 기반 라이브러리 {3}개",
-                    featuredCount, _manifest.resourcePacks.Count, _manifest.shaders.Count, libCount),
+                string.Format("주요 모드 {0}개 · 항목을 클릭하면 단축키와 간단 사용법을 볼 수 있습니다", featuredCount),
                 580, 620);
             Panel scroll = (Panel)dlg.Tag;
 
@@ -1692,34 +1693,88 @@ namespace McDongariLauncher
                             sep.Size = new Size(cardW - 32, 1);
                             sep.BackColor = Color.FromArgb(242, 240, 234);
                             card.Controls.Add(sep);
-                            cy += 9;
+                            cy += 4;
                         }
+
+                        // Clickable hoverable mod row
+                        Panel row = new Panel();
+                        row.Location = new Point(8, cy);
+                        row.Size = new Size(cardW - 16, 48);
+                        row.BackColor = Color.Transparent;
+                        row.Cursor = Cursors.Hand;
+                        bool rowHover = false;
 
                         Label nameLbl = new Label();
                         nameLbl.UseMnemonic = false;
                         nameLbl.Text = !string.IsNullOrEmpty(fi.name) ? fi.name : fi.file;
                         nameLbl.Font = new Font("맑은 고딕", 9.1f, FontStyle.Bold);
                         nameLbl.ForeColor = TextPrimary;
-                        nameLbl.Location = new Point(16, cy);
-                        nameLbl.MaximumSize = new Size(cardW - 32, 0);
+                        nameLbl.BackColor = Color.Transparent;
+                        nameLbl.Location = new Point(10, 7);
+                        nameLbl.MaximumSize = new Size(cardW - 56, 0);
                         nameLbl.AutoSize = true;
-                        card.Controls.Add(nameLbl);
-                        cy += nameLbl.PreferredHeight + 2;
+                        nameLbl.Cursor = Cursors.Hand;
+                        row.Controls.Add(nameLbl);
 
+                        int ry = 7 + nameLbl.PreferredHeight + 2;
+                        Label descLbl = null;
                         if (!string.IsNullOrEmpty(fi.desc))
                         {
-                            Label descLbl = new Label();
+                            descLbl = new Label();
                             descLbl.UseMnemonic = false;
                             descLbl.Text = fi.desc;
-                            descLbl.Font = new Font("맑은 고딕", 8.3f);
+                            descLbl.Font = new Font("맑은 고딕", 8.2f);
                             descLbl.ForeColor = Color.FromArgb(108, 104, 96);
-                            descLbl.Location = new Point(16, cy);
-                            descLbl.MaximumSize = new Size(cardW - 32, 0);
+                            descLbl.BackColor = Color.Transparent;
+                            descLbl.Location = new Point(10, ry);
+                            descLbl.MaximumSize = new Size(cardW - 56, 0);
                             descLbl.AutoSize = true;
-                            card.Controls.Add(descLbl);
-                            cy += descLbl.PreferredHeight + 9;
+                            descLbl.Cursor = Cursors.Hand;
+                            row.Controls.Add(descLbl);
+                            ry += descLbl.PreferredHeight + 7;
                         }
-                        else cy += 6;
+                        else ry += 6;
+
+                        row.Height = ry;
+
+                        Label chev = new Label();
+                        chev.Text = "›";
+                        chev.Font = new Font("Segoe UI", 13f, FontStyle.Regular);
+                        chev.ForeColor = Color.FromArgb(182, 178, 169);
+                        chev.BackColor = Color.Transparent;
+                        chev.AutoSize = true;
+                        chev.Location = new Point(row.Width - 22, (row.Height - 24) / 2);
+                        chev.Cursor = Cursors.Hand;
+                        row.Controls.Add(chev);
+
+                        row.Paint += delegate(object s, PaintEventArgs pe)
+                        {
+                            if (rowHover)
+                            {
+                                pe.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                                RectangleF rr = new RectangleF(0, 0, row.Width - 1f, row.Height - 1f);
+                                using (GraphicsPath gp = Gfx.RoundedRect(rr, 7f))
+                                using (SolidBrush br = new SolidBrush(Color.FromArgb(247, 245, 240)))
+                                    pe.Graphics.FillPath(br, gp);
+                            }
+                        };
+
+                        FileItem capturedMod = fi;
+                        EventHandler openDetail = delegate
+                        {
+                            Form detail = CreateModDetailForm(capturedMod);
+                            detail.ShowDialog(dlg);
+                        };
+                        EventHandler onEnter = delegate { rowHover = true; chev.ForeColor = TextPrimary; row.Invalidate(); };
+                        EventHandler onLeave = delegate { rowHover = false; chev.ForeColor = Color.FromArgb(182, 178, 169); row.Invalidate(); };
+
+                        row.Click += openDetail; row.MouseEnter += onEnter; row.MouseLeave += onLeave;
+                        nameLbl.Click += openDetail; nameLbl.MouseEnter += onEnter; nameLbl.MouseLeave += onLeave;
+                        chev.Click += openDetail; chev.MouseEnter += onEnter; chev.MouseLeave += onLeave;
+                        if (descLbl != null) { descLbl.Click += openDetail; descLbl.MouseEnter += onEnter; descLbl.MouseLeave += onLeave; }
+
+                        card.Controls.Add(row);
+                        cy += row.Height + 4;
                     }
 
                     card.Height = cy + 6;
@@ -1805,6 +1860,286 @@ namespace McDongariLauncher
             searchBox.TextChanged += delegate { renderList(); };
             renderList();
             return dlg;
+        }
+
+        public Form CreateModDetailForm(FileItem fi)
+        {
+            int w = 480;
+            int pad = 24;
+            int cardW = w - pad * 2;
+            string modName = !string.IsNullOrEmpty(fi.name) ? fi.name : fi.file;
+            string modCat = !string.IsNullOrEmpty(fi.category) ? fi.category : "모드";
+
+            Form dlg = new Form();
+            dlg.Text = modName;
+            dlg.AutoScaleMode = AutoScaleMode.None;
+            dlg.FormBorderStyle = FormBorderStyle.None;
+            dlg.StartPosition = FormStartPosition.CenterParent;
+            dlg.BackColor = BgCanvas;
+            dlg.ForeColor = TextPrimary;
+            dlg.Font = new Font("맑은 고딕", 9f);
+            dlg.KeyPreview = true;
+            dlg.KeyDown += delegate(object s, KeyEventArgs ke) { if (ke.KeyCode == Keys.Escape) dlg.Close(); };
+
+            dlg.HandleCreated += delegate
+            {
+                try
+                {
+                    int pref = 2; DwmSetWindowAttribute(dlg.Handle, 33, ref pref, sizeof(int));
+                    int dark = 0; DwmSetWindowAttribute(dlg.Handle, 20, ref dark, sizeof(int));
+                }
+                catch { }
+            };
+            dlg.Paint += delegate(object s, PaintEventArgs pe)
+            {
+                using (Pen p = new Pen(BorderSubtle, 1f)) pe.Graphics.DrawRectangle(p, 0, 0, dlg.Width - 1, dlg.Height - 1);
+            };
+            MouseEventHandler drag = delegate(object s, MouseEventArgs me)
+            {
+                if (me.Button == MouseButtons.Left) { ReleaseCapture(); SendMessage(dlg.Handle, 0xA1, 0x2, 0); }
+            };
+            dlg.MouseDown += drag;
+
+            // Close button
+            Label xBtn = CreateWinBtn("×", w - 40, 14);
+            xBtn.Click += delegate { dlg.Close(); };
+            dlg.Controls.Add(xBtn);
+
+            // Header: Category Pill + Mod Name + 1-line summary
+            int y = 22;
+            Color cBg, cFg;
+            GetCategoryColors(modCat, out cBg, out cFg);
+            Panel catBadge = CreatePillBadge(modCat, cBg, cFg, pad, y);
+            dlg.Controls.Add(catBadge);
+            y += 28;
+
+            Label titleLbl = new Label();
+            titleLbl.UseMnemonic = false;
+            titleLbl.Text = modName;
+            titleLbl.Font = new Font("맑은 고딕", 14f, FontStyle.Bold);
+            titleLbl.ForeColor = TextPrimary;
+            titleLbl.Location = new Point(pad, y);
+            titleLbl.MaximumSize = new Size(cardW - 10, 0);
+            titleLbl.AutoSize = true;
+            titleLbl.MouseDown += drag;
+            dlg.Controls.Add(titleLbl);
+            y += titleLbl.PreferredHeight + 5;
+
+            if (!string.IsNullOrEmpty(fi.desc))
+            {
+                Label descLbl = new Label();
+                descLbl.UseMnemonic = false;
+                descLbl.Text = fi.desc;
+                descLbl.Font = new Font("맑은 고딕", 8.6f);
+                descLbl.ForeColor = TextMuted;
+                descLbl.Location = new Point(pad, y);
+                descLbl.MaximumSize = new Size(cardW, 0);
+                descLbl.AutoSize = true;
+                descLbl.MouseDown += drag;
+                dlg.Controls.Add(descLbl);
+                y += descLbl.PreferredHeight + 16;
+            }
+            else y += 12;
+
+            // KEYS Card
+            if (fi.keys != null && fi.keys.Count > 0)
+            {
+                Panel keyCard = CreateRoundedCard(cardW, y);
+                keyCard.Location = new Point(pad, y);
+                int cy = 14;
+
+                Label kHead = new Label();
+                kHead.Text = "단축키 · 조작";
+                kHead.Font = new Font("맑은 고딕", 8.5f, FontStyle.Bold);
+                kHead.ForeColor = TextMuted;
+                kHead.Location = new Point(16, cy);
+                kHead.AutoSize = true;
+                keyCard.Controls.Add(kHead);
+                cy += 24;
+
+                foreach (string entry in fi.keys)
+                {
+                    string keyName = entry;
+                    string keyDesc = "";
+                    int bar = entry.IndexOf('|');
+                    if (bar > 0)
+                    {
+                        keyName = entry.Substring(0, bar).Trim();
+                        keyDesc = entry.Substring(bar + 1).Trim();
+                    }
+
+                    Panel cap = CreateKeycapBadge(keyName, 16, cy);
+                    keyCard.Controls.Add(cap);
+
+                    if (!string.IsNullOrEmpty(keyDesc))
+                    {
+                        Label kd = new Label();
+                        kd.UseMnemonic = false;
+                        kd.Text = keyDesc;
+                        kd.Font = new Font("맑은 고딕", 8.5f);
+                        kd.ForeColor = Color.FromArgb(62, 60, 56);
+                        int kx = 16 + cap.Width + 10;
+                        if (kx > cardW - 110)
+                        {
+                            // Long command keycap: place description neatly below
+                            kd.Location = new Point(18, cy + cap.Height + 4);
+                            kd.MaximumSize = new Size(cardW - 36, 0);
+                            kd.AutoSize = true;
+                            keyCard.Controls.Add(kd);
+                            cy += cap.Height + kd.PreferredHeight + 12;
+                        }
+                        else
+                        {
+                            kd.Location = new Point(kx, cy + 3);
+                            kd.MaximumSize = new Size(cardW - kx - 16, 0);
+                            kd.AutoSize = true;
+                            keyCard.Controls.Add(kd);
+                            cy += Math.Max(cap.Height + 8, kd.PreferredHeight + 10);
+                        }
+                    }
+                    else cy += cap.Height + 8;
+                }
+
+                keyCard.Height = cy + 8;
+                dlg.Controls.Add(keyCard);
+                y += keyCard.Height + 12;
+            }
+
+            // HOW TO USE Card
+            if (fi.guide != null && fi.guide.Count > 0)
+            {
+                Panel guideCard = CreateRoundedCard(cardW, y);
+                guideCard.Location = new Point(pad, y);
+                int cy = 14;
+
+                Label gHead = new Label();
+                gHead.Text = "간단 사용법";
+                gHead.Font = new Font("맑은 고딕", 8.5f, FontStyle.Bold);
+                gHead.ForeColor = TextMuted;
+                gHead.Location = new Point(16, cy);
+                gHead.AutoSize = true;
+                guideCard.Controls.Add(gHead);
+                cy += 24;
+
+                for (int i = 0; i < fi.guide.Count; i++)
+                {
+                    string num = (i + 1).ToString();
+                    Panel numDot = CreateStepDot(num, 16, cy + 1);
+                    guideCard.Controls.Add(numDot);
+
+                    Label gl = new Label();
+                    gl.UseMnemonic = false;
+                    gl.Text = fi.guide[i];
+                    gl.Font = new Font("맑은 고딕", 8.6f);
+                    gl.ForeColor = Color.FromArgb(52, 50, 46);
+                    gl.Location = new Point(42, cy);
+                    gl.MaximumSize = new Size(cardW - 58, 0);
+                    gl.AutoSize = true;
+                    guideCard.Controls.Add(gl);
+                    cy += Math.Max(22, gl.PreferredHeight + 9);
+                }
+
+                guideCard.Height = cy + 8;
+                dlg.Controls.Add(guideCard);
+                y += guideCard.Height + 14;
+            }
+
+            // Bottom subtle file name + Close button
+            Label fileHint = new Label();
+            fileHint.UseMnemonic = false;
+            fileHint.Text = fi.file;
+            fileHint.Font = new Font("Segoe UI", 7.8f);
+            fileHint.ForeColor = Color.FromArgb(164, 160, 152);
+            fileHint.Location = new Point(pad, y + 9);
+            fileHint.MaximumSize = new Size(cardW - 96, 20);
+            fileHint.AutoSize = true;
+            dlg.Controls.Add(fileHint);
+
+            Panel closePill = new Panel();
+            closePill.Location = new Point(w - pad - 76, y);
+            closePill.Size = new Size(76, 32);
+            closePill.Cursor = Cursors.Hand;
+            closePill.BackColor = Color.Transparent;
+            bool closeHover = false;
+            closePill.MouseEnter += delegate { closeHover = true; closePill.Invalidate(); };
+            closePill.MouseLeave += delegate { closeHover = false; closePill.Invalidate(); };
+            closePill.Click += delegate { dlg.Close(); };
+            closePill.Paint += delegate(object s, PaintEventArgs pe)
+            {
+                Graphics g = pe.Graphics;
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+                RectangleF r = new RectangleF(0.5f, 0.5f, closePill.Width - 1.5f, closePill.Height - 1.5f);
+                using (GraphicsPath gp = Gfx.RoundedRect(r, 8f))
+                using (SolidBrush br = new SolidBrush(closeHover ? Color.FromArgb(48, 46, 42) : Color.FromArgb(28, 27, 25)))
+                    g.FillPath(br, gp);
+                using (Font f = new Font("맑은 고딕", 8.6f, FontStyle.Bold))
+                using (SolidBrush tb = new SolidBrush(Color.FromArgb(250, 249, 245)))
+                {
+                    SizeF sz = g.MeasureString("닫기", f);
+                    g.DrawString("닫기", f, tb, (closePill.Width - sz.Width) / 2f, (closePill.Height - sz.Height) / 2f);
+                }
+            };
+            dlg.Controls.Add(closePill);
+
+            dlg.ClientSize = new Size(w, y + 50);
+            return dlg;
+        }
+
+        private Panel CreateKeycapBadge(string keyText, int x, int y)
+        {
+            Font f = new Font("맑은 고딕", 8f, FontStyle.Bold);
+            Size measured = TextRenderer.MeasureText(keyText, f);
+            Panel p = new Panel();
+            p.Location = new Point(x, y);
+            p.Size = new Size(Math.Max(26, measured.Width + 14), 23);
+            p.BackColor = Color.Transparent;
+            p.Paint += delegate(object s, PaintEventArgs pe)
+            {
+                Graphics g = pe.Graphics;
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+                // Subtle bottom shadow for tactile keycap feel
+                RectangleF sh = new RectangleF(0.5f, 2f, p.Width - 1.5f, p.Height - 2.5f);
+                using (GraphicsPath sp = Gfx.RoundedRect(sh, 5.5f))
+                using (SolidBrush sb = new SolidBrush(Color.FromArgb(212, 208, 199)))
+                    g.FillPath(sb, sp);
+                RectangleF top = new RectangleF(0.5f, 0.5f, p.Width - 1.5f, p.Height - 3f);
+                using (GraphicsPath tp = Gfx.RoundedRect(top, 5.5f))
+                {
+                    using (SolidBrush br = new SolidBrush(Color.FromArgb(247, 246, 242))) g.FillPath(br, tp);
+                    using (Pen pen = new Pen(Color.FromArgb(216, 212, 204), 1f)) g.DrawPath(pen, tp);
+                }
+                using (SolidBrush tb = new SolidBrush(Color.FromArgb(28, 27, 25)))
+                {
+                    SizeF sz = g.MeasureString(keyText, f);
+                    g.DrawString(keyText, f, tb, (p.Width - sz.Width) / 2f, (top.Height - sz.Height) / 2f + 0.5f);
+                }
+            };
+            return p;
+        }
+
+        private Panel CreateStepDot(string num, int x, int y)
+        {
+            Panel p = new Panel();
+            p.Location = new Point(x, y);
+            p.Size = new Size(18, 18);
+            p.BackColor = Color.Transparent;
+            p.Paint += delegate(object s, PaintEventArgs pe)
+            {
+                Graphics g = pe.Graphics;
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+                using (SolidBrush br = new SolidBrush(Color.FromArgb(236, 234, 227)))
+                    g.FillEllipse(br, 0, 0, 17, 17);
+                using (Font f = new Font("Segoe UI", 7.5f, FontStyle.Bold))
+                using (SolidBrush tb = new SolidBrush(Color.FromArgb(88, 85, 78)))
+                {
+                    SizeF sz = g.MeasureString(num, f);
+                    g.DrawString(num, f, tb, (17f - sz.Width) / 2f, (17f - sz.Height) / 2f);
+                }
+            };
+            return p;
         }
 
         private Panel CreatePillBadge(string text, Color bg, Color fg, int x, int y)
@@ -1975,6 +2310,7 @@ namespace McDongariLauncher
             string screenshotPath = null;
             string screenshotPatchPath = null;
             string screenshotModsPath = null;
+            string screenshotDetailPath = null;
 
             foreach (string a in args)
             {
@@ -1985,6 +2321,7 @@ namespace McDongariLauncher
                 else if (a.StartsWith("--screenshot=")) screenshotPath = a.Substring("--screenshot=".Length);
                 else if (a.StartsWith("--screenshot-patch=")) screenshotPatchPath = a.Substring("--screenshot-patch=".Length);
                 else if (a.StartsWith("--screenshot-mods=")) screenshotModsPath = a.Substring("--screenshot-mods=".Length);
+                else if (a.StartsWith("--screenshot-detail=")) screenshotDetailPath = a.Substring("--screenshot-detail=".Length);
             }
 
             if (syncOnly)
@@ -2015,7 +2352,7 @@ namespace McDongariLauncher
             {
                 PackManifest manifest = ManifestLoader.Load(null);
                 MinimalLauncherForm form = new MinimalLauncherForm(manifest);
-                if (!string.IsNullOrEmpty(screenshotPath) || !string.IsNullOrEmpty(screenshotPatchPath) || !string.IsNullOrEmpty(screenshotModsPath))
+                if (!string.IsNullOrEmpty(screenshotPath) || !string.IsNullOrEmpty(screenshotPatchPath) || !string.IsNullOrEmpty(screenshotModsPath) || !string.IsNullOrEmpty(screenshotDetailPath))
                 {
                     form.Load += delegate
                     {
@@ -2045,6 +2382,22 @@ namespace McDongariLauncher
                             bmp.Save(screenshotModsPath, System.Drawing.Imaging.ImageFormat.Png);
                             bmp.Dispose();
                             mf.Close();
+                        }
+                        if (!string.IsNullOrEmpty(screenshotDetailPath))
+                        {
+                            FileItem sample = null;
+                            foreach (FileItem fi in manifest.mods)
+                            {
+                                if (fi.name != null && fi.name.Contains("Villager Guards")) { sample = fi; break; }
+                            }
+                            if (sample == null && manifest.mods.Count > 0) sample = manifest.mods[0];
+                            Form df = form.CreateModDetailForm(sample);
+                            df.Show();
+                            Bitmap bmp = new Bitmap(df.Width, df.Height);
+                            df.DrawToBitmap(bmp, new Rectangle(0, 0, df.Width, df.Height));
+                            bmp.Save(screenshotDetailPath, System.Drawing.Imaging.ImageFormat.Png);
+                            bmp.Dispose();
+                            df.Close();
                         }
                         form.Close();
                     };
