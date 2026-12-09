@@ -1415,70 +1415,154 @@ namespace McDongariLauncher
 
         public Form CreatePatchNotesForm()
         {
-            Form dlg = CreateBaseSheet("패치노트", "최신 버전 v" + _manifest.packVersion + " · GitHub 실시간 연동", 520, 560);
+            UserSettings us = SyncEngine.LoadUserSettings(_manifest);
+            string installedVer = string.IsNullOrEmpty(us.lastSyncedVersion) ? "미설치" : ("v" + us.lastSyncedVersion);
+            bool upToDate = string.Equals(us.lastSyncedVersion, _manifest.packVersion, StringComparison.OrdinalIgnoreCase);
+            string sub = string.Format("최신 v{0}  ·  내 PC {1}  ({2})",
+                _manifest.packVersion, installedVer, upToDate ? "최신 상태" : "업데이트 가능");
+
+            Form dlg = CreateBaseSheet("패치노트", sub, 560, 600);
             Panel scroll = (Panel)dlg.Tag;
-            int cardW = 444;
-            int y = 0;
+            int timelineX = 12;
+            int cardX = 32;
+            int cardW = 460;
+            int y = 6;
 
             if (_manifest.patchNotes != null && _manifest.patchNotes.Count > 0)
             {
+                // Draw subtle continuous vertical timeline on scroll panel
+                List<int> dotYs = new List<int>();
+                List<bool> dotLatest = new List<bool>();
+
                 for (int i = 0; i < _manifest.patchNotes.Count; i++)
                 {
                     PatchNoteEntry pn = _manifest.patchNotes[i];
                     bool isLatest = (i == 0);
                     Panel card = CreateRoundedCard(cardW, y);
-                    int cy = 14;
+                    card.Location = new Point(cardX, y);
+                    dotYs.Add(y + 23);
+                    dotLatest.Add(isLatest);
 
-                    Label verTag = new Label();
-                    verTag.Text = " v" + pn.version + (isLatest ? "  최신 " : " ");
-                    verTag.Font = new Font("맑은 고딕", 8f, FontStyle.Bold);
-                    verTag.ForeColor = isLatest ? Color.FromArgb(250, 249, 245) : Color.FromArgb(88, 85, 78);
-                    verTag.BackColor = isLatest ? Color.FromArgb(28, 27, 25) : Color.FromArgb(236, 234, 227);
-                    verTag.Location = new Point(16, cy);
-                    verTag.AutoSize = true;
-                    card.Controls.Add(verTag);
+                    int cy = 16;
+
+                    // Version pill (custom rounded painted label)
+                    Panel verPill = CreatePillBadge("v" + pn.version + (isLatest ? "  LATEST" : ""),
+                        isLatest ? Color.FromArgb(28, 27, 25) : Color.FromArgb(238, 236, 229),
+                        isLatest ? Color.FromArgb(250, 249, 245) : Color.FromArgb(88, 85, 78),
+                        16, cy);
+                    card.Controls.Add(verPill);
 
                     Label dateLbl = new Label();
+                    dateLbl.UseMnemonic = false;
                     dateLbl.Text = pn.date ?? "";
-                    dateLbl.Font = new Font("Segoe UI", 8f);
+                    dateLbl.Font = new Font("Segoe UI", 8.2f);
                     dateLbl.ForeColor = TextMuted;
                     dateLbl.AutoSize = true;
-                    dateLbl.Location = new Point(cardW - 16 - TextRenderer.MeasureText(dateLbl.Text, dateLbl.Font).Width + 4, cy + 1);
+                    dateLbl.Location = new Point(cardW - 18 - TextRenderer.MeasureText(dateLbl.Text, dateLbl.Font).Width + 4, cy + 2);
                     card.Controls.Add(dateLbl);
 
-                    cy += 26;
+                    cy += 28;
                     Label titleLbl = new Label();
                     titleLbl.UseMnemonic = false;
                     titleLbl.Text = pn.title ?? "";
-                    titleLbl.Font = new Font("맑은 고딕", 10.2f, FontStyle.Bold);
+                    titleLbl.Font = new Font("맑은 고딕", 10.6f, FontStyle.Bold);
                     titleLbl.ForeColor = TextPrimary;
                     titleLbl.Location = new Point(16, cy);
                     titleLbl.MaximumSize = new Size(cardW - 32, 0);
                     titleLbl.AutoSize = true;
                     card.Controls.Add(titleLbl);
-                    cy += titleLbl.PreferredHeight + 10;
+                    cy += titleLbl.PreferredHeight + 12;
+
+                    // Hairline divider inside card
+                    Panel divider = new Panel();
+                    divider.Location = new Point(16, cy);
+                    divider.Size = new Size(cardW - 32, 1);
+                    divider.BackColor = Color.FromArgb(240, 238, 232);
+                    card.Controls.Add(divider);
+                    cy += 12;
 
                     if (pn.items != null)
                     {
-                        foreach (string item in pn.items)
+                        foreach (string rawItem in pn.items)
                         {
+                            string tagText = null;
+                            string bodyText = rawItem;
+                            if (rawItem.StartsWith("["))
+                            {
+                                int closeIdx = rawItem.IndexOf(']');
+                                if (closeIdx > 1 && closeIdx < 16)
+                                {
+                                    tagText = rawItem.Substring(1, closeIdx - 1).Trim();
+                                    bodyText = rawItem.Substring(closeIdx + 1).Trim();
+                                }
+                            }
+
+                            int textX = 16;
+                            if (!string.IsNullOrEmpty(tagText))
+                            {
+                                Color bgC, fgC;
+                                GetTagColors(tagText, out bgC, out fgC);
+                                Panel tagBadge = CreatePillBadge(tagText, bgC, fgC, 16, cy - 1);
+                                card.Controls.Add(tagBadge);
+                                textX = 16 + tagBadge.Width + 8;
+                            }
+
                             Label itemLbl = new Label();
                             itemLbl.UseMnemonic = false;
-                            itemLbl.Text = "·  " + item;
-                            itemLbl.Font = new Font("맑은 고딕", 8.6f);
-                            itemLbl.ForeColor = Color.FromArgb(68, 66, 62);
-                            itemLbl.Location = new Point(16, cy);
-                            itemLbl.MaximumSize = new Size(cardW - 32, 0);
+                            itemLbl.Text = bodyText;
+                            itemLbl.Font = new Font("맑은 고딕", 8.5f);
+                            itemLbl.ForeColor = Color.FromArgb(62, 60, 56);
+                            itemLbl.Location = new Point(textX, cy);
+                            itemLbl.MaximumSize = new Size(cardW - textX - 16, 0);
                             itemLbl.AutoSize = true;
                             card.Controls.Add(itemLbl);
-                            cy += itemLbl.PreferredHeight + 6;
+                            cy += Math.Max(22, itemLbl.PreferredHeight + 9);
                         }
                     }
 
-                    card.Height = cy + 10;
+                    card.Height = cy + 8;
                     scroll.Controls.Add(card);
-                    y += card.Height + 12;
+                    y += card.Height + 14;
                 }
+
+                // Bottom padding spacer
+                Panel spacer = new Panel();
+                spacer.Location = new Point(0, y);
+                spacer.Size = new Size(10, 12);
+                spacer.BackColor = Color.Transparent;
+                scroll.Controls.Add(spacer);
+
+                scroll.Paint += delegate(object s, PaintEventArgs pe)
+                {
+                    Graphics g = pe.Graphics;
+                    g.SmoothingMode = SmoothingMode.AntiAlias;
+                    int scrollY = scroll.AutoScrollPosition.Y;
+                    if (dotYs.Count >= 2)
+                    {
+                        using (Pen lp = new Pen(Color.FromArgb(218, 214, 205), 1.5f))
+                            g.DrawLine(lp, timelineX, dotYs[0] + scrollY, timelineX, dotYs[dotYs.Count - 1] + scrollY);
+                    }
+                    for (int k = 0; k < dotYs.Count; k++)
+                    {
+                        int dy = dotYs[k] + scrollY;
+                        if (dotLatest[k])
+                        {
+                            using (SolidBrush halo = new SolidBrush(Color.FromArgb(216, 229, 217)))
+                                g.FillEllipse(halo, timelineX - 7, dy - 7, 14, 14);
+                            using (SolidBrush dot = new SolidBrush(Color.FromArgb(77, 124, 82)))
+                                g.FillEllipse(dot, timelineX - 4, dy - 4, 8, 8);
+                        }
+                        else
+                        {
+                            using (SolidBrush fill = new SolidBrush(BgCanvas))
+                                g.FillEllipse(fill, timelineX - 4, dy - 4, 8, 8);
+                            using (Pen ring = new Pen(Color.FromArgb(172, 168, 159), 1.6f))
+                                g.DrawEllipse(ring, timelineX - 4, dy - 4, 8, 8);
+                        }
+                    }
+                };
+                scroll.Scroll += delegate { scroll.Invalidate(); };
+                scroll.MouseWheel += delegate { scroll.Invalidate(); };
             }
             return dlg;
         }
@@ -1496,89 +1580,281 @@ namespace McDongariLauncher
                 "관절 · 전투 · 모션",
                 "편의 · 최적화"
             };
-
-            Dictionary<string, List<FileItem>> grouped = new Dictionary<string, List<FileItem>>();
-            foreach (string c in catOrder) grouped[c] = new List<FileItem>();
+            string[] shortLabels = new string[] { "전체", "농사·낚시", "동물·교감", "기지방어", "무기·RPG", "모션", "편의" };
 
             foreach (FileItem fi in _manifest.mods)
             {
-                string cat = string.IsNullOrEmpty(fi.category) ? "기반 라이브러리" : fi.category;
-                if (cat == "기반 라이브러리") { libCount++; continue; }
-                featuredCount++;
-                if (!grouped.ContainsKey(cat)) grouped[cat] = new List<FileItem>();
-                grouped[cat].Add(fi);
+                if (string.IsNullOrEmpty(fi.category) || fi.category == "기반 라이브러리") libCount++;
+                else featuredCount++;
             }
 
-            Form dlg = CreateBaseSheet("모드 안내", string.Format("주요 모드 {0}개 · 리소스팩 {1}개 · 셰이더 {2}개", featuredCount, _manifest.resourcePacks.Count, _manifest.shaders.Count), 540, 580);
+            Form dlg = CreateBaseSheet("모드 안내",
+                string.Format("주요 모드 {0}개 · 리소스팩 {1}개 · 셰이더 {2}개 · 기반 라이브러리 {3}개",
+                    featuredCount, _manifest.resourcePacks.Count, _manifest.shaders.Count, libCount),
+                580, 620);
             Panel scroll = (Panel)dlg.Tag;
-            int cardW = 464;
-            int y = 0;
 
-            foreach (KeyValuePair<string, List<FileItem>> kv in grouped)
+            // Reposition scroll panel down to make room for Search Bar + Category Filter Pills
+            int pad = 24;
+            int contentW = 580 - pad * 2;
+
+            // Search box wrapper (rounded white card)
+            Panel searchWrap = CreateRoundedCard(contentW, 84);
+            searchWrap.Location = new Point(pad, 84);
+            searchWrap.Size = new Size(contentW, 36);
+            dlg.Controls.Add(searchWrap);
+
+            Label searchIcon = new Label();
+            searchIcon.Text = "검색";
+            searchIcon.Font = new Font("맑은 고딕", 8f, FontStyle.Bold);
+            searchIcon.ForeColor = TextMuted;
+            searchIcon.BackColor = Color.White;
+            searchIcon.Location = new Point(12, 10);
+            searchIcon.AutoSize = true;
+            searchWrap.Controls.Add(searchIcon);
+
+            TextBox searchBox = new TextBox();
+            searchBox.BorderStyle = BorderStyle.None;
+            searchBox.BackColor = Color.White;
+            searchBox.ForeColor = TextPrimary;
+            searchBox.Font = new Font("맑은 고딕", 9f);
+            searchBox.Location = new Point(48, 9);
+            searchBox.Size = new Size(contentW - 64, 20);
+            searchWrap.Controls.Add(searchBox);
+
+            // Category Filter Pill Row
+            FlowLayoutPanel chipBar = new FlowLayoutPanel();
+            chipBar.Location = new Point(pad, 128);
+            chipBar.Size = new Size(contentW, 32);
+            chipBar.BackColor = BgCanvas;
+            chipBar.WrapContents = false;
+            chipBar.Padding = new Padding(0);
+            dlg.Controls.Add(chipBar);
+
+            scroll.Location = new Point(pad, 168);
+            scroll.Size = new Size(contentW, 620 - 188);
+
+            string activeCategory = "전체";
+            List<Panel> chipPanels = new List<Panel>();
+
+            Action renderList = null;
+            renderList = delegate()
             {
-                if (kv.Value.Count == 0) continue;
-                Panel card = CreateRoundedCard(cardW, y);
-                int cy = 14;
+                scroll.SuspendLayout();
+                scroll.Controls.Clear();
+                scroll.AutoScrollPosition = new Point(0, 0);
 
-                Label catLbl = new Label();
-                catLbl.Text = kv.Key + " (" + kv.Value.Count + ")";
-                catLbl.Font = new Font("맑은 고딕", 9.6f, FontStyle.Bold);
-                catLbl.ForeColor = TextPrimary;
-                catLbl.Location = new Point(16, cy);
-                catLbl.AutoSize = true;
-                card.Controls.Add(catLbl);
-                cy += 28;
+                string q = (searchBox.Text ?? "").Trim();
+                int cardW = contentW - 22;
+                int y = 0;
 
-                foreach (FileItem fi in kv.Value)
+                Dictionary<string, List<FileItem>> grouped = new Dictionary<string, List<FileItem>>();
+                foreach (string c in catOrder) grouped[c] = new List<FileItem>();
+
+                foreach (FileItem fi in _manifest.mods)
                 {
-                    Label nameLbl = new Label();
-                    nameLbl.UseMnemonic = false;
-                    nameLbl.Text = !string.IsNullOrEmpty(fi.name) ? fi.name : fi.file;
-                    nameLbl.Font = new Font("맑은 고딕", 8.8f, FontStyle.Bold);
-                    nameLbl.ForeColor = Color.FromArgb(38, 37, 34);
-                    nameLbl.Location = new Point(16, cy);
-                    nameLbl.MaximumSize = new Size(cardW - 32, 0);
-                    nameLbl.AutoSize = true;
-                    card.Controls.Add(nameLbl);
-                    cy += nameLbl.PreferredHeight + 1;
-
-                    if (!string.IsNullOrEmpty(fi.desc))
+                    string cat = string.IsNullOrEmpty(fi.category) ? "기반 라이브러리" : fi.category;
+                    if (cat == "기반 라이브러리") continue;
+                    if (activeCategory != "전체" && cat != activeCategory) continue;
+                    if (!string.IsNullOrEmpty(q))
                     {
-                        Label descLbl = new Label();
-                        descLbl.UseMnemonic = false;
-                        descLbl.Text = fi.desc;
-                        descLbl.Font = new Font("맑은 고딕", 8.2f);
-                        descLbl.ForeColor = TextMuted;
-                        descLbl.Location = new Point(16, cy);
-                        descLbl.MaximumSize = new Size(cardW - 32, 0);
-                        descLbl.AutoSize = true;
-                        card.Controls.Add(descLbl);
-                        cy += descLbl.PreferredHeight + 8;
+                        bool match = (!string.IsNullOrEmpty(fi.name) && fi.name.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0)
+                                  || (!string.IsNullOrEmpty(fi.desc) && fi.desc.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0)
+                                  || (cat.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0);
+                        if (!match) continue;
                     }
-                    else cy += 6;
+                    if (!grouped.ContainsKey(cat)) grouped[cat] = new List<FileItem>();
+                    grouped[cat].Add(fi);
                 }
 
-                card.Height = cy + 6;
-                scroll.Controls.Add(card);
-                y += card.Height + 12;
-            }
+                int shownCount = 0;
+                foreach (KeyValuePair<string, List<FileItem>> kv in grouped)
+                {
+                    if (kv.Value.Count == 0) continue;
+                    Panel card = CreateRoundedCard(cardW, y);
+                    int cy = 14;
 
-            if (libCount > 0)
+                    Color cBg, cFg;
+                    GetCategoryColors(kv.Key, out cBg, out cFg);
+                    Panel catBadge = CreatePillBadge(kv.Key + " · " + kv.Value.Count, cBg, cFg, 16, cy);
+                    card.Controls.Add(catBadge);
+                    cy += 30;
+
+                    for (int idx = 0; idx < kv.Value.Count; idx++)
+                    {
+                        FileItem fi = kv.Value[idx];
+                        shownCount++;
+
+                        if (idx > 0)
+                        {
+                            Panel sep = new Panel();
+                            sep.Location = new Point(16, cy);
+                            sep.Size = new Size(cardW - 32, 1);
+                            sep.BackColor = Color.FromArgb(242, 240, 234);
+                            card.Controls.Add(sep);
+                            cy += 9;
+                        }
+
+                        Label nameLbl = new Label();
+                        nameLbl.UseMnemonic = false;
+                        nameLbl.Text = !string.IsNullOrEmpty(fi.name) ? fi.name : fi.file;
+                        nameLbl.Font = new Font("맑은 고딕", 9.1f, FontStyle.Bold);
+                        nameLbl.ForeColor = TextPrimary;
+                        nameLbl.Location = new Point(16, cy);
+                        nameLbl.MaximumSize = new Size(cardW - 32, 0);
+                        nameLbl.AutoSize = true;
+                        card.Controls.Add(nameLbl);
+                        cy += nameLbl.PreferredHeight + 2;
+
+                        if (!string.IsNullOrEmpty(fi.desc))
+                        {
+                            Label descLbl = new Label();
+                            descLbl.UseMnemonic = false;
+                            descLbl.Text = fi.desc;
+                            descLbl.Font = new Font("맑은 고딕", 8.3f);
+                            descLbl.ForeColor = Color.FromArgb(108, 104, 96);
+                            descLbl.Location = new Point(16, cy);
+                            descLbl.MaximumSize = new Size(cardW - 32, 0);
+                            descLbl.AutoSize = true;
+                            card.Controls.Add(descLbl);
+                            cy += descLbl.PreferredHeight + 9;
+                        }
+                        else cy += 6;
+                    }
+
+                    card.Height = cy + 6;
+                    scroll.Controls.Add(card);
+                    y += card.Height + 12;
+                }
+
+                if (shownCount == 0)
+                {
+                    Label empty = new Label();
+                    empty.Text = "검색 결과가 없습니다.";
+                    empty.Font = new Font("맑은 고딕", 9.5f);
+                    empty.ForeColor = TextMuted;
+                    empty.Location = new Point(8, 24);
+                    empty.AutoSize = true;
+                    scroll.Controls.Add(empty);
+                }
+                else if (activeCategory == "전체" && string.IsNullOrEmpty(q) && libCount > 0)
+                {
+                    Panel libCard = CreateRoundedCard(cardW, y);
+                    Label libLbl = new Label();
+                    libLbl.UseMnemonic = false;
+                    libLbl.Text = "필수 기반 라이브러리 " + libCount + "개 자동 포함 (Fabric API · Spell Engine · GeckoLib · Kotlin 등)";
+                    libLbl.Font = new Font("맑은 고딕", 8.1f);
+                    libLbl.ForeColor = TextMuted;
+                    libLbl.Location = new Point(16, 13);
+                    libLbl.MaximumSize = new Size(cardW - 32, 0);
+                    libLbl.AutoSize = true;
+                    libCard.Controls.Add(libLbl);
+                    libCard.Height = libLbl.PreferredHeight + 26;
+                    scroll.Controls.Add(libCard);
+                    y += libCard.Height + 12;
+                }
+
+                scroll.ResumeLayout(true);
+            };
+
+            Action refreshChips = delegate()
             {
-                Panel libCard = CreateRoundedCard(cardW, y);
-                Label libLbl = new Label();
-                libLbl.Text = "필수 기반 라이브러리 " + libCount + "개 자동 포함 (Fabric API, Spell Engine, GeckoLib, Kotlin 등)";
-                libLbl.Font = new Font("맑은 고딕", 8.2f);
-                libLbl.ForeColor = TextMuted;
-                libLbl.Location = new Point(16, 14);
-                libLbl.MaximumSize = new Size(cardW - 32, 0);
-                libLbl.AutoSize = true;
-                libCard.Controls.Add(libLbl);
-                libCard.Height = libLbl.PreferredHeight + 28;
-                scroll.Controls.Add(libCard);
+                foreach (Panel cp in chipPanels) cp.Invalidate();
+            };
+
+            for (int i = 0; i < shortLabels.Length; i++)
+            {
+                string fullCat = (i == 0) ? "전체" : catOrder[i - 1];
+                string lblText = shortLabels[i];
+                Size measured = TextRenderer.MeasureText(lblText, new Font("맑은 고딕", 8.2f, FontStyle.Bold));
+                Panel chip = new Panel();
+                chip.Size = new Size(measured.Width + 14, 26);
+                chip.Margin = new Padding(0, 2, 5, 0);
+                chip.Cursor = Cursors.Hand;
+                chip.BackColor = Color.Transparent;
+                chip.Tag = fullCat;
+                chip.Paint += delegate(object s, PaintEventArgs pe)
+                {
+                    bool act = (activeCategory == fullCat);
+                    Graphics g = pe.Graphics;
+                    g.SmoothingMode = SmoothingMode.AntiAlias;
+                    g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+                    RectangleF r = new RectangleF(0.5f, 0.5f, chip.Width - 1.5f, chip.Height - 1.5f);
+                    using (GraphicsPath gp = Gfx.RoundedRect(r, 12f))
+                    {
+                        using (SolidBrush br = new SolidBrush(act ? Color.FromArgb(28, 27, 25) : Color.FromArgb(236, 234, 227)))
+                            g.FillPath(br, gp);
+                    }
+                    using (Font f = new Font("맑은 고딕", 8.1f, act ? FontStyle.Bold : FontStyle.Regular))
+                    using (SolidBrush tb = new SolidBrush(act ? Color.FromArgb(250, 249, 245) : Color.FromArgb(92, 88, 81)))
+                    {
+                        SizeF sz = g.MeasureString(lblText, f);
+                        g.DrawString(lblText, f, tb, (chip.Width - sz.Width) / 2f, (chip.Height - sz.Height) / 2f);
+                    }
+                };
+                chip.Click += delegate
+                {
+                    activeCategory = fullCat;
+                    refreshChips();
+                    renderList();
+                };
+                chipPanels.Add(chip);
+                chipBar.Controls.Add(chip);
             }
 
+            searchBox.TextChanged += delegate { renderList(); };
+            renderList();
             return dlg;
+        }
+
+        private Panel CreatePillBadge(string text, Color bg, Color fg, int x, int y)
+        {
+            Font f = new Font("맑은 고딕", 7.8f, FontStyle.Bold);
+            Size measured = TextRenderer.MeasureText(text, f);
+            Panel p = new Panel();
+            p.Location = new Point(x, y);
+            p.Size = new Size(measured.Width + 10, 20);
+            p.BackColor = Color.Transparent;
+            p.Paint += delegate(object s, PaintEventArgs pe)
+            {
+                Graphics g = pe.Graphics;
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+                RectangleF r = new RectangleF(0, 0, p.Width - 1f, p.Height - 1f);
+                using (GraphicsPath gp = Gfx.RoundedRect(r, 6f))
+                using (SolidBrush br = new SolidBrush(bg))
+                    g.FillPath(br, gp);
+                using (SolidBrush tb = new SolidBrush(fg))
+                {
+                    SizeF sz = g.MeasureString(text, f);
+                    g.DrawString(text, f, tb, (p.Width - sz.Width) / 2f, (p.Height - sz.Height) / 2f);
+                }
+            };
+            return p;
+        }
+
+        private void GetTagColors(string tag, out Color bg, out Color fg)
+        {
+            if (tag.Contains("무기") || tag.Contains("직업") || tag.Contains("습격") || tag.Contains("방어"))
+            { bg = Color.FromArgb(245, 232, 228); fg = Color.FromArgb(148, 66, 50); }
+            else if (tag.Contains("동물") || tag.Contains("생활") || tag.Contains("교감") || tag.Contains("목축"))
+            { bg = Color.FromArgb(232, 242, 233); fg = Color.FromArgb(56, 102, 62); }
+            else if (tag.Contains("지도") || tag.Contains("네트워크") || tag.Contains("셰이더"))
+            { bg = Color.FromArgb(231, 238, 246); fg = Color.FromArgb(55, 88, 122); }
+            else if (tag.Contains("모션") || tag.Contains("런처"))
+            { bg = Color.FromArgb(243, 236, 224); fg = Color.FromArgb(128, 91, 46); }
+            else
+            { bg = Color.FromArgb(236, 234, 227); fg = Color.FromArgb(84, 81, 74); }
+        }
+
+        private void GetCategoryColors(string cat, out Color bg, out Color fg)
+        {
+            if (cat.Contains("농사")) { bg = Color.FromArgb(243, 236, 224); fg = Color.FromArgb(128, 91, 46); }
+            else if (cat.Contains("동물")) { bg = Color.FromArgb(232, 242, 233); fg = Color.FromArgb(56, 102, 62); }
+            else if (cat.Contains("기지")) { bg = Color.FromArgb(245, 232, 228); fg = Color.FromArgb(148, 66, 50); }
+            else if (cat.Contains("무기")) { bg = Color.FromArgb(238, 233, 245); fg = Color.FromArgb(94, 68, 134); }
+            else if (cat.Contains("모션")) { bg = Color.FromArgb(231, 238, 246); fg = Color.FromArgb(55, 88, 122); }
+            else { bg = Color.FromArgb(236, 234, 227); fg = Color.FromArgb(84, 81, 74); }
         }
 
         private Form CreateBaseSheet(string heading, string subHeading, int width, int height)
