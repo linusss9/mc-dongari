@@ -22,6 +22,17 @@ namespace McDongariLauncher
         public string file { get; set; }
         public string url { get; set; }
         public long size { get; set; }
+        public string category { get; set; }
+        public string name { get; set; }
+        public string desc { get; set; }
+    }
+
+    internal class PatchNoteEntry
+    {
+        public string version { get; set; }
+        public string date { get; set; }
+        public string title { get; set; }
+        public List<string> items { get; set; }
     }
 
     internal class ShaderItem : FileItem
@@ -42,6 +53,7 @@ namespace McDongariLauncher
         public string serverName { get; set; }
         public string serverAddress { get; set; }
         public string remoteManifestUrl { get; set; }
+        public List<PatchNoteEntry> patchNotes { get; set; }
         public List<FileItem> mods { get; set; }
         public List<FileItem> resourcePacks { get; set; }
         public List<ShaderItem> shaders { get; set; }
@@ -51,6 +63,7 @@ namespace McDongariLauncher
     {
         public string selectedShaderId { get; set; }
         public int ramGb { get; set; }
+        public string lastSyncedVersion { get; set; }
     }
 
     internal static class ManifestLoader
@@ -334,6 +347,7 @@ namespace McDongariLauncher
                     {
                         if (!string.IsNullOrEmpty(loaded.selectedShaderId)) us.selectedShaderId = loaded.selectedShaderId;
                         if (loaded.ramGb >= 2 && loaded.ramGb <= 32) us.ramGb = loaded.ramGb;
+                        us.lastSyncedVersion = loaded.lastSyncedVersion;
                     }
                 }
             }
@@ -434,6 +448,7 @@ namespace McDongariLauncher
             UserSettings us = new UserSettings();
             us.selectedShaderId = selectedShaderId;
             us.ramGb = ramGb;
+            us.lastSyncedVersion = m.packVersion;
             SaveUserSettings(m, us);
 
             step = totalSteps;
@@ -893,6 +908,10 @@ namespace McDongariLauncher
         private SegmentedRamBar _ramBar;
         private ThinProgressBar _progress;
         private Label _statusLbl;
+        private Label _srvHint;
+        private Label _verFoot;
+        private Label _linkPatch;
+        private Label _sep1, _linkMods, _sep2, _linkFolder, _sep3, _linkLog;
         private MinimalPrimaryButton _playBtn;
         private StringBuilder _logHistory = new StringBuilder();
         private bool _isRunning = false;
@@ -1018,13 +1037,13 @@ namespace McDongariLauncher
             shHead.AutoSize = true;
             this.Controls.Add(shHead);
 
-            Label srvHint = new Label();
-            srvHint.Text = "● " + _manifest.serverAddress;
-            srvHint.Font = new Font("Segoe UI", 8f, FontStyle.Regular);
-            srvHint.ForeColor = Color.FromArgb(77, 124, 82);
-            srvHint.AutoSize = true;
-            srvHint.Location = new Point(w - pad - TextRenderer.MeasureText(srvHint.Text, srvHint.Font).Width + 4, y);
-            this.Controls.Add(srvHint);
+            _srvHint = new Label();
+            _srvHint.Text = "● " + _manifest.serverAddress;
+            _srvHint.Font = new Font("Segoe UI", 8f, FontStyle.Regular);
+            _srvHint.ForeColor = Color.FromArgb(77, 124, 82);
+            _srvHint.AutoSize = true;
+            _srvHint.Location = new Point(w - pad - TextRenderer.MeasureText(_srvHint.Text, _srvHint.Font).Width + 4, y);
+            this.Controls.Add(_srvHint);
 
             y += 22;
             if (_manifest.shaders != null)
@@ -1088,32 +1107,41 @@ namespace McDongariLauncher
             this.Controls.Add(_playBtn);
 
             y += 58;
-            // Subtle minimal footer links
-            Label linkFolder = CreateFooterLink("게임 폴더", pad, y);
-            linkFolder.Click += OnOpenFolderClick;
-            this.Controls.Add(linkFolder);
+            // Subtle minimal footer links (positions dynamically reflowed in RefreshManifestDisplay)
+            _linkPatch = CreateFooterLink("패치노트", pad, y);
+            _linkPatch.Click += OnShowPatchNotesClick;
+            this.Controls.Add(_linkPatch);
 
-            Label sep1 = CreateFooterSep(pad + 64, y);
-            this.Controls.Add(sep1);
+            _sep1 = CreateFooterSep(pad + 60, y);
+            this.Controls.Add(_sep1);
 
-            Label linkMods = CreateFooterLink("모드 목록", pad + 78, y);
-            linkMods.Click += OnShowModsClick;
-            this.Controls.Add(linkMods);
+            _linkMods = CreateFooterLink("모드 안내", pad + 72, y);
+            _linkMods.Click += OnShowModsClick;
+            this.Controls.Add(_linkMods);
 
-            Label sep2 = CreateFooterSep(pad + 142, y);
-            this.Controls.Add(sep2);
+            _sep2 = CreateFooterSep(pad + 132, y);
+            this.Controls.Add(_sep2);
 
-            Label linkLog = CreateFooterLink("실행 로그", pad + 156, y);
-            linkLog.Click += OnShowLogClick;
-            this.Controls.Add(linkLog);
+            _linkFolder = CreateFooterLink("게임 폴더", pad + 144, y);
+            _linkFolder.Click += OnOpenFolderClick;
+            this.Controls.Add(_linkFolder);
 
-            Label verFoot = new Label();
-            verFoot.Text = "v" + _manifest.packVersion;
-            verFoot.Font = new Font("Segoe UI", 8f);
-            verFoot.ForeColor = Color.FromArgb(168, 164, 155);
-            verFoot.AutoSize = true;
-            verFoot.Location = new Point(w - pad - 34, y + 1);
-            this.Controls.Add(verFoot);
+            _sep3 = CreateFooterSep(pad + 204, y);
+            this.Controls.Add(_sep3);
+
+            _linkLog = CreateFooterLink("로그", pad + 216, y);
+            _linkLog.Click += OnShowLogClick;
+            this.Controls.Add(_linkLog);
+
+            _verFoot = new Label();
+            _verFoot.Text = "v" + _manifest.packVersion;
+            _verFoot.Font = new Font("Segoe UI", 8f, FontStyle.Bold);
+            _verFoot.ForeColor = Color.FromArgb(148, 144, 136);
+            _verFoot.AutoSize = true;
+            _verFoot.Cursor = Cursors.Hand;
+            _verFoot.Location = new Point(w - pad - 38, y + 1);
+            _verFoot.Click += OnShowPatchNotesClick;
+            this.Controls.Add(_verFoot);
 
             this.ClientSize = new Size(w, y + 32);
             AppendLog("마크동아리 런처 v" + _manifest.packVersion + " 초기화 완료");
@@ -1238,6 +1266,51 @@ namespace McDongariLauncher
             foreach (ShaderOptionTile t in _tiles) if (t.Selected) any = true;
             if (!any && _tiles.Count > 0) _tiles[0].Selected = true;
             _ramBar.SelectedRamGb = us.ramGb;
+            RefreshManifestDisplay(us.lastSyncedVersion);
+        }
+
+        private void RefreshManifestDisplay(string lastSyncedVer)
+        {
+            if (this.InvokeRequired)
+            {
+                this.BeginInvoke(new Action<string>(RefreshManifestDisplay), lastSyncedVer);
+                return;
+            }
+            int w = this.ClientSize.Width;
+            int pad = 28;
+            _verFoot.Text = "v" + _manifest.packVersion;
+            _verFoot.Location = new Point(w - pad - TextRenderer.MeasureText(_verFoot.Text, _verFoot.Font).Width + 4, _verFoot.Location.Y);
+
+            _srvHint.Text = "● " + _manifest.serverAddress;
+            _srvHint.Location = new Point(w - pad - TextRenderer.MeasureText(_srvHint.Text, _srvHint.Font).Width + 4, _srvHint.Location.Y);
+
+            bool hasNew = !string.Equals(lastSyncedVer, _manifest.packVersion, StringComparison.OrdinalIgnoreCase);
+            if (hasNew)
+            {
+                _linkPatch.Text = "● 패치노트";
+                _linkPatch.ForeColor = Color.FromArgb(77, 124, 82);
+                _linkPatch.Font = new Font("맑은 고딕", 8.3f, FontStyle.Bold);
+                _statusLbl.Text = string.Format("새 버전 v{0} 업데이트 가능 · 모드 {1} · 셰이더 {2}",
+                    _manifest.packVersion, _manifest.mods.Count, _manifest.shaders.Count);
+            }
+            else
+            {
+                _linkPatch.Text = "패치노트";
+                _linkPatch.ForeColor = TextMuted;
+                _linkPatch.Font = new Font("맑은 고딕", 8.3f, FontStyle.Regular);
+                _statusLbl.Text = string.Format("최신 상태 (v{0}) · 모드 {1} · 리소스팩 {2} · 셰이더 {3}",
+                    _manifest.packVersion, _manifest.mods.Count, _manifest.resourcePacks.Count, _manifest.shaders.Count);
+            }
+
+            // Reflow footer links dynamically so nothing ever overlaps
+            int fx = pad;
+            int fy = _linkPatch.Location.Y;
+            Label[] footItems = new Label[] { _linkPatch, _sep1, _linkMods, _sep2, _linkFolder, _sep3, _linkLog };
+            foreach (Label fl in footItems)
+            {
+                fl.Location = new Point(fx, fy);
+                fx += fl.PreferredWidth + 4;
+            }
         }
 
         private void AppendLog(string msg)
@@ -1288,6 +1361,7 @@ namespace McDongariLauncher
 
                     this.BeginInvoke(new Action(delegate()
                     {
+                        RefreshManifestDisplay(_manifest.packVersion);
                         _playBtn.Busy = false;
                         _playBtn.Text = "업데이트 및 게임 시작";
                         _isRunning = false;
@@ -1322,45 +1396,288 @@ namespace McDongariLauncher
             Process.Start("explorer.exe", dir);
         }
 
+        private void OnShowPatchNotesClick(object sender, EventArgs e)
+        {
+            Form dlg = CreatePatchNotesForm();
+            dlg.ShowDialog(this);
+        }
+
         private void OnShowModsClick(object sender, EventArgs e)
         {
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine("[모드 " + _manifest.mods.Count + "개]");
-            foreach (FileItem fi in _manifest.mods) sb.AppendLine(" · " + fi.file);
-            sb.AppendLine();
-            sb.AppendLine("[관절 리소스팩 " + _manifest.resourcePacks.Count + "개]");
-            foreach (FileItem fi in _manifest.resourcePacks) sb.AppendLine(" · " + fi.file);
-            sb.AppendLine();
-            sb.AppendLine("[셰이더 " + _manifest.shaders.Count + "개]");
-            foreach (ShaderItem si in _manifest.shaders) sb.AppendLine(" · " + si.label);
-            ShowDarkDialog("포함 구성", sb.ToString());
+            Form dlg = CreateModsGuideForm();
+            dlg.ShowDialog(this);
         }
 
         private void OnShowLogClick(object sender, EventArgs e)
         {
-            ShowDarkDialog("실행 로그", _logHistory.ToString());
+            ShowTextSheet("실행 로그", _logHistory.ToString());
         }
 
-        private void ShowDarkDialog(string title, string body)
+        public Form CreatePatchNotesForm()
+        {
+            Form dlg = CreateBaseSheet("패치노트", "최신 버전 v" + _manifest.packVersion + " · GitHub 실시간 연동", 520, 560);
+            Panel scroll = (Panel)dlg.Tag;
+            int cardW = 444;
+            int y = 0;
+
+            if (_manifest.patchNotes != null && _manifest.patchNotes.Count > 0)
+            {
+                for (int i = 0; i < _manifest.patchNotes.Count; i++)
+                {
+                    PatchNoteEntry pn = _manifest.patchNotes[i];
+                    bool isLatest = (i == 0);
+                    Panel card = CreateRoundedCard(cardW, y);
+                    int cy = 14;
+
+                    Label verTag = new Label();
+                    verTag.Text = " v" + pn.version + (isLatest ? "  최신 " : " ");
+                    verTag.Font = new Font("맑은 고딕", 8f, FontStyle.Bold);
+                    verTag.ForeColor = isLatest ? Color.FromArgb(250, 249, 245) : Color.FromArgb(88, 85, 78);
+                    verTag.BackColor = isLatest ? Color.FromArgb(28, 27, 25) : Color.FromArgb(236, 234, 227);
+                    verTag.Location = new Point(16, cy);
+                    verTag.AutoSize = true;
+                    card.Controls.Add(verTag);
+
+                    Label dateLbl = new Label();
+                    dateLbl.Text = pn.date ?? "";
+                    dateLbl.Font = new Font("Segoe UI", 8f);
+                    dateLbl.ForeColor = TextMuted;
+                    dateLbl.AutoSize = true;
+                    dateLbl.Location = new Point(cardW - 16 - TextRenderer.MeasureText(dateLbl.Text, dateLbl.Font).Width + 4, cy + 1);
+                    card.Controls.Add(dateLbl);
+
+                    cy += 26;
+                    Label titleLbl = new Label();
+                    titleLbl.UseMnemonic = false;
+                    titleLbl.Text = pn.title ?? "";
+                    titleLbl.Font = new Font("맑은 고딕", 10.2f, FontStyle.Bold);
+                    titleLbl.ForeColor = TextPrimary;
+                    titleLbl.Location = new Point(16, cy);
+                    titleLbl.MaximumSize = new Size(cardW - 32, 0);
+                    titleLbl.AutoSize = true;
+                    card.Controls.Add(titleLbl);
+                    cy += titleLbl.PreferredHeight + 10;
+
+                    if (pn.items != null)
+                    {
+                        foreach (string item in pn.items)
+                        {
+                            Label itemLbl = new Label();
+                            itemLbl.UseMnemonic = false;
+                            itemLbl.Text = "·  " + item;
+                            itemLbl.Font = new Font("맑은 고딕", 8.6f);
+                            itemLbl.ForeColor = Color.FromArgb(68, 66, 62);
+                            itemLbl.Location = new Point(16, cy);
+                            itemLbl.MaximumSize = new Size(cardW - 32, 0);
+                            itemLbl.AutoSize = true;
+                            card.Controls.Add(itemLbl);
+                            cy += itemLbl.PreferredHeight + 6;
+                        }
+                    }
+
+                    card.Height = cy + 10;
+                    scroll.Controls.Add(card);
+                    y += card.Height + 12;
+                }
+            }
+            return dlg;
+        }
+
+        public Form CreateModsGuideForm()
+        {
+            int featuredCount = 0;
+            int libCount = 0;
+            string[] catOrder = new string[]
+            {
+                "농사 · 계절 · 낚시",
+                "야생동물 · 교감 · 목축",
+                "기지방어 · 습격",
+                "무기 · RPG · 미니맵",
+                "관절 · 전투 · 모션",
+                "편의 · 최적화"
+            };
+
+            Dictionary<string, List<FileItem>> grouped = new Dictionary<string, List<FileItem>>();
+            foreach (string c in catOrder) grouped[c] = new List<FileItem>();
+
+            foreach (FileItem fi in _manifest.mods)
+            {
+                string cat = string.IsNullOrEmpty(fi.category) ? "기반 라이브러리" : fi.category;
+                if (cat == "기반 라이브러리") { libCount++; continue; }
+                featuredCount++;
+                if (!grouped.ContainsKey(cat)) grouped[cat] = new List<FileItem>();
+                grouped[cat].Add(fi);
+            }
+
+            Form dlg = CreateBaseSheet("모드 안내", string.Format("주요 모드 {0}개 · 리소스팩 {1}개 · 셰이더 {2}개", featuredCount, _manifest.resourcePacks.Count, _manifest.shaders.Count), 540, 580);
+            Panel scroll = (Panel)dlg.Tag;
+            int cardW = 464;
+            int y = 0;
+
+            foreach (KeyValuePair<string, List<FileItem>> kv in grouped)
+            {
+                if (kv.Value.Count == 0) continue;
+                Panel card = CreateRoundedCard(cardW, y);
+                int cy = 14;
+
+                Label catLbl = new Label();
+                catLbl.Text = kv.Key + " (" + kv.Value.Count + ")";
+                catLbl.Font = new Font("맑은 고딕", 9.6f, FontStyle.Bold);
+                catLbl.ForeColor = TextPrimary;
+                catLbl.Location = new Point(16, cy);
+                catLbl.AutoSize = true;
+                card.Controls.Add(catLbl);
+                cy += 28;
+
+                foreach (FileItem fi in kv.Value)
+                {
+                    Label nameLbl = new Label();
+                    nameLbl.UseMnemonic = false;
+                    nameLbl.Text = !string.IsNullOrEmpty(fi.name) ? fi.name : fi.file;
+                    nameLbl.Font = new Font("맑은 고딕", 8.8f, FontStyle.Bold);
+                    nameLbl.ForeColor = Color.FromArgb(38, 37, 34);
+                    nameLbl.Location = new Point(16, cy);
+                    nameLbl.MaximumSize = new Size(cardW - 32, 0);
+                    nameLbl.AutoSize = true;
+                    card.Controls.Add(nameLbl);
+                    cy += nameLbl.PreferredHeight + 1;
+
+                    if (!string.IsNullOrEmpty(fi.desc))
+                    {
+                        Label descLbl = new Label();
+                        descLbl.UseMnemonic = false;
+                        descLbl.Text = fi.desc;
+                        descLbl.Font = new Font("맑은 고딕", 8.2f);
+                        descLbl.ForeColor = TextMuted;
+                        descLbl.Location = new Point(16, cy);
+                        descLbl.MaximumSize = new Size(cardW - 32, 0);
+                        descLbl.AutoSize = true;
+                        card.Controls.Add(descLbl);
+                        cy += descLbl.PreferredHeight + 8;
+                    }
+                    else cy += 6;
+                }
+
+                card.Height = cy + 6;
+                scroll.Controls.Add(card);
+                y += card.Height + 12;
+            }
+
+            if (libCount > 0)
+            {
+                Panel libCard = CreateRoundedCard(cardW, y);
+                Label libLbl = new Label();
+                libLbl.Text = "필수 기반 라이브러리 " + libCount + "개 자동 포함 (Fabric API, Spell Engine, GeckoLib, Kotlin 등)";
+                libLbl.Font = new Font("맑은 고딕", 8.2f);
+                libLbl.ForeColor = TextMuted;
+                libLbl.Location = new Point(16, 14);
+                libLbl.MaximumSize = new Size(cardW - 32, 0);
+                libLbl.AutoSize = true;
+                libCard.Controls.Add(libLbl);
+                libCard.Height = libLbl.PreferredHeight + 28;
+                scroll.Controls.Add(libCard);
+            }
+
+            return dlg;
+        }
+
+        private Form CreateBaseSheet(string heading, string subHeading, int width, int height)
         {
             Form dlg = new Form();
-            dlg.Text = _manifest.appName + " · " + title;
-            dlg.ClientSize = new Size(460, 380);
+            dlg.Text = _manifest.appName + " · " + heading;
+            dlg.AutoScaleMode = AutoScaleMode.None;
+            dlg.FormBorderStyle = FormBorderStyle.None;
+            dlg.ClientSize = new Size(width, height);
             dlg.StartPosition = FormStartPosition.CenterParent;
             dlg.BackColor = BgCanvas;
             dlg.ForeColor = TextPrimary;
             dlg.Font = new Font("맑은 고딕", 9f);
+
+            dlg.HandleCreated += delegate
+            {
+                try
+                {
+                    int pref = 2; DwmSetWindowAttribute(dlg.Handle, 33, ref pref, sizeof(int));
+                    int dark = 0; DwmSetWindowAttribute(dlg.Handle, 20, ref dark, sizeof(int));
+                }
+                catch { }
+            };
+            dlg.Paint += delegate(object s, PaintEventArgs pe)
+            {
+                using (Pen p = new Pen(BorderSubtle, 1f)) pe.Graphics.DrawRectangle(p, 0, 0, dlg.Width - 1, dlg.Height - 1);
+                using (Pen d = new Pen(Color.FromArgb(232, 229, 222), 1f)) pe.Graphics.DrawLine(d, 24, 72, dlg.Width - 24, 72);
+            };
+            MouseEventHandler drag = delegate(object s, MouseEventArgs me)
+            {
+                if (me.Button == MouseButtons.Left) { ReleaseCapture(); SendMessage(dlg.Handle, 0xA1, 0x2, 0); }
+            };
+            dlg.MouseDown += drag;
+
+            Label hLbl = new Label();
+            hLbl.Text = heading;
+            hLbl.Font = new Font("맑은 고딕", 13.5f, FontStyle.Bold);
+            hLbl.ForeColor = TextPrimary;
+            hLbl.Location = new Point(24, 18);
+            hLbl.AutoSize = true;
+            hLbl.MouseDown += drag;
+            dlg.Controls.Add(hLbl);
+
+            Label sLbl = new Label();
+            sLbl.Text = subHeading;
+            sLbl.Font = new Font("맑은 고딕", 8.3f);
+            sLbl.ForeColor = TextMuted;
+            sLbl.Location = new Point(25, 46);
+            sLbl.AutoSize = true;
+            sLbl.MouseDown += drag;
+            dlg.Controls.Add(sLbl);
+
+            Label xBtn = CreateWinBtn("×", width - 40, 14);
+            xBtn.Click += delegate { dlg.Close(); };
+            dlg.Controls.Add(xBtn);
+
+            Panel scroll = new Panel();
+            scroll.Location = new Point(24, 84);
+            scroll.Size = new Size(width - 48, height - 104);
+            scroll.BackColor = BgCanvas;
+            scroll.AutoScroll = true;
+            dlg.Controls.Add(scroll);
+            dlg.Tag = scroll;
+            return dlg;
+        }
+
+        private Panel CreateRoundedCard(int width, int y)
+        {
+            Panel card = new Panel();
+            card.Location = new Point(0, y);
+            card.Size = new Size(width, 60);
+            card.BackColor = Color.Transparent;
+            card.Paint += delegate(object s, PaintEventArgs pe)
+            {
+                pe.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                RectangleF r = new RectangleF(0.5f, 0.5f, card.Width - 1.5f, card.Height - 1.5f);
+                using (GraphicsPath gp = Gfx.RoundedRect(r, 10f))
+                {
+                    using (SolidBrush br = new SolidBrush(Color.White)) pe.Graphics.FillPath(br, gp);
+                    using (Pen pen = new Pen(Color.FromArgb(230, 227, 220), 1f)) pe.Graphics.DrawPath(pen, gp);
+                }
+            };
+            return card;
+        }
+
+        private void ShowTextSheet(string title, string body)
+        {
+            Form dlg = CreateBaseSheet(title, "마크동아리 런처 v" + _manifest.packVersion, 480, 400);
+            Panel scroll = (Panel)dlg.Tag;
             TextBox tb = new TextBox();
             tb.Multiline = true;
             tb.ReadOnly = true;
             tb.ScrollBars = ScrollBars.Vertical;
             tb.Dock = DockStyle.Fill;
-            tb.BackColor = Color.FromArgb(255, 255, 255);
+            tb.BackColor = Color.White;
             tb.ForeColor = TextPrimary;
-            tb.BorderStyle = BorderStyle.None;
+            tb.BorderStyle = BorderStyle.FixedSingle;
             tb.Text = body;
-            dlg.Padding = new Padding(16);
-            dlg.Controls.Add(tb);
+            scroll.Controls.Add(tb);
             dlg.ShowDialog(this);
         }
     }
@@ -1380,6 +1697,8 @@ namespace McDongariLauncher
             int cliRam = 6;
             string cliLogPath = null;
             string screenshotPath = null;
+            string screenshotPatchPath = null;
+            string screenshotModsPath = null;
 
             foreach (string a in args)
             {
@@ -1388,6 +1707,8 @@ namespace McDongariLauncher
                 else if (a.StartsWith("--ram=")) int.TryParse(a.Substring("--ram=".Length), out cliRam);
                 else if (a.StartsWith("--log=")) cliLogPath = a.Substring("--log=".Length);
                 else if (a.StartsWith("--screenshot=")) screenshotPath = a.Substring("--screenshot=".Length);
+                else if (a.StartsWith("--screenshot-patch=")) screenshotPatchPath = a.Substring("--screenshot-patch=".Length);
+                else if (a.StartsWith("--screenshot-mods=")) screenshotModsPath = a.Substring("--screenshot-mods=".Length);
             }
 
             if (syncOnly)
@@ -1418,14 +1739,37 @@ namespace McDongariLauncher
             {
                 PackManifest manifest = ManifestLoader.Load(null);
                 MinimalLauncherForm form = new MinimalLauncherForm(manifest);
-                if (!string.IsNullOrEmpty(screenshotPath))
+                if (!string.IsNullOrEmpty(screenshotPath) || !string.IsNullOrEmpty(screenshotPatchPath) || !string.IsNullOrEmpty(screenshotModsPath))
                 {
                     form.Load += delegate
                     {
-                        Bitmap bmp = new Bitmap(form.Width, form.Height);
-                        form.DrawToBitmap(bmp, new Rectangle(0, 0, form.Width, form.Height));
-                        bmp.Save(screenshotPath, System.Drawing.Imaging.ImageFormat.Png);
-                        bmp.Dispose();
+                        if (!string.IsNullOrEmpty(screenshotPath))
+                        {
+                            Bitmap bmp = new Bitmap(form.Width, form.Height);
+                            form.DrawToBitmap(bmp, new Rectangle(0, 0, form.Width, form.Height));
+                            bmp.Save(screenshotPath, System.Drawing.Imaging.ImageFormat.Png);
+                            bmp.Dispose();
+                        }
+                        if (!string.IsNullOrEmpty(screenshotPatchPath))
+                        {
+                            Form pf = form.CreatePatchNotesForm();
+                            pf.Show();
+                            Bitmap bmp = new Bitmap(pf.Width, pf.Height);
+                            pf.DrawToBitmap(bmp, new Rectangle(0, 0, pf.Width, pf.Height));
+                            bmp.Save(screenshotPatchPath, System.Drawing.Imaging.ImageFormat.Png);
+                            bmp.Dispose();
+                            pf.Close();
+                        }
+                        if (!string.IsNullOrEmpty(screenshotModsPath))
+                        {
+                            Form mf = form.CreateModsGuideForm();
+                            mf.Show();
+                            Bitmap bmp = new Bitmap(mf.Width, mf.Height);
+                            mf.DrawToBitmap(bmp, new Rectangle(0, 0, mf.Width, mf.Height));
+                            bmp.Save(screenshotModsPath, System.Drawing.Imaging.ImageFormat.Png);
+                            bmp.Dispose();
+                            mf.Close();
+                        }
                         form.Close();
                     };
                 }

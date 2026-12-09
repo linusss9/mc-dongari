@@ -9,286 +9,500 @@
     "serverName":  "마크동아리 서버",
     "serverAddress":  "lr-regardless.tun.ply.gg",
     "remoteManifestUrl":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
+    "patchNotes":  [
+                       {
+                           "version":  "1.3.0",
+                           "date":  "2026-12-10",
+                           "title":  "무기·RPG 직업 · 미니맵 · 자동 업데이트",
+                           "items":  [
+                                         "[무기/직업] RPG Series 3종 추가 (Rogues \u0026 Warriors, Paladins \u0026 Priests, Archers — 전사·도적·성기사·힐러·궁수 무기 및 스킬)",
+                                         "[편의] BackSlot 추가 — 검·활·도끼를 등에 착용 (G키 교체)",
+                                         "[지도] Xaero\u0027s Minimap \u0026 World Map 추가 (M키 전체 지도, 웨이포인트)",
+                                         "[습격 밸런스] 대규모 연합 습격 적용 (좀비·스켈레톤·약탈자·얼음술사·파괴수) + 경비병(Villager Guards) 호환 패치",
+                                         "[런처] GitHub 실시간 자동 업데이트, 패치노트 및 모드별 한국어 안내 추가"
+                                     ]
+                       },
+                       {
+                           "version":  "1.2.0",
+                           "date":  "2026-12-09",
+                           "title":  "동네 기지방어 · 외부 접속 서버 구축",
+                           "items":  [
+                                         "[습격] Undead Nights 추가 — 5일마다 밤에 동네로 몰려오는 습격의 밤",
+                                         "[방어] Villager Guards 추가 — 주민에게 무기(철검·철창·활)를 던져 경비병 고용",
+                                         "[네트워크] playit.gg 고정 외부 접속 주소(lr-regardless.tun.ply.gg) 연동"
+                                     ]
+                       },
+                       {
+                           "version":  "1.1.0",
+                           "date":  "2026-12-09",
+                           "title":  "야생동물 · 교감 · 고사양 셰이더 확장",
+                           "items":  [
+                                         "[동물] Hybrid Birds(야생 새), Animal Garden(해달·사막여우), Fish of Thieves(3D 물고기), Cosy Critters(소동물) 추가",
+                                         "[교감/목축] PatPat(동물 쓰다듬기), Animal Feeding Trough(자동 먹이통) 추가",
+                                         "[셰이더] 고사양 셰이더 2종 추가 — Photon Shaders, Bliss Shaders (총 4종 선택 가능)",
+                                         "[런처] 웜 스톤 미니멀 리디자인 및 새싹 잔디블록 마스코트 아이콘 적용"
+                                     ]
+                       },
+                       {
+                           "version":  "1.0.0",
+                           "date":  "2026-12-09",
+                           "title":  "마크동아리 26.3 초기 출시",
+                           "items":  [
+                                         "[생활] Farmer\u0027s Delight(농사·요리), Serene Seasons(4계절), Gone Fishing!(낚시) 구성",
+                                         "[동물] Naturalist, Friends\u0026Foes, Lovely Snails, Wild Animals 구성",
+                                         "[모션] Fresh Animations(+Player), Better Combat, Not Enough Animations, Emotecraft, 3D Skin Layers",
+                                         "[최적화/편의] Sodium, Iris, Lithium, FerriteCore, JEI, Jade + Complementary/BSL 셰이더"
+                                     ]
+                       }
+                   ],
     "mods":  [
                  {
                      "file":  "fabric-api-0.169.0+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/P7dR8mSH/versions/nhe4QKNC/fabric-api-0.169.0%2B26.3.jar",
-                     "size":  1830910
+                     "size":  1830910,
+                     "category":  "기반 라이브러리",
+                     "name":  "fabric-api-0.169.0+26.3",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "polymer-bundled-0.18.8+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/xGdtZczs/versions/frFCXC9H/polymer-bundled-0.18.8%2B26.3.jar",
-                     "size":  1445801
+                     "size":  1445801,
+                     "category":  "기반 라이브러리",
+                     "name":  "polymer-bundled-0.18.8+26.3",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "FarmersDelight-26.3-3.6.30+refabricated.jar",
                      "url":  "https://cdn.modrinth.com/data/7vxePowz/versions/dRScyUeE/FarmersDelight-26.3-3.6.30%2Brefabricated.jar",
-                     "size":  3482244
+                     "size":  3482244,
+                     "category":  "농사 · 계절 · 낚시",
+                     "name":  "Farmer\u0027s Delight",
+                     "desc":  "토마토·양파·쌀 등 신규 작물과 냄비·도마 요리 시스템 추가"
                  },
                  {
                      "file":  "SereneSeasons-fabric-26.3-26.1.2.0.12.jar",
                      "url":  "https://cdn.modrinth.com/data/e0bNACJD/versions/ebrw0hDS/SereneSeasons-fabric-26.3-26.1.2.0.12.jar",
-                     "size":  410645
+                     "size":  410645,
+                     "category":  "농사 · 계절 · 낚시",
+                     "name":  "Serene Seasons",
+                     "desc":  "봄·여름·가을·겨울 4계절 변화, 계절별 작물 성장 속도 및 나뭇잎 색 변화"
                  },
                  {
                      "file":  "GlitchCore-fabric-26.3-26.3.0.0.5.jar",
                      "url":  "https://cdn.modrinth.com/data/s3dmwKy5/versions/kfFeDnrp/GlitchCore-fabric-26.3-26.3.0.0.5.jar",
-                     "size":  339788
+                     "size":  339788,
+                     "category":  "기반 라이브러리",
+                     "name":  "GlitchCore-fabric-26.3-26.3.0.0.5",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "go-fish-1.13.0+26.3-rc-1.jar",
                      "url":  "https://cdn.modrinth.com/data/EAw8Gldo/versions/43wAgC2c/go-fish-1.13.0%2B26.3-rc-1.jar",
-                     "size":  478724
+                     "size":  478724,
+                     "category":  "농사 · 계절 · 낚시",
+                     "name":  "Gone Fishing!",
+                     "desc":  "바이옴별 희귀 물고기, 보물 상자, 용암 낚시, 특수 낚싯대 추가"
                  },
                  {
                      "file":  "naturalist-2.0.7-fabric-26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/F8BQNPWX/versions/4SzCjLeS/naturalist-2.0.7-fabric-26.3.jar",
-                     "size":  11406776
+                     "size":  11406776,
+                     "category":  "야생동물 · 교감 · 목축",
+                     "name":  "Naturalist",
+                     "desc":  "곰·사슴·사자·기린·코끼리·악어·나비·새 등 본격 야생동물 추가"
                  },
                  {
                      "file":  "friendsandfoes-fabric-5.0.6+mc26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/POQ2i9zu/versions/PaUSeMwn/friendsandfoes-fabric-5.0.6%2Bmc26.3.jar",
-                     "size":  4422479
+                     "size":  4422479,
+                     "category":  "야생동물 · 교감 · 목축",
+                     "name":  "Friends\u0026Foes",
+                     "desc":  "펭귄·모블룸·글레어·게·구리 골렘·얼음술사 등 신규 생명체 추가"
                  },
                  {
                      "file":  "ResourcefulLib-6.0.1.jar",
                      "url":  "https://cdn.modrinth.com/data/G1hIVOrD/versions/P6Jq77km/ResourcefulLib-6.0.1.jar",
-                     "size":  458351
+                     "size":  458351,
+                     "category":  "기반 라이브러리",
+                     "name":  "ResourcefulLib-6.0.1",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "lovely_snails-1.4.0+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/hBVVhStr/versions/YRmEMscP/lovely_snails-1.4.0%2B26.3.jar",
-                     "size":  327667
+                     "size":  327667,
+                     "category":  "야생동물 · 교감 · 목축",
+                     "name":  "Lovely Snails",
+                     "desc":  "길들이고 탑승·상자 장착이 가능한 귀여운 거대 달팽이 추가"
                  },
                  {
                      "file":  "wild-animals-2.2.jar",
                      "url":  "https://cdn.modrinth.com/data/keCK51Z8/versions/mxccgYpC/wild-animals-2.2.jar",
-                     "size":  17950091
+                     "size":  17950091,
+                     "category":  "야생동물 · 교감 · 목축",
+                     "name":  "Wild Animals",
+                     "desc":  "사바나·정글 코끼리, 타조, 해변 게, 바다 상어·해파리 자연 스폰"
                  },
                  {
                      "file":  "bettercombat-fabric-3.2.2+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/5sy6g3kz/versions/8Vyq1h9a/bettercombat-fabric-3.2.2%2B26.3.jar",
-                     "size":  931245
+                     "size":  931245,
+                     "category":  "관절 · 전투 · 모션",
+                     "name":  "Better Combat",
+                     "desc":  "무기별 부드러운 양손 콤보 공격 및 광역 타격 관절 모션"
                  },
                  {
                      "file":  "cloth-config-fabric-26.3.161.jar",
                      "url":  "https://cdn.modrinth.com/data/9s6osm5g/versions/x10ElkQ0/cloth-config-fabric-26.3.161.jar",
-                     "size":  1135028
+                     "size":  1135028,
+                     "category":  "기반 라이브러리",
+                     "name":  "cloth-config-fabric-26.3.161",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "emotecraft-for-MC26.3-3.5.0-b.build.179.jar",
                      "url":  "https://cdn.modrinth.com/data/pZ2wrerK/versions/TYkuVa5C/emotecraft-for-MC26.3-3.5.0-b.build.179.jar",
-                     "size":  2246411
+                     "size":  2246411,
+                     "category":  "관절 · 전투 · 모션",
+                     "name":  "Emotecraft",
+                     "desc":  "B키로 춤추기·인사 등 친구들과 함께 쓰는 감정표현 이모트"
                  },
                  {
                      "file":  "Jade-mc26.3-Fabric-26.3.5.jar",
                      "url":  "https://cdn.modrinth.com/data/nvQzSEkH/versions/71CTWqdE/Jade-mc26.3-Fabric-26.3.5.jar",
-                     "size":  1092685
+                     "size":  1092685,
+                     "category":  "편의 · 최적화",
+                     "name":  "Jade (정보 표시)",
+                     "desc":  "바라보는 동물 체력, 작물 성장률, 블록 정보를 화면 상단에 표시"
                  },
                  {
                      "file":  "jei-26.3-fabric-31.25.0.136.jar",
                      "url":  "https://cdn.modrinth.com/data/u6dRKJwZ/versions/E9rh5OqA/jei-26.3-fabric-31.25.0.136.jar",
-                     "size":  7158502
+                     "size":  7158502,
+                     "category":  "편의 · 최적화",
+                     "name":  "JEI (조합법 사전)",
+                     "desc":  "인벤토리 오른쪽에서 모든 모드 아이템과 조합법 검색"
                  },
                  {
                      "file":  "mezz_config-26.3-fabric-0.7.1.jar",
                      "url":  "https://cdn.modrinth.com/data/7tEfOcA7/versions/26GXFp06/mezz_config-26.3-fabric-0.7.1.jar",
-                     "size":  390537
+                     "size":  390537,
+                     "category":  "기반 라이브러리",
+                     "name":  "mezz_config-26.3-fabric-0.7.1",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "lithium-fabric-0.26.6+mc26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/gvQqBUqZ/versions/W9og9eYF/lithium-fabric-0.26.6%2Bmc26.3.jar",
-                     "size":  924614
+                     "size":  924614,
+                     "category":  "편의 · 최적화",
+                     "name":  "Lithium",
+                     "desc":  "물리·AI·청크 연산 최적화로 쾌적한 멀티플레이 환경 유지"
                  },
                  {
                      "file":  "ferritecore-9.0.0-fabric.jar",
                      "url":  "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar",
-                     "size":  72677
+                     "size":  72677,
+                     "category":  "편의 · 최적화",
+                     "name":  "FerriteCore",
+                     "desc":  "메모리(RAM) 사용량을 줄여 렉과 프리징 방지"
                  },
                  {
                      "file":  "entity_model_features-3.3.15-26.3-fabric.jar",
                      "url":  "https://cdn.modrinth.com/data/4I1XuqiY/versions/nFpkhGzf/entity_model_features-3.3.15-26.3-fabric.jar",
-                     "size":  677760
+                     "size":  677760,
+                     "category":  "관절 · 전투 · 모션",
+                     "name":  "EMF (엔티티 모델)",
+                     "desc":  "Fresh Animations 플레이어·동물 관절 모션 구동을 위한 엔진"
                  },
                  {
                      "file":  "entity_texture_features-7.2.8-26.3-fabric.jar",
                      "url":  "https://cdn.modrinth.com/data/BVzZfTc1/versions/tQx5oshc/entity_texture_features-7.2.8-26.3-fabric.jar",
-                     "size":  806738
+                     "size":  806738,
+                     "category":  "관절 · 전투 · 모션",
+                     "name":  "ETF (엔티티 텍스처)",
+                     "desc":  "동물 표정·눈 깜빡임 등 동적 텍스처 표현 엔진"
                  },
                  {
                      "file":  "notenoughanimations-fabric-1.12.7-mc26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/MPCX6s5C/versions/bznXVEiI/notenoughanimations-fabric-1.12.7-mc26.3.jar",
-                     "size":  1866974
+                     "size":  1866974,
+                     "category":  "관절 · 전투 · 모션",
+                     "name":  "Not Enough Animations",
+                     "desc":  "먹기·사다리 타기·노 젓기·지도 들기 등 3인칭 생활 모션"
                  },
                  {
                      "file":  "skinlayers3d-fabric-1.11.4-mc26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/zV5r3pPn/versions/gjM2TO0L/skinlayers3d-fabric-1.11.4-mc26.3.jar",
-                     "size":  1892299
+                     "size":  1892299,
+                     "category":  "관절 · 전투 · 모션",
+                     "name":  "3D Skin Layers",
+                     "desc":  "캐릭터 스킨의 옷·머리카락 겉면 레이어를 입체 3D로 표현"
                  },
                  {
                      "file":  "sodium-fabric-0.9.4+mc26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/AANobbMI/versions/WpLMZKBh/sodium-fabric-0.9.4%2Bmc26.3.jar",
-                     "size":  1918734
+                     "size":  1918734,
+                     "category":  "편의 · 최적화",
+                     "name":  "Sodium",
+                     "desc":  "마인크래프트 렌더링 최적화로 프레임(FPS) 대폭 향상"
                  },
                  {
                      "file":  "iris-fabric-1.12.3+mc26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/YL57xq9U/versions/fvZhQOqk/iris-fabric-1.12.3%2Bmc26.3.jar",
-                     "size":  3233440
+                     "size":  3233440,
+                     "category":  "편의 · 최적화",
+                     "name":  "Iris Shaders",
+                     "desc":  "O키로 실시간 셰이더 전환이 가능한 고성능 셰이더 엔진"
                  },
                  {
                      "file":  "modmenu-21.0.2.jar",
                      "url":  "https://cdn.modrinth.com/data/mOgUt4GM/versions/Gu63yAGP/modmenu-21.0.2.jar",
-                     "size":  864098
+                     "size":  864098,
+                     "category":  "편의 · 최적화",
+                     "name":  "Mod Menu",
+                     "desc":  "설정 화면에서 설치된 모드 목록과 세부 옵션 확인"
                  },
                  {
                      "file":  "placeholder-api-3.2.0+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/eXts2L7r/versions/lXytLqWj/placeholder-api-3.2.0%2B26.3.jar",
-                     "size":  254959
+                     "size":  254959,
+                     "category":  "기반 라이브러리",
+                     "name":  "placeholder-api-3.2.0+26.3",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "cosycritters-0.3.3+26.2-fabric.jar",
                      "url":  "https://cdn.modrinth.com/data/61PI8Hzj/versions/BrSfHZnf/cosycritters-0.3.3%2B26.2-fabric.jar",
-                     "size":  103703
+                     "size":  103703,
+                     "category":  "야생동물 · 교감 · 목축",
+                     "name":  "Cosy Critters",
+                     "desc":  "오리·숲속 소동물·곤충 등 아기자기한 자연 분위기 생명체 추가"
                  },
                  {
                      "file":  "hybrid_birds-fabric-26.3-1.3.4.jar",
                      "url":  "https://cdn.modrinth.com/data/txgXquyE/versions/A6VnUoPk/hybrid_birds-fabric-26.3-1.3.4.jar",
-                     "size":  1884784
+                     "size":  1884784,
+                     "category":  "야생동물 · 교감 · 목축",
+                     "name":  "Hybrid Birds",
+                     "desc":  "숲·초원·하늘을 날아다니는 다양한 야생 새 추가"
                  },
                  {
                      "file":  "animalgarden-seaotter-1.1.1-fabric-26.3-0.161.0.jar",
                      "url":  "https://cdn.modrinth.com/data/PFr3jBbA/versions/pgWym68y/animalgarden-seaotter-1.1.1-fabric-26.3-0.161.0.jar",
-                     "size":  277794
+                     "size":  277794,
+                     "category":  "야생동물 · 교감 · 목축",
+                     "name":  "Animal Garden: 해달",
+                     "desc":  "길들이면 함께 다니며 지켜주는 귀여운 해달 추가"
                  },
                  {
                      "file":  "animalgarden-fennecfox-1.0.2-fabric-26.3-0.161.0.jar",
                      "url":  "https://cdn.modrinth.com/data/BRO0Qo3Y/versions/iqy2nsHQ/animalgarden-fennecfox-1.0.2-fabric-26.3-0.161.0.jar",
-                     "size":  198698
+                     "size":  198698,
+                     "category":  "야생동물 · 교감 · 목축",
+                     "name":  "Animal Garden: 사막여우",
+                     "desc":  "사막 바이옴에 스폰되는 귀 큰 사막여우(페넥여우) 추가"
                  },
                  {
                      "file":  "fish_of_thieves-mc26.3-v26.3.1.3-fabric.jar",
                      "url":  "https://cdn.modrinth.com/data/BzOTnuqM/versions/6TA8ZJB6/fish_of_thieves-mc26.3-v26.3.1.3-fabric.jar",
-                     "size":  2027445
+                     "size":  2027445,
+                     "category":  "농사 · 계절 · 낚시",
+                     "name":  "Fish of Thieves",
+                     "desc":  "강·바다에서 직접 헤엄치는 3D 물고기 수십 종과 요리 추가"
                  },
                  {
                      "file":  "PatPat-1.3.2+26.3+fabric.jar",
                      "url":  "https://cdn.modrinth.com/data/dw7LChq9/versions/WVRk2pJA/PatPat-1.3.2%2B26.3%2Bfabric.jar",
-                     "size":  1211460
+                     "size":  1211460,
+                     "category":  "야생동물 · 교감 · 목축",
+                     "name":  "PatPat (쓰다듬기)",
+                     "desc":  "Shift+우클릭으로 모든 동물을 쓰다듬으면 귀여운 하트 반응"
                  },
                  {
                      "file":  "animal_feeding_trough-1.2.1+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/bRFWnJ87/versions/pTYiM3Eb/animal_feeding_trough-1.2.1%2B26.3.jar",
-                     "size":  274338
+                     "size":  274338,
+                     "category":  "야생동물 · 교감 · 목축",
+                     "name":  "Animal Feeding Trough",
+                     "desc":  "먹이통에 밀·당근을 넣어두면 농장 동물들이 스스로 먹고 번식"
                  },
                  {
                      "file":  "hapi-fabric-26.3-1.2.1.jar",
                      "url":  "https://cdn.modrinth.com/data/yv9f5EAG/versions/OcNrW9k6/hapi-fabric-26.3-1.2.1.jar",
-                     "size":  785888
+                     "size":  785888,
+                     "category":  "기반 라이브러리",
+                     "name":  "hapi-fabric-26.3-1.2.1",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "geckolib-fabric-26.3-5.5.7.jar",
                      "url":  "https://cdn.modrinth.com/data/8BmcQJ2H/versions/kSxHvs99/geckolib-fabric-26.3-5.5.7.jar",
-                     "size":  1191230
+                     "size":  1191230,
+                     "category":  "기반 라이브러리",
+                     "name":  "geckolib-fabric-26.3-5.5.7",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
                      "url":  "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar",
-                     "size":  8344584
+                     "size":  8344584,
+                     "category":  "기반 라이브러리",
+                     "name":  "fabric-language-kotlin-1.14.4+kotlin.2.5.0",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "aquariuslibs-1.2.0-fabric-26.3-0.160.5.jar",
                      "url":  "https://cdn.modrinth.com/data/KkHnyaL6/versions/ATIOZEGZ/aquariuslibs-1.2.0-fabric-26.3-0.160.5.jar",
-                     "size":  205224
+                     "size":  205224,
+                     "category":  "기반 라이브러리",
+                     "name":  "aquariuslibs-1.2.0-fabric-26.3-0.160.5",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "yet_another_config_lib_v3-3.9.12+26.3-fabric.jar",
                      "url":  "https://cdn.modrinth.com/data/1eAoo2KR/versions/GAdyZJj9/yet_another_config_lib_v3-3.9.12%2B26.3-fabric.jar",
-                     "size":  1127152
+                     "size":  1127152,
+                     "category":  "기반 라이브러리",
+                     "name":  "yet_another_config_lib_v3-3.9.12+26.3-fabric",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "UndeadNights-2.2.6-Fabric-mc26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/g0mmcQV2/versions/yfdKZWca/UndeadNights-2.2.6-Fabric-mc26.3.jar",
-                     "size":  1396317
+                     "size":  1396317,
+                     "category":  "기지방어 · 습격",
+                     "name":  "Undead Nights",
+                     "desc":  "5일마다 밤에 대규모 연합 습격(좀비·스켈레톤·약탈자·얼음술사·파괴수)"
                  },
                  {
                      "file":  "villager-guards-1.2.0.jar",
                      "url":  "https://cdn.modrinth.com/data/SJq1tpNO/versions/51yjXquZ/villager-guards-1.2.0.jar",
-                     "size":  6082435
+                     "size":  6082435,
+                     "category":  "기지방어 · 습격",
+                     "name":  "Villager Guards",
+                     "desc":  "주민에게 검·창·활을 던져 경비병으로 고용해 동네를 함께 방어"
                  },
                  {
                      "file":  "xaerominimap-fabric-26.3-26.6.3.jar",
                      "url":  "https://cdn.modrinth.com/data/1bokaNcj/versions/nlWMQvIZ/xaerominimap-fabric-26.3-26.6.3.jar",
-                     "size":  2233178
+                     "size":  2233178,
+                     "category":  "무기 · RPG · 미니맵",
+                     "name":  "Xaero\u0027s Minimap",
+                     "desc":  "화면 구석 미니맵, 주변 친구·몹 표시 및 웨이포인트 기능"
                  },
                  {
                      "file":  "xaeroworldmap-fabric-26.3-1.47.3.jar",
                      "url":  "https://cdn.modrinth.com/data/NcUtCpym/versions/WcnIWnOg/xaeroworldmap-fabric-26.3-1.47.3.jar",
-                     "size":  1488742
+                     "size":  1488742,
+                     "category":  "무기 · RPG · 미니맵",
+                     "name":  "Xaero\u0027s World Map",
+                     "desc":  "M키로 탐험한 전체 지도를 크게 확인하는 월드맵"
                  },
                  {
                      "file":  "backslot-fabric-1.4.1+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/1H9ZkJwF/versions/IcH2a688/backslot-fabric-1.4.1%2B26.3.jar",
-                     "size":  107098
+                     "size":  107098,
+                     "category":  "무기 · RPG · 미니맵",
+                     "name":  "BackSlot",
+                     "desc":  "검·활·도끼를 등에 메고 다니는 슬롯 추가 (G키로 교체)"
                  },
                  {
                      "file":  "rogues-fabric-3.1.4.1+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/3MKqoGuP/versions/vMFN5Fd1/rogues-fabric-3.1.4.1%2B26.3.jar",
-                     "size":  1810048
+                     "size":  1810048,
+                     "category":  "무기 · RPG · 미니맵",
+                     "name":  "Rogues \u0026 Warriors (RPG)",
+                     "desc":  "전사·도적 전용 무기(양손검·쌍검·전투도끼)와 직업 스킬 추가"
                  },
                  {
                      "file":  "paladins-fabric-3.1.4.1+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/FxXkHaLe/versions/miPZjBNT/paladins-fabric-3.1.4.1%2B26.3.jar",
-                     "size":  3139847
+                     "size":  3139847,
+                     "category":  "무기 · RPG · 미니맵",
+                     "name":  "Paladins \u0026 Priests (RPG)",
+                     "desc":  "성기사 전투망치·방패와 아군 회복 힐러 지팡이·스킬 추가"
                  },
                  {
                      "file":  "archers-fabric-3.1.4+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/QgooUXAJ/versions/SXwTz6Sf/archers-fabric-3.1.4%2B26.3.jar",
-                     "size":  964820
+                     "size":  964820,
+                     "category":  "무기 · RPG · 미니맵",
+                     "name":  "Archers (RPG)",
+                     "desc":  "특수 장궁·석궁과 궁수 전용 원거리 스킬 추가"
                  },
                  {
                      "file":  "armor_model_api-fabric-1.1.2+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/onz2NN2n/versions/1smYVF1k/armor_model_api-fabric-1.1.2%2B26.3.jar",
-                     "size":  101021
+                     "size":  101021,
+                     "category":  "기반 라이브러리",
+                     "name":  "armor_model_api-fabric-1.1.2+26.3",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "structure_pool_api-fabric-1.3.0+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/LrYZi08Q/versions/Zxs162Py/structure_pool_api-fabric-1.3.0%2B26.3.jar",
-                     "size":  127264
+                     "size":  127264,
+                     "category":  "기반 라이브러리",
+                     "name":  "structure_pool_api-fabric-1.3.0+26.3",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "spell_engine-fabric-1.10.9+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/XvoWJaA2/versions/kgVsejrW/spell_engine-fabric-1.10.9%2B26.3.jar",
-                     "size":  4763225
+                     "size":  4763225,
+                     "category":  "기반 라이브러리",
+                     "name":  "spell_engine-fabric-1.10.9+26.3",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "runes-fabric-1.3.2+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/lP9Yrr1E/versions/PwSpmtFJ/runes-fabric-1.3.2%2B26.3.jar",
-                     "size":  386519
+                     "size":  386519,
+                     "category":  "기반 라이브러리",
+                     "name":  "runes-fabric-1.3.2+26.3",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "ranged_weapon_api-fabric-4.0.0+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/AqaIIO6D/versions/5ywtfrkS/ranged_weapon_api-fabric-4.0.0%2B26.3.jar",
-                     "size":  158362
+                     "size":  158362,
+                     "category":  "기반 라이브러리",
+                     "name":  "ranged_weapon_api-fabric-4.0.0+26.3",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "bundle-api-fabric-5.0.0+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/n8QN6Z1a/versions/mQ3mo5tp/bundle-api-fabric-5.0.0%2B26.3.jar",
-                     "size":  110433
+                     "size":  110433,
+                     "category":  "기반 라이브러리",
+                     "name":  "bundle-api-fabric-5.0.0+26.3",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "PlayerAnimationLibMerged-1.3.0+mc.26.x.jar",
                      "url":  "https://cdn.modrinth.com/data/ha1mEyJS/versions/fN0Xg4Uq/PlayerAnimationLibMerged-1.3.0%2Bmc.26.x.jar",
-                     "size":  1495813
+                     "size":  1495813,
+                     "category":  "기반 라이브러리",
+                     "name":  "PlayerAnimationLibMerged-1.3.0+mc.26.x",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "trinkets-4.2.1+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/XaT8sLP6/versions/lVR1OKgV/trinkets-4.2.1%2B26.3.jar",
-                     "size":  663821
+                     "size":  663821,
+                     "category":  "기반 라이브러리",
+                     "name":  "trinkets-4.2.1+26.3",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
                      "file":  "spell_power-fabric-1.6.2+26.3.jar",
                      "url":  "https://cdn.modrinth.com/data/8ooWzSQP/versions/YdRPWTj8/spell_power-fabric-1.6.2%2B26.3.jar",
-                     "size":  226520
+                     "size":  226520,
+                     "category":  "기반 라이브러리",
+                     "name":  "spell_power-fabric-1.6.2+26.3",
+                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  }
              ],
     "resourcePacks":  [
