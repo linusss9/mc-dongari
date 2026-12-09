@@ -1,0 +1,336 @@
+{
+    "appName":  "마크동아리",
+    "packVersion":  "1.3.0",
+    "minecraftVersion":  "26.3",
+    "fabricLoader":  "0.20.1",
+    "profileId":  "mc-dongari-26-3",
+    "profileName":  "마크동아리 (26.3)",
+    "gameDirName":  ".minecraft-mc-dongari-26.3",
+    "serverName":  "마크동아리 서버",
+    "serverAddress":  "lr-regardless.tun.ply.gg",
+    "remoteManifestUrl":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
+    "mods":  [
+                 {
+                     "file":  "fabric-api-0.169.0+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/P7dR8mSH/versions/nhe4QKNC/fabric-api-0.169.0%2B26.3.jar",
+                     "size":  1830910
+                 },
+                 {
+                     "file":  "polymer-bundled-0.18.8+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/xGdtZczs/versions/frFCXC9H/polymer-bundled-0.18.8%2B26.3.jar",
+                     "size":  1445801
+                 },
+                 {
+                     "file":  "FarmersDelight-26.3-3.6.30+refabricated.jar",
+                     "url":  "https://cdn.modrinth.com/data/7vxePowz/versions/dRScyUeE/FarmersDelight-26.3-3.6.30%2Brefabricated.jar",
+                     "size":  3482244
+                 },
+                 {
+                     "file":  "SereneSeasons-fabric-26.3-26.1.2.0.12.jar",
+                     "url":  "https://cdn.modrinth.com/data/e0bNACJD/versions/ebrw0hDS/SereneSeasons-fabric-26.3-26.1.2.0.12.jar",
+                     "size":  410645
+                 },
+                 {
+                     "file":  "GlitchCore-fabric-26.3-26.3.0.0.5.jar",
+                     "url":  "https://cdn.modrinth.com/data/s3dmwKy5/versions/kfFeDnrp/GlitchCore-fabric-26.3-26.3.0.0.5.jar",
+                     "size":  339788
+                 },
+                 {
+                     "file":  "go-fish-1.13.0+26.3-rc-1.jar",
+                     "url":  "https://cdn.modrinth.com/data/EAw8Gldo/versions/43wAgC2c/go-fish-1.13.0%2B26.3-rc-1.jar",
+                     "size":  478724
+                 },
+                 {
+                     "file":  "naturalist-2.0.7-fabric-26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/F8BQNPWX/versions/4SzCjLeS/naturalist-2.0.7-fabric-26.3.jar",
+                     "size":  11406776
+                 },
+                 {
+                     "file":  "friendsandfoes-fabric-5.0.6+mc26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/POQ2i9zu/versions/PaUSeMwn/friendsandfoes-fabric-5.0.6%2Bmc26.3.jar",
+                     "size":  4422479
+                 },
+                 {
+                     "file":  "ResourcefulLib-6.0.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/G1hIVOrD/versions/P6Jq77km/ResourcefulLib-6.0.1.jar",
+                     "size":  458351
+                 },
+                 {
+                     "file":  "lovely_snails-1.4.0+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/hBVVhStr/versions/YRmEMscP/lovely_snails-1.4.0%2B26.3.jar",
+                     "size":  327667
+                 },
+                 {
+                     "file":  "wild-animals-2.2.jar",
+                     "url":  "https://cdn.modrinth.com/data/keCK51Z8/versions/mxccgYpC/wild-animals-2.2.jar",
+                     "size":  17950091
+                 },
+                 {
+                     "file":  "bettercombat-fabric-3.2.2+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/5sy6g3kz/versions/8Vyq1h9a/bettercombat-fabric-3.2.2%2B26.3.jar",
+                     "size":  931245
+                 },
+                 {
+                     "file":  "cloth-config-fabric-26.3.161.jar",
+                     "url":  "https://cdn.modrinth.com/data/9s6osm5g/versions/x10ElkQ0/cloth-config-fabric-26.3.161.jar",
+                     "size":  1135028
+                 },
+                 {
+                     "file":  "emotecraft-for-MC26.3-3.5.0-b.build.179.jar",
+                     "url":  "https://cdn.modrinth.com/data/pZ2wrerK/versions/TYkuVa5C/emotecraft-for-MC26.3-3.5.0-b.build.179.jar",
+                     "size":  2246411
+                 },
+                 {
+                     "file":  "Jade-mc26.3-Fabric-26.3.5.jar",
+                     "url":  "https://cdn.modrinth.com/data/nvQzSEkH/versions/71CTWqdE/Jade-mc26.3-Fabric-26.3.5.jar",
+                     "size":  1092685
+                 },
+                 {
+                     "file":  "jei-26.3-fabric-31.25.0.136.jar",
+                     "url":  "https://cdn.modrinth.com/data/u6dRKJwZ/versions/E9rh5OqA/jei-26.3-fabric-31.25.0.136.jar",
+                     "size":  7158502
+                 },
+                 {
+                     "file":  "mezz_config-26.3-fabric-0.7.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/7tEfOcA7/versions/26GXFp06/mezz_config-26.3-fabric-0.7.1.jar",
+                     "size":  390537
+                 },
+                 {
+                     "file":  "lithium-fabric-0.26.6+mc26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/gvQqBUqZ/versions/W9og9eYF/lithium-fabric-0.26.6%2Bmc26.3.jar",
+                     "size":  924614
+                 },
+                 {
+                     "file":  "ferritecore-9.0.0-fabric.jar",
+                     "url":  "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar",
+                     "size":  72677
+                 },
+                 {
+                     "file":  "entity_model_features-3.3.15-26.3-fabric.jar",
+                     "url":  "https://cdn.modrinth.com/data/4I1XuqiY/versions/nFpkhGzf/entity_model_features-3.3.15-26.3-fabric.jar",
+                     "size":  677760
+                 },
+                 {
+                     "file":  "entity_texture_features-7.2.8-26.3-fabric.jar",
+                     "url":  "https://cdn.modrinth.com/data/BVzZfTc1/versions/tQx5oshc/entity_texture_features-7.2.8-26.3-fabric.jar",
+                     "size":  806738
+                 },
+                 {
+                     "file":  "notenoughanimations-fabric-1.12.7-mc26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/MPCX6s5C/versions/bznXVEiI/notenoughanimations-fabric-1.12.7-mc26.3.jar",
+                     "size":  1866974
+                 },
+                 {
+                     "file":  "skinlayers3d-fabric-1.11.4-mc26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/zV5r3pPn/versions/gjM2TO0L/skinlayers3d-fabric-1.11.4-mc26.3.jar",
+                     "size":  1892299
+                 },
+                 {
+                     "file":  "sodium-fabric-0.9.4+mc26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/AANobbMI/versions/WpLMZKBh/sodium-fabric-0.9.4%2Bmc26.3.jar",
+                     "size":  1918734
+                 },
+                 {
+                     "file":  "iris-fabric-1.12.3+mc26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/YL57xq9U/versions/fvZhQOqk/iris-fabric-1.12.3%2Bmc26.3.jar",
+                     "size":  3233440
+                 },
+                 {
+                     "file":  "modmenu-21.0.2.jar",
+                     "url":  "https://cdn.modrinth.com/data/mOgUt4GM/versions/Gu63yAGP/modmenu-21.0.2.jar",
+                     "size":  864098
+                 },
+                 {
+                     "file":  "placeholder-api-3.2.0+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/eXts2L7r/versions/lXytLqWj/placeholder-api-3.2.0%2B26.3.jar",
+                     "size":  254959
+                 },
+                 {
+                     "file":  "cosycritters-0.3.3+26.2-fabric.jar",
+                     "url":  "https://cdn.modrinth.com/data/61PI8Hzj/versions/BrSfHZnf/cosycritters-0.3.3%2B26.2-fabric.jar",
+                     "size":  103703
+                 },
+                 {
+                     "file":  "hybrid_birds-fabric-26.3-1.3.4.jar",
+                     "url":  "https://cdn.modrinth.com/data/txgXquyE/versions/A6VnUoPk/hybrid_birds-fabric-26.3-1.3.4.jar",
+                     "size":  1884784
+                 },
+                 {
+                     "file":  "animalgarden-seaotter-1.1.1-fabric-26.3-0.161.0.jar",
+                     "url":  "https://cdn.modrinth.com/data/PFr3jBbA/versions/pgWym68y/animalgarden-seaotter-1.1.1-fabric-26.3-0.161.0.jar",
+                     "size":  277794
+                 },
+                 {
+                     "file":  "animalgarden-fennecfox-1.0.2-fabric-26.3-0.161.0.jar",
+                     "url":  "https://cdn.modrinth.com/data/BRO0Qo3Y/versions/iqy2nsHQ/animalgarden-fennecfox-1.0.2-fabric-26.3-0.161.0.jar",
+                     "size":  198698
+                 },
+                 {
+                     "file":  "fish_of_thieves-mc26.3-v26.3.1.3-fabric.jar",
+                     "url":  "https://cdn.modrinth.com/data/BzOTnuqM/versions/6TA8ZJB6/fish_of_thieves-mc26.3-v26.3.1.3-fabric.jar",
+                     "size":  2027445
+                 },
+                 {
+                     "file":  "PatPat-1.3.2+26.3+fabric.jar",
+                     "url":  "https://cdn.modrinth.com/data/dw7LChq9/versions/WVRk2pJA/PatPat-1.3.2%2B26.3%2Bfabric.jar",
+                     "size":  1211460
+                 },
+                 {
+                     "file":  "animal_feeding_trough-1.2.1+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/bRFWnJ87/versions/pTYiM3Eb/animal_feeding_trough-1.2.1%2B26.3.jar",
+                     "size":  274338
+                 },
+                 {
+                     "file":  "hapi-fabric-26.3-1.2.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/yv9f5EAG/versions/OcNrW9k6/hapi-fabric-26.3-1.2.1.jar",
+                     "size":  785888
+                 },
+                 {
+                     "file":  "geckolib-fabric-26.3-5.5.7.jar",
+                     "url":  "https://cdn.modrinth.com/data/8BmcQJ2H/versions/kSxHvs99/geckolib-fabric-26.3-5.5.7.jar",
+                     "size":  1191230
+                 },
+                 {
+                     "file":  "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
+                     "url":  "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar",
+                     "size":  8344584
+                 },
+                 {
+                     "file":  "aquariuslibs-1.2.0-fabric-26.3-0.160.5.jar",
+                     "url":  "https://cdn.modrinth.com/data/KkHnyaL6/versions/ATIOZEGZ/aquariuslibs-1.2.0-fabric-26.3-0.160.5.jar",
+                     "size":  205224
+                 },
+                 {
+                     "file":  "yet_another_config_lib_v3-3.9.12+26.3-fabric.jar",
+                     "url":  "https://cdn.modrinth.com/data/1eAoo2KR/versions/GAdyZJj9/yet_another_config_lib_v3-3.9.12%2B26.3-fabric.jar",
+                     "size":  1127152
+                 },
+                 {
+                     "file":  "UndeadNights-2.2.6-Fabric-mc26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/g0mmcQV2/versions/yfdKZWca/UndeadNights-2.2.6-Fabric-mc26.3.jar",
+                     "size":  1396317
+                 },
+                 {
+                     "file":  "villager-guards-1.2.0.jar",
+                     "url":  "https://cdn.modrinth.com/data/SJq1tpNO/versions/51yjXquZ/villager-guards-1.2.0.jar",
+                     "size":  6082435
+                 },
+                 {
+                     "file":  "xaerominimap-fabric-26.3-26.6.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/1bokaNcj/versions/nlWMQvIZ/xaerominimap-fabric-26.3-26.6.3.jar",
+                     "size":  2233178
+                 },
+                 {
+                     "file":  "xaeroworldmap-fabric-26.3-1.47.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/NcUtCpym/versions/WcnIWnOg/xaeroworldmap-fabric-26.3-1.47.3.jar",
+                     "size":  1488742
+                 },
+                 {
+                     "file":  "backslot-fabric-1.4.1+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/1H9ZkJwF/versions/IcH2a688/backslot-fabric-1.4.1%2B26.3.jar",
+                     "size":  107098
+                 },
+                 {
+                     "file":  "rogues-fabric-3.1.4.1+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/3MKqoGuP/versions/vMFN5Fd1/rogues-fabric-3.1.4.1%2B26.3.jar",
+                     "size":  1810048
+                 },
+                 {
+                     "file":  "paladins-fabric-3.1.4.1+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/FxXkHaLe/versions/miPZjBNT/paladins-fabric-3.1.4.1%2B26.3.jar",
+                     "size":  3139847
+                 },
+                 {
+                     "file":  "archers-fabric-3.1.4+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/QgooUXAJ/versions/SXwTz6Sf/archers-fabric-3.1.4%2B26.3.jar",
+                     "size":  964820
+                 },
+                 {
+                     "file":  "armor_model_api-fabric-1.1.2+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/onz2NN2n/versions/1smYVF1k/armor_model_api-fabric-1.1.2%2B26.3.jar",
+                     "size":  101021
+                 },
+                 {
+                     "file":  "structure_pool_api-fabric-1.3.0+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/LrYZi08Q/versions/Zxs162Py/structure_pool_api-fabric-1.3.0%2B26.3.jar",
+                     "size":  127264
+                 },
+                 {
+                     "file":  "spell_engine-fabric-1.10.9+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/XvoWJaA2/versions/kgVsejrW/spell_engine-fabric-1.10.9%2B26.3.jar",
+                     "size":  4763225
+                 },
+                 {
+                     "file":  "runes-fabric-1.3.2+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/lP9Yrr1E/versions/PwSpmtFJ/runes-fabric-1.3.2%2B26.3.jar",
+                     "size":  386519
+                 },
+                 {
+                     "file":  "ranged_weapon_api-fabric-4.0.0+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/AqaIIO6D/versions/5ywtfrkS/ranged_weapon_api-fabric-4.0.0%2B26.3.jar",
+                     "size":  158362
+                 },
+                 {
+                     "file":  "bundle-api-fabric-5.0.0+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/n8QN6Z1a/versions/mQ3mo5tp/bundle-api-fabric-5.0.0%2B26.3.jar",
+                     "size":  110433
+                 },
+                 {
+                     "file":  "PlayerAnimationLibMerged-1.3.0+mc.26.x.jar",
+                     "url":  "https://cdn.modrinth.com/data/ha1mEyJS/versions/fN0Xg4Uq/PlayerAnimationLibMerged-1.3.0%2Bmc.26.x.jar",
+                     "size":  1495813
+                 },
+                 {
+                     "file":  "trinkets-4.2.1+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/XaT8sLP6/versions/lVR1OKgV/trinkets-4.2.1%2B26.3.jar",
+                     "size":  663821
+                 },
+                 {
+                     "file":  "spell_power-fabric-1.6.2+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/8ooWzSQP/versions/YdRPWTj8/spell_power-fabric-1.6.2%2B26.3.jar",
+                     "size":  226520
+                 }
+             ],
+    "resourcePacks":  [
+                          {
+                              "file":  "FreshAnimations_v1.11.2_26.1+.zip",
+                              "url":  "https://cdn.modrinth.com/data/50dA9Sha/versions/xfE3qfr5/FreshAnimations_v1.11.2_26.1%2B.zip",
+                              "size":  778725
+                          },
+                          {
+                              "file":  "FA+Player-v1.1.zip",
+                              "url":  "https://cdn.modrinth.com/data/TAIMVZCL/versions/Wj7NeGjP/FA%2BPlayer-v1.1.zip",
+                              "size":  110203
+                          }
+                      ],
+    "shaders":  [
+                    {
+                        "id":  "reimagined",
+                        "label":  "Complementary Reimagined (인기 1위 · 바닐라 감성)",
+                        "file":  "ComplementaryReimagined_r5.10.1.zip",
+                        "url":  "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
+                        "size":  567666
+                    },
+                    {
+                        "id":  "bsl",
+                        "label":  "BSL Shaders (인기 2위 · 화사하고 따뜻한 감성)",
+                        "file":  "BSL_v10.1.9.zip",
+                        "url":  "https://cdn.modrinth.com/data/Q1vvjJYV/versions/UOovZBcu/BSL_v10.1.9.zip",
+                        "size":  1137645
+                    },
+                    {
+                        "id":  "photon",
+                        "label":  "Photon Shaders (고사양 추천 · 실사 3D 구름 · 유색 광원)",
+                        "file":  "photon_v1.4.zip",
+                        "url":  "https://cdn.modrinth.com/data/lLqFfGNs/versions/BnGklH5y/photon_v1.4.zip",
+                        "size":  3857333
+                    },
+                    {
+                        "id":  "bliss",
+                        "label":  "Bliss Shaders (고사양 시네마틱 · 실사 대기 · 계절/날씨 특화)",
+                        "file":  "Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip",
+                        "url":  "https://cdn.modrinth.com/data/ZvMtQlho/versions/kC2Y8q1P/Bliss_v2.1.2_%28Chocapic13_Shaders_edit%29.zip",
+                        "size":  1791406
+                    }
+                ]
+}

@@ -1,0 +1,1442 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Text;
+using System.IO;
+using System.Net;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Web.Script.Serialization;
+using System.Windows.Forms;
+
+namespace McDongariLauncher
+{
+    internal class FileItem
+    {
+        public string file { get; set; }
+        public string url { get; set; }
+        public long size { get; set; }
+    }
+
+    internal class ShaderItem : FileItem
+    {
+        public string id { get; set; }
+        public string label { get; set; }
+    }
+
+    internal class PackManifest
+    {
+        public string appName { get; set; }
+        public string packVersion { get; set; }
+        public string minecraftVersion { get; set; }
+        public string fabricLoader { get; set; }
+        public string profileId { get; set; }
+        public string profileName { get; set; }
+        public string gameDirName { get; set; }
+        public string serverName { get; set; }
+        public string serverAddress { get; set; }
+        public string remoteManifestUrl { get; set; }
+        public List<FileItem> mods { get; set; }
+        public List<FileItem> resourcePacks { get; set; }
+        public List<ShaderItem> shaders { get; set; }
+    }
+
+    internal class UserSettings
+    {
+        public string selectedShaderId { get; set; }
+        public int ramGb { get; set; }
+    }
+
+    internal static class ManifestLoader
+    {
+        public static PackManifest Load(Action<string> log)
+        {
+            JavaScriptSerializer ser = new JavaScriptSerializer();
+            ser.MaxJsonLength = int.MaxValue;
+            PackManifest m = null;
+
+            string exeDir = AppDomain.CurrentDomain.BaseDirectory;
+            string localPath = Path.Combine(exeDir, "manifest.json");
+            if (File.Exists(localPath))
+            {
+                string json = File.ReadAllText(localPath, Encoding.UTF8);
+                m = ser.Deserialize<PackManifest>(json);
+                if (log != null) log("로컬 manifest.json을 불러왔습니다.");
+            }
+            else
+            {
+                Assembly asm = Assembly.GetExecutingAssembly();
+                using (Stream s = asm.GetManifestResourceStream("manifest.json"))
+                {
+                    if (s == null) throw new Exception("내장 manifest.json 리소스를 찾을 수 없습니다.");
+                    using (StreamReader sr = new StreamReader(s, Encoding.UTF8))
+                    {
+                        m = ser.Deserialize<PackManifest>(sr.ReadToEnd());
+                    }
+                }
+            }
+
+            if (m != null && !string.IsNullOrEmpty(m.remoteManifestUrl))
+            {
+                try
+                {
+                    if (log != null) log("온라인 최신 모드 목록 확인 중...");
+                    string sep = m.remoteManifestUrl.Contains("?") ? "&" : "?";
+                    string url = m.remoteManifestUrl + sep + "t=" + DateTime.UtcNow.Ticks;
+                    using (WebClient wc = CreateClient())
+                    {
+                        wc.CachePolicy = new System.Net.Cache.RequestCachePolicy(System.Net.Cache.RequestCacheLevel.NoCacheNoStore);
+                        string remoteJson = wc.DownloadString(url);
+                        PackManifest remote = ser.Deserialize<PackManifest>(remoteJson);
+                        if (remote != null && remote.mods != null && remote.mods.Count > 0)
+                        {
+                            if (string.IsNullOrEmpty(remote.remoteManifestUrl)) remote.remoteManifestUrl = m.remoteManifestUrl;
+                            m = remote;
+                            if (log != null) log("온라인 최신 목록(v" + m.packVersion + ", 모드 " + m.mods.Count + "개)을 적용했습니다.");
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    if (log != null) log("[안내] 온라인 목록 확인 건너뜀: " + ex.Message);
+                }
+            }
+
+            return m;
+        }
+
+        public static WebClient CreateClient()
+        {
+            WebClient wc = new WebClient();
+            wc.Encoding = Encoding.UTF8;
+            wc.Headers.Add("User-Agent", "McDongariLauncher/1.0");
+            return wc;
+        }
+    }
+
+    internal static class ServersDatHelper
+    {
+        private class ServerEntry
+        {
+            public string Name;
+            public string Ip;
+            public byte AcceptTextures;
+        }
+
+        public static void EnsureServer(string serversDatPath, string serverName, string serverIp)
+        {
+            if (string.IsNullOrEmpty(serverIp)) return;
+            List<ServerEntry> list = new List<ServerEntry>();
+
+            if (File.Exists(serversDatPath))
+            {
+                try { list = ReadServers(serversDatPath); }
+                catch
+                {
+                    try { File.Copy(serversDatPath, serversDatPath + ".bak", true); } catch { }
+                    list = new List<ServerEntry>();
+                }
+            }
+
+            bool updated = false;
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (string.Equals(list[i].Name, serverName, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(list[i].Ip, serverIp, StringComparison.OrdinalIgnoreCase))
+                {
+                    list[i].Name = serverName;
+                    list[i].Ip = serverIp;
+                    list[i].AcceptTextures = 1;
+                    updated = true;
+                    break;
+                }
+            }
+
+            if (!updated)
+            {
+                ServerEntry se = new ServerEntry();
+                se.Name = serverName;
+                se.Ip = serverIp;
+                se.AcceptTextures = 1;
+                list.Insert(0, se);
+            }
+
+            WriteServers(serversDatPath, list);
+        }
+
+        private static List<ServerEntry> ReadServers(string path)
+        {
+            List<ServerEntry> result = new List<ServerEntry>();
+            byte[] data = File.ReadAllBytes(path);
+            using (MemoryStream ms = new MemoryStream(data))
+            {
+                if (ms.ReadByte() != 10) return result;
+                ReadNbtString(ms);
+                while (true)
+                {
+                    int tag = ms.ReadByte();
+                    if (tag <= 0) break;
+                    string name = ReadNbtString(ms);
+                    if (tag == 9 && name == "servers")
+                    {
+                        int elemType = ms.ReadByte();
+                        int count = ReadIntBE(ms);
+                        if (elemType == 10)
+                        {
+                            for (int i = 0; i < count; i++)
+                            {
+                                ServerEntry se = new ServerEntry();
+                                se.AcceptTextures = 1;
+                                while (true)
+                                {
+                                    int subTag = ms.ReadByte();
+                                    if (subTag <= 0) break;
+                                    string subName = ReadNbtString(ms);
+                                    if (subTag == 8)
+                                    {
+                                        string val = ReadNbtString(ms);
+                                        if (subName == "name") se.Name = val;
+                                        else if (subName == "ip") se.Ip = val;
+                                    }
+                                    else if (subTag == 1)
+                                    {
+                                        byte bv = (byte)ms.ReadByte();
+                                        if (subName == "acceptTextures") se.AcceptTextures = bv;
+                                    }
+                                    else SkipPayload(ms, subTag);
+                                }
+                                if (!string.IsNullOrEmpty(se.Ip))
+                                {
+                                    if (string.IsNullOrEmpty(se.Name)) se.Name = se.Ip;
+                                    result.Add(se);
+                                }
+                            }
+                        }
+                        else for (int i = 0; i < count; i++) SkipPayload(ms, elemType);
+                    }
+                    else SkipPayload(ms, tag);
+                }
+            }
+            return result;
+        }
+
+        private static void SkipPayload(Stream s, int tag)
+        {
+            switch (tag)
+            {
+                case 1: s.Position += 1; break;
+                case 2: s.Position += 2; break;
+                case 3: s.Position += 4; break;
+                case 4: s.Position += 8; break;
+                case 5: s.Position += 4; break;
+                case 6: s.Position += 8; break;
+                case 7: s.Position += ReadIntBE(s); break;
+                case 8: ReadNbtString(s); break;
+                case 9:
+                    int et = s.ReadByte();
+                    int cnt = ReadIntBE(s);
+                    for (int i = 0; i < cnt; i++) SkipPayload(s, et);
+                    break;
+                case 10:
+                    while (true)
+                    {
+                        int t = s.ReadByte();
+                        if (t <= 0) break;
+                        ReadNbtString(s);
+                        SkipPayload(s, t);
+                    }
+                    break;
+                case 11: s.Position += ReadIntBE(s) * 4; break;
+                case 12: s.Position += ReadIntBE(s) * 8; break;
+            }
+        }
+
+        private static void WriteServers(string path, List<ServerEntry> list)
+        {
+            using (MemoryStream ms = new MemoryStream())
+            {
+                ms.WriteByte(10); WriteNbtString(ms, "");
+                ms.WriteByte(9); WriteNbtString(ms, "servers");
+                ms.WriteByte(10); WriteIntBE(ms, list.Count);
+                foreach (ServerEntry se in list)
+                {
+                    ms.WriteByte(8); WriteNbtString(ms, "name"); WriteNbtString(ms, se.Name);
+                    ms.WriteByte(8); WriteNbtString(ms, "ip"); WriteNbtString(ms, se.Ip);
+                    ms.WriteByte(1); WriteNbtString(ms, "acceptTextures"); ms.WriteByte(se.AcceptTextures);
+                    ms.WriteByte(0);
+                }
+                ms.WriteByte(0);
+                File.WriteAllBytes(path, ms.ToArray());
+            }
+        }
+
+        private static string ReadNbtString(Stream s)
+        {
+            int len = (s.ReadByte() << 8) | s.ReadByte();
+            byte[] buf = new byte[len];
+            s.Read(buf, 0, len);
+            return Encoding.UTF8.GetString(buf);
+        }
+
+        private static void WriteNbtString(Stream s, string val)
+        {
+            byte[] buf = Encoding.UTF8.GetBytes(val ?? "");
+            s.WriteByte((byte)((buf.Length >> 8) & 0xFF));
+            s.WriteByte((byte)(buf.Length & 0xFF));
+            s.Write(buf, 0, buf.Length);
+        }
+
+        private static int ReadIntBE(Stream s)
+        {
+            return (s.ReadByte() << 24) | (s.ReadByte() << 16) | (s.ReadByte() << 8) | s.ReadByte();
+        }
+
+        private static void WriteIntBE(Stream s, int v)
+        {
+            s.WriteByte((byte)((v >> 24) & 0xFF));
+            s.WriteByte((byte)((v >> 16) & 0xFF));
+            s.WriteByte((byte)((v >> 8) & 0xFF));
+            s.WriteByte((byte)(v & 0xFF));
+        }
+    }
+
+    internal static class SyncEngine
+    {
+        public static string GetMcDir()
+        {
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".minecraft");
+        }
+
+        public static string GetGameDir(PackManifest m)
+        {
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), m.gameDirName);
+        }
+
+        public static UserSettings LoadUserSettings(PackManifest m)
+        {
+            UserSettings us = new UserSettings();
+            us.selectedShaderId = (m.shaders != null && m.shaders.Count > 0) ? m.shaders[0].id : "off";
+            us.ramGb = 6;
+            try
+            {
+                string path = Path.Combine(GetGameDir(m), "dongari-settings.json");
+                if (File.Exists(path))
+                {
+                    JavaScriptSerializer ser = new JavaScriptSerializer();
+                    UserSettings loaded = ser.Deserialize<UserSettings>(File.ReadAllText(path, Encoding.UTF8));
+                    if (loaded != null)
+                    {
+                        if (!string.IsNullOrEmpty(loaded.selectedShaderId)) us.selectedShaderId = loaded.selectedShaderId;
+                        if (loaded.ramGb >= 2 && loaded.ramGb <= 32) us.ramGb = loaded.ramGb;
+                    }
+                }
+            }
+            catch { }
+            return us;
+        }
+
+        public static void SaveUserSettings(PackManifest m, UserSettings us)
+        {
+            try
+            {
+                string gameDir = GetGameDir(m);
+                Directory.CreateDirectory(gameDir);
+                string path = Path.Combine(gameDir, "dongari-settings.json");
+                JavaScriptSerializer ser = new JavaScriptSerializer();
+                File.WriteAllText(path, ser.Serialize(us), new UTF8Encoding(false));
+            }
+            catch { }
+        }
+
+        public static bool IsOfficialLauncherRunning()
+        {
+            string[] names = new string[] { "Minecraft", "MinecraftLauncher" };
+            foreach (string n in names)
+            {
+                try { if (Process.GetProcessesByName(n).Length > 0) return true; } catch { }
+            }
+            return false;
+        }
+
+        public static void RunSync(PackManifest m, string selectedShaderId, int ramGb, Action<string> log, Action<int, int, string> onProgress)
+        {
+            string mcDir = GetMcDir();
+            string gameDir = GetGameDir(m);
+            string versionId = string.Format("fabric-loader-{0}-{1}", m.fabricLoader, m.minecraftVersion);
+            string verDir = Path.Combine(mcDir, Path.Combine("versions", versionId));
+            string modsDir = Path.Combine(gameDir, "mods");
+            string rpDir = Path.Combine(gameDir, "resourcepacks");
+            string shaderDir = Path.Combine(gameDir, "shaderpacks");
+            string configDir = Path.Combine(gameDir, "config");
+
+            Directory.CreateDirectory(verDir);
+            Directory.CreateDirectory(modsDir);
+            Directory.CreateDirectory(rpDir);
+            Directory.CreateDirectory(shaderDir);
+            Directory.CreateDirectory(configDir);
+
+            int totalFiles = (m.mods != null ? m.mods.Count : 0)
+                           + (m.resourcePacks != null ? m.resourcePacks.Count : 0)
+                           + (m.shaders != null ? m.shaders.Count : 0);
+            int totalSteps = totalFiles + 5;
+            int step = 0;
+
+            step++;
+            if (onProgress != null) onProgress(step, totalSteps, "Fabric " + m.minecraftVersion + " 프로필 확인 중...");
+            string profJsonPath = Path.Combine(verDir, versionId + ".json");
+            string profUrl = string.Format("https://meta.fabricmc.net/v2/versions/loader/{0}/{1}/profile/json", m.minecraftVersion, m.fabricLoader);
+            using (WebClient wc = ManifestLoader.CreateClient()) { wc.DownloadFile(profUrl, profJsonPath); }
+            log("[1/5] Fabric " + m.minecraftVersion + " (" + m.fabricLoader + ") 런처 버전 설정 완료");
+
+            step++;
+            if (onProgress != null) onProgress(step, totalSteps, "공식 런처 프로필 등록 중...");
+            RegisterOfficialProfile(mcDir, gameDir, m, versionId, ramGb);
+            log("[2/5] 공식 런처 프로필 등록 완료: " + m.profileName + " (RAM " + ramGb + "GB)");
+
+            step++;
+            if (onProgress != null) onProgress(step, totalSteps, "구버전·중복 모드 정리 중...");
+            HashSet<string> expectedMods = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (m.mods != null) { foreach (FileItem fi in m.mods) expectedMods.Add(fi.file); }
+            int removed = 0;
+            foreach (string existing in Directory.GetFiles(modsDir, "*.jar"))
+            {
+                string fn = Path.GetFileName(existing);
+                if (!expectedMods.Contains(fn))
+                {
+                    File.Delete(existing);
+                    log("  [정리] 구버전/중복 모드 제거: " + fn);
+                    removed++;
+                }
+            }
+            log("[3/5] 독립 폴더 격리 및 구버전 정리 완료 (제거 " + removed + "개)");
+
+            int fileIdx = 0;
+            if (m.mods != null)
+                foreach (FileItem fi in m.mods) { fileIdx++; step++; DownloadIfNeeded(fi, Path.Combine(modsDir, fi.file), fileIdx, totalFiles, step, totalSteps, log, onProgress); }
+            if (m.resourcePacks != null)
+                foreach (FileItem fi in m.resourcePacks) { fileIdx++; step++; DownloadIfNeeded(fi, Path.Combine(rpDir, fi.file), fileIdx, totalFiles, step, totalSteps, log, onProgress); }
+            if (m.shaders != null)
+                foreach (ShaderItem si in m.shaders) { fileIdx++; step++; DownloadIfNeeded(si, Path.Combine(shaderDir, si.file), fileIdx, totalFiles, step, totalSteps, log, onProgress); }
+            log("[4/5] 모드·리소스팩·셰이더 총 " + totalFiles + "개 동기화 완료");
+
+            step++;
+            if (onProgress != null) onProgress(step, totalSteps, "셰이더·리소스팩·서버 자동 설정 중...");
+            ConfigureResourcePacks(Path.Combine(gameDir, "options.txt"), m.resourcePacks);
+            string shaderLabel = ConfigureIrisShader(Path.Combine(configDir, "iris.properties"), m.shaders, selectedShaderId);
+            ServersDatHelper.EnsureServer(Path.Combine(gameDir, "servers.dat"), m.serverName, m.serverAddress);
+
+            UserSettings us = new UserSettings();
+            us.selectedShaderId = selectedShaderId;
+            us.ramGb = ramGb;
+            SaveUserSettings(m, us);
+
+            step = totalSteps;
+            if (onProgress != null) onProgress(step, totalSteps, "준비 완료 · 공식 런처를 실행합니다");
+            log("[5/5] 설정 완료 → 셰이더: " + shaderLabel + " / 서버: " + m.serverName + " (" + m.serverAddress + ")");
+        }
+
+        private static void DownloadIfNeeded(FileItem fi, string dest, int fIdx, int fTotal, int step, int totalSteps, Action<string> log, Action<int, int, string> onProgress)
+        {
+            if (File.Exists(dest) && new FileInfo(dest).Length == fi.size)
+            {
+                if (onProgress != null) onProgress(step, totalSteps, string.Format("확인 중 ({0}/{1}) · {2}", fIdx, fTotal, fi.file));
+                return;
+            }
+            if (onProgress != null) onProgress(step, totalSteps, string.Format("다운로드 ({0}/{1}) · {2}", fIdx, fTotal, fi.file));
+            log(string.Format("  [{0}/{1}] 다운로드: {2}", fIdx, fTotal, fi.file));
+            string tmp = dest + ".tmp";
+            using (WebClient wc = ManifestLoader.CreateClient()) { wc.DownloadFile(fi.url, tmp); }
+            if (File.Exists(dest)) File.Delete(dest);
+            File.Move(tmp, dest);
+        }
+
+        private static void RegisterOfficialProfile(string mcDir, string gameDir, PackManifest m, string versionId, int ramGb)
+        {
+            string lpPath = Path.Combine(mcDir, "launcher_profiles.json");
+            JavaScriptSerializer ser = new JavaScriptSerializer();
+            ser.MaxJsonLength = int.MaxValue;
+
+            Dictionary<string, object> root;
+            if (File.Exists(lpPath))
+            {
+                File.Copy(lpPath, lpPath + ".bak", true);
+                root = ser.Deserialize<Dictionary<string, object>>(File.ReadAllText(lpPath, Encoding.UTF8));
+                if (root == null) root = new Dictionary<string, object>();
+            }
+            else
+            {
+                root = new Dictionary<string, object>();
+                root["version"] = 3;
+            }
+
+            Dictionary<string, object> profiles;
+            if (root.ContainsKey("profiles") && root["profiles"] is Dictionary<string, object>)
+                profiles = (Dictionary<string, object>)root["profiles"];
+            else
+            {
+                profiles = new Dictionary<string, object>();
+                root["profiles"] = profiles;
+            }
+
+            string now = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ss.fffZ");
+            Dictionary<string, object> prof = new Dictionary<string, object>();
+            prof["created"] = now;
+            prof["gameDir"] = gameDir;
+            prof["icon"] = "Grass";
+            prof["javaArgs"] = string.Format("-Xmx{0}G -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M", ramGb);
+            prof["lastUsed"] = now;
+            prof["lastVersionId"] = versionId;
+            prof["name"] = m.profileName;
+            prof["type"] = "custom";
+
+            profiles[m.profileId] = prof;
+            File.WriteAllText(lpPath, ser.Serialize(root), new UTF8Encoding(false));
+        }
+
+        private static void ConfigureResourcePacks(string optPath, List<FileItem> rps)
+        {
+            if (rps == null || rps.Count == 0) return;
+            List<string> reqNames = new List<string>();
+            foreach (FileItem rp in rps) reqNames.Add("file/" + rp.file);
+
+            if (!File.Exists(optPath))
+            {
+                List<string> all = new List<string>();
+                all.Add("\"vanilla\""); all.Add("\"fabric\"");
+                foreach (string r in reqNames) all.Add("\"" + r + "\"");
+                File.WriteAllText(optPath, "resourcePacks:[" + string.Join(",", all.ToArray()) + "]\r\n", new UTF8Encoding(false));
+                return;
+            }
+
+            string text = File.ReadAllText(optPath, Encoding.UTF8);
+            Match match = Regex.Match(text, @"(?m)^resourcePacks:\[(.*)\]\r?$");
+            if (match.Success)
+            {
+                string inner = match.Groups[1].Value;
+                bool changed = false;
+                foreach (string r in reqNames)
+                {
+                    if (inner.IndexOf(r, StringComparison.OrdinalIgnoreCase) < 0)
+                    {
+                        inner = string.IsNullOrEmpty(inner.Trim()) ? ("\"" + r + "\"") : (inner + ",\"" + r + "\"");
+                        changed = true;
+                    }
+                }
+                if (changed)
+                {
+                    text = Regex.Replace(text, @"(?m)^resourcePacks:\[.*\]", "resourcePacks:[" + inner + "]");
+                    File.WriteAllText(optPath, text, new UTF8Encoding(false));
+                }
+            }
+            else
+            {
+                List<string> all = new List<string>();
+                all.Add("\"vanilla\""); all.Add("\"fabric\"");
+                foreach (string r in reqNames) all.Add("\"" + r + "\"");
+                text = text.TrimEnd('\r', '\n') + "\r\nresourcePacks:[" + string.Join(",", all.ToArray()) + "]\r\n";
+                File.WriteAllText(optPath, text, new UTF8Encoding(false));
+            }
+        }
+
+        private static string ConfigureIrisShader(string irisPropPath, List<ShaderItem> shaders, string selectedShaderId)
+        {
+            ShaderItem chosen = null;
+            if (shaders != null && selectedShaderId != "off")
+            {
+                foreach (ShaderItem si in shaders)
+                {
+                    if (string.Equals(si.id, selectedShaderId, StringComparison.OrdinalIgnoreCase)) { chosen = si; break; }
+                }
+            }
+
+            Dictionary<string, string> props = new Dictionary<string, string>();
+            if (File.Exists(irisPropPath))
+            {
+                foreach (string line in File.ReadAllLines(irisPropPath, Encoding.UTF8))
+                {
+                    string t = line.Trim();
+                    if (string.IsNullOrEmpty(t) || t.StartsWith("#")) continue;
+                    int eq = t.IndexOf('=');
+                    if (eq > 0) props[t.Substring(0, eq).Trim()] = t.Substring(eq + 1).Trim();
+                }
+            }
+
+            if (chosen != null) { props["shaderPack"] = chosen.file; props["enableShaders"] = "true"; }
+            else { props["enableShaders"] = "false"; }
+
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("# Managed by McDongari Launcher");
+            foreach (KeyValuePair<string, string> kv in props) sb.AppendLine(kv.Key + "=" + kv.Value);
+            File.WriteAllText(irisPropPath, sb.ToString(), new UTF8Encoding(false));
+            return chosen != null ? chosen.label : "사용 안 함";
+        }
+
+        public static bool LaunchOfficialMinecraft(Action<string> log)
+        {
+            string[] exeCandidates = new string[]
+            {
+                @"C:\XboxGames\Minecraft Launcher\Content\Minecraft.exe",
+                @"C:\Program Files (x86)\Minecraft Launcher\MinecraftLauncher.exe",
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Microsoft\WindowsApps\Minecraft.exe")
+            };
+            foreach (string p in exeCandidates)
+            {
+                if (File.Exists(p))
+                {
+                    Process.Start(new ProcessStartInfo(p) { UseShellExecute = true });
+                    log("공식 마인크래프트 런처를 실행했습니다.");
+                    return true;
+                }
+            }
+            try
+            {
+                Process.Start(new ProcessStartInfo("explorer.exe", @"shell:AppsFolder\Microsoft.4297127D64EC6_8wekyb3d8bbwe!Minecraft") { UseShellExecute = true });
+                log("공식 마인크래프트 런처(Store)를 실행했습니다.");
+                return true;
+            }
+            catch { return false; }
+        }
+    }
+
+    // ---- Custom Minimalist Drawing Helpers ----
+    internal static class Gfx
+    {
+        public static GraphicsPath RoundedRect(RectangleF r, float radius)
+        {
+            GraphicsPath path = new GraphicsPath();
+            float d = radius * 2f;
+            if (d > r.Width) d = r.Width;
+            if (d > r.Height) d = r.Height;
+            if (d <= 0.1f) { path.AddRectangle(r); return path; }
+            path.AddArc(r.X, r.Y, d, d, 180, 90);
+            path.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+            path.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
+            path.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+            path.CloseFigure();
+            return path;
+        }
+    }
+
+    internal class ShaderOptionTile : Control
+    {
+        public string ShaderId { get; set; }
+        public string TitleText { get; set; }
+        public string TagText { get; set; }
+        private bool _selected;
+        private bool _hovered;
+
+        public bool Selected
+        {
+            get { return _selected; }
+            set { if (_selected != value) { _selected = value; Invalidate(); } }
+        }
+
+        public ShaderOptionTile()
+        {
+            this.SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.SupportsTransparentBackColor, true);
+            this.BackColor = Color.Transparent;
+            this.Cursor = Cursors.Hand;
+        }
+
+        protected override void OnMouseEnter(EventArgs e) { _hovered = true; Invalidate(); base.OnMouseEnter(e); }
+        protected override void OnMouseLeave(EventArgs e) { _hovered = false; Invalidate(); base.OnMouseLeave(e); }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+
+            RectangleF rect = new RectangleF(0.5f, 0.5f, this.Width - 1.5f, this.Height - 1.5f);
+            Color fill = _selected ? Color.FromArgb(255, 255, 255) : (_hovered ? Color.FromArgb(252, 251, 248) : Color.FromArgb(249, 248, 244));
+            Color border = _selected ? Color.FromArgb(28, 27, 25) : (_hovered ? Color.FromArgb(204, 200, 191) : Color.FromArgb(230, 227, 220));
+
+            using (GraphicsPath path = Gfx.RoundedRect(rect, 9f))
+            {
+                using (SolidBrush br = new SolidBrush(fill)) g.FillPath(br, path);
+                using (Pen pen = new Pen(border, _selected ? 1.4f : 1f)) g.DrawPath(pen, path);
+            }
+
+            // Minimal dot indicator
+            float dotSize = 7.5f;
+            float dotY = (this.Height - dotSize) / 2f;
+            RectangleF dotRect = new RectangleF(15f, dotY, dotSize, dotSize);
+            if (_selected)
+            {
+                using (SolidBrush br = new SolidBrush(Color.FromArgb(28, 27, 25))) g.FillEllipse(br, dotRect);
+            }
+            else
+            {
+                using (Pen pen = new Pen(Color.FromArgb(190, 186, 177), 1.3f)) g.DrawEllipse(pen, dotRect);
+            }
+
+            // Title
+            Color titleCol = _selected ? Color.FromArgb(24, 24, 23) : Color.FromArgb(68, 66, 62);
+            using (Font f = new Font("맑은 고딕", 9.3f, _selected ? FontStyle.Bold : FontStyle.Regular))
+            using (SolidBrush br = new SolidBrush(titleCol))
+            {
+                SizeF sz = g.MeasureString(TitleText, f);
+                g.DrawString(TitleText, f, br, 34f, (this.Height - sz.Height) / 2f);
+            }
+
+            // Subtle right-aligned tag
+            if (!string.IsNullOrEmpty(TagText))
+            {
+                Color tagCol = _selected ? Color.FromArgb(94, 91, 84) : Color.FromArgb(150, 146, 138);
+                using (Font f = new Font("맑은 고딕", 8.1f, FontStyle.Regular))
+                using (SolidBrush br = new SolidBrush(tagCol))
+                {
+                    SizeF sz = g.MeasureString(TagText, f);
+                    g.DrawString(TagText, f, br, this.Width - sz.Width - 14f, (this.Height - sz.Height) / 2f);
+                }
+            }
+        }
+    }
+
+    internal class SegmentedRamBar : Control
+    {
+        private readonly int[] _values = new int[] { 4, 6, 8 };
+        private readonly string[] _labels = new string[] { "4 GB", "6 GB", "8 GB" };
+        private int _selectedIndex = 1;
+        private int _hoverIndex = -1;
+
+        public event EventHandler SelectionChanged;
+
+        public int SelectedRamGb
+        {
+            get { return _values[_selectedIndex]; }
+            set
+            {
+                if (value <= 4) _selectedIndex = 0;
+                else if (value >= 8) _selectedIndex = 2;
+                else _selectedIndex = 1;
+                Invalidate();
+            }
+        }
+
+        public SegmentedRamBar()
+        {
+            this.SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.SupportsTransparentBackColor, true);
+            this.BackColor = Color.Transparent;
+            this.Cursor = Cursors.Hand;
+        }
+
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            int idx = (int)(e.X / (this.Width / 3f));
+            if (idx < 0) idx = 0; if (idx > 2) idx = 2;
+            if (idx != _hoverIndex) { _hoverIndex = idx; Invalidate(); }
+            base.OnMouseMove(e);
+        }
+
+        protected override void OnMouseLeave(EventArgs e) { _hoverIndex = -1; Invalidate(); base.OnMouseLeave(e); }
+
+        protected override void OnMouseClick(MouseEventArgs e)
+        {
+            int idx = (int)(e.X / (this.Width / 3f));
+            if (idx < 0) idx = 0; if (idx > 2) idx = 2;
+            if (idx != _selectedIndex)
+            {
+                _selectedIndex = idx;
+                Invalidate();
+                if (SelectionChanged != null) SelectionChanged(this, EventArgs.Empty);
+            }
+            base.OnMouseClick(e);
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+
+            RectangleF bg = new RectangleF(0.5f, 0.5f, this.Width - 1.5f, this.Height - 1.5f);
+            using (GraphicsPath p = Gfx.RoundedRect(bg, 8f))
+            {
+                using (SolidBrush br = new SolidBrush(Color.FromArgb(236, 234, 227))) g.FillPath(br, p);
+                using (Pen pen = new Pen(Color.FromArgb(223, 220, 212), 1f)) g.DrawPath(pen, p);
+            }
+
+            float segW = (this.Width - 6f) / 3f;
+            for (int i = 0; i < 3; i++)
+            {
+                RectangleF r = new RectangleF(3f + i * segW, 3f, segW, this.Height - 6f);
+                if (i == _selectedIndex)
+                {
+                    using (GraphicsPath p = Gfx.RoundedRect(r, 6f))
+                    {
+                        using (SolidBrush br = new SolidBrush(Color.FromArgb(255, 255, 255))) g.FillPath(br, p);
+                        using (Pen pen = new Pen(Color.FromArgb(214, 211, 202), 1f)) g.DrawPath(pen, p);
+                    }
+                }
+                else if (i == _hoverIndex)
+                {
+                    using (GraphicsPath p = Gfx.RoundedRect(r, 6f))
+                    using (SolidBrush br = new SolidBrush(Color.FromArgb(245, 243, 238)))
+                        g.FillPath(br, p);
+                }
+
+                Color tc = (i == _selectedIndex) ? Color.FromArgb(24, 24, 23) : Color.FromArgb(124, 120, 112);
+                using (Font f = new Font("맑은 고딕", 8.8f, i == _selectedIndex ? FontStyle.Bold : FontStyle.Regular))
+                using (SolidBrush br = new SolidBrush(tc))
+                {
+                    SizeF sz = g.MeasureString(_labels[i], f);
+                    g.DrawString(_labels[i], f, br, r.X + (r.Width - sz.Width) / 2f, r.Y + (r.Height - sz.Height) / 2f);
+                }
+            }
+        }
+    }
+
+    internal class ThinProgressBar : Control
+    {
+        private float _ratio = 0f;
+        public void SetProgress(int cur, int max)
+        {
+            _ratio = (max <= 0) ? 0f : Math.Max(0f, Math.Min(1f, (float)cur / (float)max));
+            Invalidate();
+        }
+
+        public ThinProgressBar()
+        {
+            this.SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.SupportsTransparentBackColor, true);
+            this.BackColor = Color.Transparent;
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            RectangleF track = new RectangleF(0, 0, this.Width - 1f, this.Height - 1f);
+            using (GraphicsPath tp = Gfx.RoundedRect(track, this.Height / 2f))
+            using (SolidBrush tb = new SolidBrush(Color.FromArgb(230, 227, 220)))
+                g.FillPath(tb, tp);
+
+            if (_ratio > 0.005f)
+            {
+                float w = Math.Max(this.Height, (this.Width - 1f) * _ratio);
+                RectangleF fill = new RectangleF(0, 0, w, this.Height - 1f);
+                using (GraphicsPath fp = Gfx.RoundedRect(fill, this.Height / 2f))
+                using (SolidBrush fb = new SolidBrush(Color.FromArgb(28, 27, 25)))
+                    g.FillPath(fb, fp);
+            }
+        }
+    }
+
+    internal class MinimalPrimaryButton : Control
+    {
+        private bool _hovered;
+        private bool _pressed;
+        private bool _busy;
+
+        public bool Busy
+        {
+            get { return _busy; }
+            set { _busy = value; this.Cursor = value ? Cursors.Default : Cursors.Hand; Invalidate(); }
+        }
+
+        public MinimalPrimaryButton()
+        {
+            this.SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.SupportsTransparentBackColor, true);
+            this.BackColor = Color.Transparent;
+            this.Cursor = Cursors.Hand;
+        }
+
+        protected override void OnMouseEnter(EventArgs e) { _hovered = true; Invalidate(); base.OnMouseEnter(e); }
+        protected override void OnMouseLeave(EventArgs e) { _hovered = false; _pressed = false; Invalidate(); base.OnMouseLeave(e); }
+        protected override void OnMouseDown(MouseEventArgs e) { if (!_busy) { _pressed = true; Invalidate(); } base.OnMouseDown(e); }
+        protected override void OnMouseUp(MouseEventArgs e) { _pressed = false; Invalidate(); base.OnMouseUp(e); }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+
+            RectangleF rect = new RectangleF(0.5f, 0.5f, this.Width - 1.5f, this.Height - 1.5f);
+            Color fill;
+            if (_busy) fill = Color.FromArgb(214, 211, 202);
+            else if (_pressed) fill = Color.FromArgb(14, 14, 13);
+            else if (_hovered) fill = Color.FromArgb(48, 46, 42);
+            else fill = Color.FromArgb(28, 27, 25);
+
+            using (GraphicsPath path = Gfx.RoundedRect(rect, 11f))
+            using (SolidBrush br = new SolidBrush(fill))
+                g.FillPath(br, path);
+
+            Color tc = _busy ? Color.FromArgb(120, 117, 110) : Color.FromArgb(250, 249, 245);
+            using (Font f = new Font("맑은 고딕", 10.5f, FontStyle.Bold))
+            using (SolidBrush br = new SolidBrush(tc))
+            {
+                SizeF sz = g.MeasureString(this.Text, f);
+                g.DrawString(this.Text, f, br, (this.Width - sz.Width) / 2f, (this.Height - sz.Height) / 2f);
+            }
+        }
+    }
+
+    internal class MinimalLauncherForm : Form
+    {
+        [DllImport("dwmapi.dll")]
+        private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
+        [DllImport("user32.dll")]
+        private static extern bool ReleaseCapture();
+        [DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, int wParam, int lParam);
+
+        private PackManifest _manifest;
+        private List<ShaderOptionTile> _tiles = new List<ShaderOptionTile>();
+        private SegmentedRamBar _ramBar;
+        private ThinProgressBar _progress;
+        private Label _statusLbl;
+        private MinimalPrimaryButton _playBtn;
+        private StringBuilder _logHistory = new StringBuilder();
+        private bool _isRunning = false;
+
+        private static readonly Color BgCanvas = Color.FromArgb(245, 243, 238);
+        private static readonly Color BorderSubtle = Color.FromArgb(222, 219, 210);
+        private static readonly Color TextPrimary = Color.FromArgb(24, 24, 23);
+        private static readonly Color TextMuted = Color.FromArgb(132, 128, 119);
+
+        public MinimalLauncherForm(PackManifest manifest)
+        {
+            _manifest = manifest;
+            this.SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
+            BuildUi();
+            LoadSavedSelection();
+        }
+
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            try
+            {
+                // Windows 11 native rounded corners + light mode shadow
+                int pref = 2; // DWMWCP_ROUND
+                DwmSetWindowAttribute(this.Handle, 33, ref pref, sizeof(int));
+                int dark = 0;
+                DwmSetWindowAttribute(this.Handle, 20, ref dark, sizeof(int));
+            }
+            catch { }
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            Graphics g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            using (Pen pen = new Pen(BorderSubtle, 1f))
+                g.DrawRectangle(pen, 0, 0, this.Width - 1, this.Height - 1);
+            using (Pen div = new Pen(Color.FromArgb(232, 229, 222), 1f))
+                g.DrawLine(div, 28, 108, this.Width - 28, 108);
+        }
+
+        private void DragWindow(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                ReleaseCapture();
+                SendMessage(this.Handle, 0xA1, 0x2, 0);
+            }
+        }
+
+        private void BuildUi()
+        {
+            int shaderCount = (_manifest.shaders != null ? _manifest.shaders.Count : 0) + 1;
+            int pad = 28;
+            int w = 440;
+            int contentW = w - pad * 2;
+
+            this.Text = _manifest.appName;
+            this.AutoScaleMode = AutoScaleMode.None;
+            this.FormBorderStyle = FormBorderStyle.None;
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.BackColor = BgCanvas;
+            this.ForeColor = TextPrimary;
+            this.Font = new Font("맑은 고딕", 9f);
+            this.MouseDown += DragWindow;
+            try { this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
+
+            // Minimal window controls (top-right)
+            Label closeBtn = CreateWinBtn("×", w - 40, 10);
+            closeBtn.Click += delegate { this.Close(); };
+            this.Controls.Add(closeBtn);
+
+            Label minBtn = CreateWinBtn("—", w - 72, 10);
+            minBtn.Font = new Font("맑은 고딕", 9f);
+            minBtn.Click += delegate { this.WindowState = FormWindowState.Minimized; };
+            this.Controls.Add(minBtn);
+
+            // Hero Header (no box, pure typography + mascot logo)
+            PictureBox emblem = new PictureBox();
+            emblem.Location = new Point(pad - 2, 30);
+            emblem.Size = new Size(52, 52);
+            emblem.BackColor = Color.Transparent;
+            emblem.Image = CreateMinimalEmblem(52);
+            emblem.MouseDown += DragWindow;
+            this.Controls.Add(emblem);
+
+            Label title = new Label();
+            title.Text = _manifest.appName;
+            title.Font = new Font("맑은 고딕", 16.5f, FontStyle.Bold);
+            title.ForeColor = TextPrimary;
+            title.Location = new Point(pad + 58, 33);
+            title.AutoSize = true;
+            title.MouseDown += DragWindow;
+            this.Controls.Add(title);
+
+            Label verPill = new Label();
+            verPill.Text = " 26.3 ";
+            verPill.Font = new Font("Segoe UI", 8f, FontStyle.Bold);
+            verPill.ForeColor = Color.FromArgb(108, 104, 96);
+            verPill.BackColor = Color.FromArgb(234, 231, 224);
+            verPill.Location = new Point(pad + 176, 42);
+            verPill.AutoSize = true;
+            verPill.MouseDown += DragWindow;
+            this.Controls.Add(verPill);
+
+            Label sub = new Label();
+            sub.Text = "농사 · 계절 · 낚시 · 야생동물 · 모션";
+            sub.Font = new Font("맑은 고딕", 8.6f);
+            sub.ForeColor = TextMuted;
+            sub.Location = new Point(pad + 60, 65);
+            sub.AutoSize = true;
+            sub.MouseDown += DragWindow;
+            this.Controls.Add(sub);
+
+            // SHADER section
+            int y = 124;
+            Label shHead = new Label();
+            shHead.Text = "SHADER";
+            shHead.Font = new Font("Segoe UI", 8f, FontStyle.Bold);
+            shHead.ForeColor = TextMuted;
+            shHead.Location = new Point(pad, y);
+            shHead.AutoSize = true;
+            this.Controls.Add(shHead);
+
+            Label srvHint = new Label();
+            srvHint.Text = "● " + _manifest.serverAddress;
+            srvHint.Font = new Font("Segoe UI", 8f, FontStyle.Regular);
+            srvHint.ForeColor = Color.FromArgb(77, 124, 82);
+            srvHint.AutoSize = true;
+            srvHint.Location = new Point(w - pad - TextRenderer.MeasureText(srvHint.Text, srvHint.Font).Width + 4, y);
+            this.Controls.Add(srvHint);
+
+            y += 22;
+            if (_manifest.shaders != null)
+            {
+                foreach (ShaderItem si in _manifest.shaders)
+                {
+                    string mainTitle = si.label;
+                    string tag = "";
+                    int openParen = si.label.IndexOf('(');
+                    if (openParen > 0)
+                    {
+                        mainTitle = si.label.Substring(0, openParen).Trim();
+                        tag = si.label.Substring(openParen + 1).TrimEnd(')').Trim();
+                    }
+                    AddShaderTile(si.id, mainTitle, tag, pad, y, contentW);
+                    y += 44;
+                }
+            }
+            AddShaderTile("off", "셰이더 사용 안 함", "최고 프레임", pad, y, contentW);
+            y += 54;
+
+            // MEMORY section (inline sleek segmented control)
+            Label memHead = new Label();
+            memHead.Text = "MEMORY";
+            memHead.Font = new Font("Segoe UI", 8f, FontStyle.Bold);
+            memHead.ForeColor = TextMuted;
+            memHead.Location = new Point(pad, y + 10);
+            memHead.AutoSize = true;
+            this.Controls.Add(memHead);
+
+            _ramBar = new SegmentedRamBar();
+            _ramBar.Location = new Point(w - pad - 220, y);
+            _ramBar.Size = new Size(220, 34);
+            this.Controls.Add(_ramBar);
+
+            y += 54;
+
+            // Status line + razor-thin progress bar
+            _statusLbl = new Label();
+            _statusLbl.Text = string.Format("준비 완료 · 모드 {0} · 리소스팩 {1} · 셰이더 {2}",
+                _manifest.mods.Count, _manifest.resourcePacks.Count, _manifest.shaders.Count);
+            _statusLbl.Font = new Font("맑은 고딕", 8.4f);
+            _statusLbl.ForeColor = TextMuted;
+            _statusLbl.Location = new Point(pad, y);
+            _statusLbl.Size = new Size(contentW, 18);
+            this.Controls.Add(_statusLbl);
+
+            y += 22;
+            _progress = new ThinProgressBar();
+            _progress.Location = new Point(pad, y);
+            _progress.Size = new Size(contentW, 5);
+            this.Controls.Add(_progress);
+
+            y += 18;
+            // Primary CTA Button
+            _playBtn = new MinimalPrimaryButton();
+            _playBtn.Text = "업데이트 및 게임 시작";
+            _playBtn.Location = new Point(pad, y);
+            _playBtn.Size = new Size(contentW, 46);
+            _playBtn.Click += OnPlayClick;
+            this.Controls.Add(_playBtn);
+
+            y += 58;
+            // Subtle minimal footer links
+            Label linkFolder = CreateFooterLink("게임 폴더", pad, y);
+            linkFolder.Click += OnOpenFolderClick;
+            this.Controls.Add(linkFolder);
+
+            Label sep1 = CreateFooterSep(pad + 64, y);
+            this.Controls.Add(sep1);
+
+            Label linkMods = CreateFooterLink("모드 목록", pad + 78, y);
+            linkMods.Click += OnShowModsClick;
+            this.Controls.Add(linkMods);
+
+            Label sep2 = CreateFooterSep(pad + 142, y);
+            this.Controls.Add(sep2);
+
+            Label linkLog = CreateFooterLink("실행 로그", pad + 156, y);
+            linkLog.Click += OnShowLogClick;
+            this.Controls.Add(linkLog);
+
+            Label verFoot = new Label();
+            verFoot.Text = "v" + _manifest.packVersion;
+            verFoot.Font = new Font("Segoe UI", 8f);
+            verFoot.ForeColor = Color.FromArgb(168, 164, 155);
+            verFoot.AutoSize = true;
+            verFoot.Location = new Point(w - pad - 34, y + 1);
+            this.Controls.Add(verFoot);
+
+            this.ClientSize = new Size(w, y + 32);
+            AppendLog("마크동아리 런처 v" + _manifest.packVersion + " 초기화 완료");
+        }
+
+        private Label CreateWinBtn(string txt, int x, int y)
+        {
+            Label l = new Label();
+            l.Text = txt;
+            l.Font = new Font("Segoe UI", 12f);
+            l.ForeColor = TextMuted;
+            l.BackColor = Color.Transparent;
+            l.TextAlign = ContentAlignment.MiddleCenter;
+            l.Location = new Point(x, y);
+            l.Size = new Size(28, 28);
+            l.Cursor = Cursors.Hand;
+            l.MouseEnter += delegate { l.ForeColor = TextPrimary; };
+            l.MouseLeave += delegate { l.ForeColor = TextMuted; };
+            return l;
+        }
+
+        private Label CreateFooterLink(string txt, int x, int y)
+        {
+            Label l = new Label();
+            l.Text = txt;
+            l.Font = new Font("맑은 고딕", 8.3f);
+            l.ForeColor = TextMuted;
+            l.Location = new Point(x, y);
+            l.AutoSize = true;
+            l.Cursor = Cursors.Hand;
+            l.MouseEnter += delegate { l.ForeColor = TextPrimary; };
+            l.MouseLeave += delegate { l.ForeColor = TextMuted; };
+            return l;
+        }
+
+        private Label CreateFooterSep(int x, int y)
+        {
+            Label l = new Label();
+            l.Text = "·";
+            l.Font = new Font("맑은 고딕", 8.3f);
+            l.ForeColor = Color.FromArgb(196, 192, 184);
+            l.Location = new Point(x, y);
+            l.AutoSize = true;
+            return l;
+        }
+
+        private void AddShaderTile(string id, string title, string tag, int x, int y, int width)
+        {
+            ShaderOptionTile tile = new ShaderOptionTile();
+            tile.ShaderId = id;
+            tile.TitleText = title;
+            tile.TagText = tag;
+            tile.Location = new Point(x, y);
+            tile.Size = new Size(width, 38);
+            tile.Click += delegate { SelectShader(id); };
+            this.Controls.Add(tile);
+            _tiles.Add(tile);
+        }
+
+        private void SelectShader(string id)
+        {
+            foreach (ShaderOptionTile t in _tiles)
+                t.Selected = string.Equals(t.ShaderId, id, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private string GetSelectedShaderId()
+        {
+            foreach (ShaderOptionTile t in _tiles)
+                if (t.Selected) return t.ShaderId;
+            return "off";
+        }
+
+        private Bitmap CreateMinimalEmblem(int size)
+        {
+            try
+            {
+                Assembly asm = Assembly.GetExecutingAssembly();
+                using (Stream s = asm.GetManifestResourceStream("logo.png"))
+                {
+                    if (s != null)
+                    {
+                        using (Image src = Image.FromStream(s))
+                        {
+                            Bitmap dst = new Bitmap(size, size);
+                            using (Graphics g = Graphics.FromImage(dst))
+                            {
+                                g.Clear(Color.Transparent);
+                                g.SmoothingMode = SmoothingMode.HighQuality;
+                                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                                g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                                g.DrawImage(src, 0, 0, size, size);
+                            }
+                            return dst;
+                        }
+                    }
+                }
+            }
+            catch { }
+
+            Bitmap bmp = new Bitmap(size, size);
+            using (Graphics g = Graphics.FromImage(bmp))
+            {
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                RectangleF full = new RectangleF(1f, 1f, size - 2f, size - 2f);
+                using (GraphicsPath clip = Gfx.RoundedRect(full, 10f))
+                {
+                    g.SetClip(clip);
+                    using (SolidBrush dirt = new SolidBrush(Color.FromArgb(138, 109, 82)))
+                        g.FillRectangle(dirt, full);
+                    using (SolidBrush top = new SolidBrush(Color.FromArgb(95, 138, 92)))
+                        g.FillRectangle(top, 0, 0, size, size * 0.42f);
+                }
+            }
+            return bmp;
+        }
+
+        private void LoadSavedSelection()
+        {
+            UserSettings us = SyncEngine.LoadUserSettings(_manifest);
+            SelectShader(us.selectedShaderId);
+            bool any = false;
+            foreach (ShaderOptionTile t in _tiles) if (t.Selected) any = true;
+            if (!any && _tiles.Count > 0) _tiles[0].Selected = true;
+            _ramBar.SelectedRamGb = us.ramGb;
+        }
+
+        private void AppendLog(string msg)
+        {
+            _logHistory.AppendLine("[" + DateTime.Now.ToString("HH:mm:ss") + "] " + msg);
+        }
+
+        private void UpdateProgress(int current, int total, string text)
+        {
+            if (this.InvokeRequired)
+            {
+                this.BeginInvoke(new Action<int, int, string>(UpdateProgress), current, total, text);
+                return;
+            }
+            _progress.SetProgress(current, total);
+            _statusLbl.Text = text;
+            _statusLbl.ForeColor = TextPrimary;
+        }
+
+        private void OnPlayClick(object sender, EventArgs e)
+        {
+            if (_isRunning) return;
+
+            while (SyncEngine.IsOfficialLauncherRunning())
+            {
+                DialogResult dr = MessageBox.Show(
+                    "공식 마인크래프트 런처가 실행 중입니다.\n프로필이 정상 등록되려면 공식 런처를 먼저 닫아주세요.\n\n닫으신 후 [다시 시도]를 누르세요.",
+                    _manifest.appName, MessageBoxButtons.RetryCancel, MessageBoxIcon.Warning);
+                if (dr == DialogResult.Cancel) return;
+            }
+
+            _isRunning = true;
+            _playBtn.Busy = true;
+            _playBtn.Text = "동기화 중...";
+            string shaderId = GetSelectedShaderId();
+            int ramGb = _ramBar.SelectedRamGb;
+
+            Thread t = new Thread(delegate()
+            {
+                try
+                {
+                    // Always check remote manifest fresh before syncing
+                    PackManifest latestManifest = ManifestLoader.Load(AppendLog);
+                    if (latestManifest != null) _manifest = latestManifest;
+
+                    SyncEngine.RunSync(_manifest, shaderId, ramGb, AppendLog, UpdateProgress);
+                    bool launched = SyncEngine.LaunchOfficialMinecraft(AppendLog);
+
+                    this.BeginInvoke(new Action(delegate()
+                    {
+                        _playBtn.Busy = false;
+                        _playBtn.Text = "업데이트 및 게임 시작";
+                        _isRunning = false;
+                        string doneMsg = launched
+                            ? "설치가 완료되어 공식 마인크래프트 런처를 실행했습니다.\n\n왼쪽 아래에서 [" + _manifest.profileName + "] 프로필을 선택해 플레이하세요."
+                            : "설치가 완료되었습니다. 공식 마인크래프트 런처를 켜서 [" + _manifest.profileName + "] 프로필로 실행해 주세요.";
+                        MessageBox.Show(this, doneMsg, _manifest.appName, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }));
+                }
+                catch (Exception ex)
+                {
+                    AppendLog("[오류] " + ex.Message);
+                    this.BeginInvoke(new Action(delegate()
+                    {
+                        _statusLbl.Text = "오류 발생 · 하단 '실행 로그'에서 확인하세요";
+                        _statusLbl.ForeColor = Color.FromArgb(248, 113, 113);
+                        _playBtn.Busy = false;
+                        _playBtn.Text = "업데이트 및 게임 시작";
+                        _isRunning = false;
+                        MessageBox.Show(this, "설치 중 오류가 발생했습니다:\n" + ex.Message, _manifest.appName, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }));
+                }
+            });
+            t.IsBackground = true;
+            t.Start();
+        }
+
+        private void OnOpenFolderClick(object sender, EventArgs e)
+        {
+            string dir = SyncEngine.GetGameDir(_manifest);
+            Directory.CreateDirectory(dir);
+            Process.Start("explorer.exe", dir);
+        }
+
+        private void OnShowModsClick(object sender, EventArgs e)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("[모드 " + _manifest.mods.Count + "개]");
+            foreach (FileItem fi in _manifest.mods) sb.AppendLine(" · " + fi.file);
+            sb.AppendLine();
+            sb.AppendLine("[관절 리소스팩 " + _manifest.resourcePacks.Count + "개]");
+            foreach (FileItem fi in _manifest.resourcePacks) sb.AppendLine(" · " + fi.file);
+            sb.AppendLine();
+            sb.AppendLine("[셰이더 " + _manifest.shaders.Count + "개]");
+            foreach (ShaderItem si in _manifest.shaders) sb.AppendLine(" · " + si.label);
+            ShowDarkDialog("포함 구성", sb.ToString());
+        }
+
+        private void OnShowLogClick(object sender, EventArgs e)
+        {
+            ShowDarkDialog("실행 로그", _logHistory.ToString());
+        }
+
+        private void ShowDarkDialog(string title, string body)
+        {
+            Form dlg = new Form();
+            dlg.Text = _manifest.appName + " · " + title;
+            dlg.ClientSize = new Size(460, 380);
+            dlg.StartPosition = FormStartPosition.CenterParent;
+            dlg.BackColor = BgCanvas;
+            dlg.ForeColor = TextPrimary;
+            dlg.Font = new Font("맑은 고딕", 9f);
+            TextBox tb = new TextBox();
+            tb.Multiline = true;
+            tb.ReadOnly = true;
+            tb.ScrollBars = ScrollBars.Vertical;
+            tb.Dock = DockStyle.Fill;
+            tb.BackColor = Color.FromArgb(255, 255, 255);
+            tb.ForeColor = TextPrimary;
+            tb.BorderStyle = BorderStyle.None;
+            tb.Text = body;
+            dlg.Padding = new Padding(16);
+            dlg.Controls.Add(tb);
+            dlg.ShowDialog(this);
+        }
+    }
+
+    internal static class Program
+    {
+        [DllImport("user32.dll")]
+        private static extern bool SetProcessDPIAware();
+
+        [STAThread]
+        private static int Main(string[] args)
+        {
+            ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072 | (SecurityProtocolType)12288;
+
+            bool syncOnly = false;
+            string cliShader = "reimagined";
+            int cliRam = 6;
+            string cliLogPath = null;
+            string screenshotPath = null;
+
+            foreach (string a in args)
+            {
+                if (a == "--sync-only") syncOnly = true;
+                else if (a.StartsWith("--shader=")) cliShader = a.Substring("--shader=".Length);
+                else if (a.StartsWith("--ram=")) int.TryParse(a.Substring("--ram=".Length), out cliRam);
+                else if (a.StartsWith("--log=")) cliLogPath = a.Substring("--log=".Length);
+                else if (a.StartsWith("--screenshot=")) screenshotPath = a.Substring("--screenshot=".Length);
+            }
+
+            if (syncOnly)
+            {
+                StringBuilder sb = new StringBuilder();
+                Action<string> log = delegate(string s) { sb.AppendLine(s); };
+                try
+                {
+                    PackManifest m = ManifestLoader.Load(log);
+                    SyncEngine.RunSync(m, cliShader, cliRam, log, null);
+                    sb.AppendLine("SYNC_ONLY_OK");
+                    if (!string.IsNullOrEmpty(cliLogPath)) File.WriteAllText(cliLogPath, sb.ToString(), new UTF8Encoding(false));
+                    return 0;
+                }
+                catch (Exception ex)
+                {
+                    sb.AppendLine("SYNC_ONLY_ERR: " + ex.ToString());
+                    if (!string.IsNullOrEmpty(cliLogPath)) File.WriteAllText(cliLogPath, sb.ToString(), new UTF8Encoding(false));
+                    return 1;
+                }
+            }
+
+            try { SetProcessDPIAware(); } catch { }
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+
+            try
+            {
+                PackManifest manifest = ManifestLoader.Load(null);
+                MinimalLauncherForm form = new MinimalLauncherForm(manifest);
+                if (!string.IsNullOrEmpty(screenshotPath))
+                {
+                    form.Load += delegate
+                    {
+                        Bitmap bmp = new Bitmap(form.Width, form.Height);
+                        form.DrawToBitmap(bmp, new Rectangle(0, 0, form.Width, form.Height));
+                        bmp.Save(screenshotPath, System.Drawing.Imaging.ImageFormat.Png);
+                        bmp.Dispose();
+                        form.Close();
+                    };
+                }
+                Application.Run(form);
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("런처 초기화 실패:\n" + ex.Message, "마크동아리", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return 1;
+            }
+        }
+    }
+}
