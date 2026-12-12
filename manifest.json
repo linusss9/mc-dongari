@@ -1,6 +1,6 @@
 {
     "appName":  "마크동아리",
-    "packVersion":  "1.5.1",
+    "packVersion":  "1.6.0",
     "minecraftVersion":  "26.3",
     "fabricLoader":  "0.20.1",
     "profileId":  "mc-dongari-26-3",
@@ -10,6 +10,15 @@
     "serverAddress":  "lr-regardless.tun.ply.gg",
     "remoteManifestUrl":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes":  [
+                       {
+                           "version":  "1.6.0",
+                           "date":  "2026-12-12",
+                           "title":  "클라이언트·서버 최적화 모드 7종 추가",
+                           "items":  [
+                                         "[클라 최적화] Entity Culling · ImmediatelyFast · More Culling · Dynamic FPS · BadOptimizations 추가 — 동물·나뭇잎·셰이더 프레임 대폭 향상",
+                                         "[서버 최적화] Krypton(네트워크 패킷 최적화, 서버+클라) · ServerCore(원거리 몹 AI 최적화, 서버 전용) 추가"
+                                     ]
+                       },
                        {
                            "version":  "1.5.1",
                            "date":  "2026-12-12",
@@ -318,6 +327,90 @@
                               ],
                      "guide":  [
                                    "모드가 많을 때 메모리(RAM) 사용량을 크게 줄여 끊김 현상을 방지합니다."
+                               ]
+                 },
+                 {
+                     "file":  "entityculling-fabric-1.12.3-mc26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/NNAgCjsB/versions/GhNW7PQ9/entityculling-fabric-1.12.3-mc26.3.jar",
+                     "size":  1525400,
+                     "category":  "편의 · 최적화",
+                     "name":  "Entity Culling",
+                     "desc":  "벽·지형 뒤에 가려진 동물·습격 몹·상자 렌더링을 생략해 FPS 향상",
+                     "keys":  [
+                                  "자동 적용|별도 조작 불필요"
+                              ],
+                     "guide":  [
+                                   "시야에 보이지 않는 몹과 블록 엔티티를 비동기 추적해 그리기를 건너뛰어 프레임 드랍을 줄입니다."
+                               ]
+                 },
+                 {
+                     "file":  "ImmediatelyFast-Fabric-1.17.1+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/5ZwdcRci/versions/3MP9UR23/ImmediatelyFast-Fabric-1.17.1%2B26.3.jar",
+                     "size":  99586,
+                     "category":  "편의 · 최적화",
+                     "name":  "ImmediatelyFast",
+                     "desc":  "몹·표지판·상자·HUD 등 즉시 렌더링 성능 가속",
+                     "keys":  [
+                                  "자동 적용|별도 조작 불필요"
+                              ],
+                     "guide":  [
+                                   "몹 모델·텍스트·인벤토리 UI 렌더링 배치를 최적화해 동물이나 주민이 많은 마을에서 프레임을 높입니다."
+                               ]
+                 },
+                 {
+                     "file":  "moreculling-fabric-26.3-1.9.2.jar",
+                     "url":  "https://cdn.modrinth.com/data/51shyZVL/versions/loquqFkT/moreculling-fabric-26.3-1.9.2.jar",
+                     "size":  297119,
+                     "category":  "편의 · 최적화",
+                     "name":  "More Culling",
+                     "desc":  "겹친 나뭇잎(Better Leaves)·액자·표지판의 불필요한 면 렌더링 제거",
+                     "keys":  [
+                                  "Mod Menu|세부 컬링 강도 조절 가능"
+                              ],
+                     "guide":  [
+                                   "숲이나 나뭇잎이 많은 곳에서 보이지 않는 잎사귀 면을 제거해 셰이더 사용 시 프레임을 방어합니다."
+                               ]
+                 },
+                 {
+                     "file":  "dynamic-fps-3.11.11+minecraft-26.3.0-fabric.jar",
+                     "url":  "https://cdn.modrinth.com/data/LQ3K71Q1/versions/czyFT0J7/dynamic-fps-3.11.11%2Bminecraft-26.3.0-fabric.jar",
+                     "size":  189665,
+                     "category":  "편의 · 최적화",
+                     "name":  "Dynamic FPS",
+                     "desc":  "창을 내리거나 비활성화(Alt+Tab) 시 프레임 제한으로 발열·전력 절감",
+                     "keys":  [
+                                  "자동 적용|창 비활성화 시 자동 절전"
+                              ],
+                     "guide":  [
+                                   "게임을 잠시 내려놓았을 때 GPU·CPU 점유율을 자동으로 낮춰 다른 작업을 쾌적하게 해줍니다."
+                               ]
+                 },
+                 {
+                     "file":  "BadOptimizations-3.0.2-26.1-4.jar",
+                     "url":  "https://cdn.modrinth.com/data/g96Z4WVZ/versions/Yvs8Kmgr/BadOptimizations-3.0.2-26.1-4.jar",
+                     "size":  75769,
+                     "category":  "편의 · 최적화",
+                     "name":  "BadOptimizations",
+                     "desc":  "광원맵·하늘·HUD 등 렌더링 외 자잘한 CPU 병목 경량화",
+                     "keys":  [
+                                  "자동 적용|별도 조작 불필요"
+                              ],
+                     "guide":  [
+                                   "Sodium이 다루지 않는 미세한 클라이언트 CPU 연산을 최적화해 프레임 안정성을 높입니다."
+                               ]
+                 },
+                 {
+                     "file":  "krypton-0.3.2.jar",
+                     "url":  "https://cdn.modrinth.com/data/fQEb0iXm/versions/UugdIYJw/krypton-0.3.2.jar",
+                     "size":  268849,
+                     "category":  "편의 · 최적화",
+                     "name":  "Krypton",
+                     "desc":  "네트워크 패킷 스택 최적화로 멀티플레이 지연과 CPU 부담 감소",
+                     "keys":  [
+                                  "자동 적용|서버·클라 양쪽 자동 동작"
+                              ],
+                     "guide":  [
+                                   "마인크래프트 Netty 네트워크 패킷 압축·전송 효율을 높여 멀티플레이 반응성을 개선합니다."
                                ]
                  },
                  {
