@@ -1,6 +1,6 @@
 {
     "appName":  "마크동아리",
-    "packVersion":  "1.7.1",
+    "packVersion":  "1.7.2",
     "minecraftVersion":  "26.3",
     "fabricLoader":  "0.20.1",
     "profileId":  "mc-dongari-26-3",
@@ -10,6 +10,15 @@
     "serverAddress":  "lr-regardless.tun.ply.gg",
     "remoteManifestUrl":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes":  [
+                       {
+                           "version":  "1.7.2",
+                           "date":  "2026-12-13",
+                           "title":  "전체 66개 모드 잔존 영문 354개 완역 보강",
+                           "items":  [
+                                         "[한국어 보강] 전체 66개 모드 기존 ko_kr.json 내 영문 그대로 남아 있던 17개 모드 354개 항목 전수 번역 (총 45개 모드 3,996개 항목)",
+                                         "[주요 보강] Sodium Extra(FPS 표시·툴팁 206개), Naturalist(53개), Fish of Thieves(24개), Jade(22개), JEI·Mod Menu·BetterF3 잔존 영문 해소"
+                                     ]
+                       },
                        {
                            "version":  "1.7.1",
                            "date":  "2026-12-13",
@@ -985,7 +994,7 @@
                           {
                               "file":  "McDongari_Korean_v1.zip",
                               "url":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-                              "size":  175115
+                              "size":  184734
                           }
                       ],
     "shaderLangPack":  {
