@@ -20,6 +20,8 @@ echo Building "%OUT%" ...
   /reference:System.Drawing.dll ^
   /reference:System.Windows.Forms.dll ^
   /reference:System.Web.Extensions.dll ^
+  /reference:System.IO.Compression.dll ^
+  /reference:System.IO.Compression.FileSystem.dll ^
   "%DIR%Program.cs"
 
 if errorlevel 1 (

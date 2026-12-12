@@ -6,9 +6,11 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.IO;
+using System.IO.Compression;
 using System.Net;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -48,6 +50,15 @@ namespace McDongariLauncher
         public string id { get; set; }
         public string shortLabel { get; set; }
         public string label { get; set; }
+        public bool isPbr { get; set; }
+    }
+
+    internal class ShaderPatchMeta
+    {
+        public long origSize { get; set; }
+        public long langSize { get; set; }
+        public string langSha256 { get; set; }
+        public string patchedSha256 { get; set; }
     }
 
     internal class PackManifest
@@ -66,6 +77,7 @@ namespace McDongariLauncher
         public List<FileItem> mods { get; set; }
         public List<FileItem> resourcePacks { get; set; }
         public List<ResourcePackOption> optionalResourcePacks { get; set; }
+        public FileItem shaderLangPack { get; set; }
         public List<ShaderItem> shaders { get; set; }
     }
 
@@ -389,6 +401,26 @@ namespace McDongariLauncher
             return us;
         }
 
+        private static void ReplaceFileAtomically(string tmpPath, string destPath)
+        {
+            if (File.Exists(destPath))
+                File.Replace(tmpPath, destPath, null, true);
+            else
+                File.Move(tmpPath, destPath);
+        }
+
+        private static string ComputeSha256(string path)
+        {
+            using (FileStream fs = File.OpenRead(path))
+            using (SHA256 sha = SHA256.Create())
+            {
+                byte[] hash = sha.ComputeHash(fs);
+                StringBuilder sb = new StringBuilder(hash.Length * 2);
+                for (int i = 0; i < hash.Length; i++) sb.Append(hash[i].ToString("x2"));
+                return sb.ToString();
+            }
+        }
+
         public static void SaveUserSettings(PackManifest m, UserSettings us, Action<string> log)
         {
             try
@@ -396,11 +428,10 @@ namespace McDongariLauncher
                 string gameDir = GetGameDir(m);
                 Directory.CreateDirectory(gameDir);
                 string path = Path.Combine(gameDir, "dongari-settings.json");
-                string tmp = path + ".tmp";
+                string tmp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
                 JavaScriptSerializer ser = new JavaScriptSerializer();
                 File.WriteAllText(tmp, ser.Serialize(us), new UTF8Encoding(false));
-                if (File.Exists(path)) File.Delete(path);
-                File.Move(tmp, path);
+                ReplaceFileAtomically(tmp, path);
             }
             catch (Exception ex)
             {
@@ -441,6 +472,7 @@ namespace McDongariLauncher
             int totalFiles = (m.mods != null ? m.mods.Count : 0)
                            + (m.resourcePacks != null ? m.resourcePacks.Count : 0)
                            + (chosenTex != null ? 1 : 0)
+                           + (m.shaderLangPack != null ? 1 : 0)
                            + (m.shaders != null ? m.shaders.Count : 0);
             int totalSteps = totalFiles + 5;
             int step = 0;
@@ -481,14 +513,36 @@ namespace McDongariLauncher
                 foreach (FileItem fi in m.resourcePacks) { fileIdx++; step++; DownloadIfNeeded(fi, Path.Combine(rpDir, fi.file), fileIdx, totalFiles, step, totalSteps, log, onProgress); }
             if (chosenTex != null)
                 { fileIdx++; step++; DownloadIfNeeded(chosenTex, Path.Combine(rpDir, chosenTex.file), fileIdx, totalFiles, step, totalSteps, log, onProgress); }
+            Dictionary<string, ShaderPatchMeta> shaderMeta = LoadShaderPatchMeta(configDir);
+            string shaderLangZipPath = null;
+            if (m.shaderLangPack != null && !string.IsNullOrEmpty(m.shaderLangPack.file) && !string.IsNullOrEmpty(m.shaderLangPack.url))
+            {
+                fileIdx++; step++;
+                shaderLangZipPath = Path.Combine(configDir, m.shaderLangPack.file);
+                DownloadIfNeeded(m.shaderLangPack, shaderLangZipPath, fileIdx, totalFiles, step, totalSteps, log, onProgress);
+            }
             if (m.shaders != null)
-                foreach (ShaderItem si in m.shaders) { fileIdx++; step++; DownloadIfNeeded(si, Path.Combine(shaderDir, si.file), fileIdx, totalFiles, step, totalSteps, log, onProgress); }
+            {
+                foreach (ShaderItem si in m.shaders)
+                {
+                    fileIdx++; step++;
+                    string shaderDest = Path.Combine(shaderDir, si.file);
+                    DownloadShaderIfNeeded(si, shaderDest, shaderMeta, fileIdx, totalFiles, step, totalSteps, log, onProgress);
+                }
+            }
+            if (shaderLangZipPath != null && File.Exists(shaderLangZipPath) && m.shaders != null)
+            {
+                PatchShadersKorean(shaderDir, m.shaders, shaderLangZipPath, m.shaderLangPack.size, shaderMeta, log);
+                SaveShaderPatchMeta(configDir, shaderMeta, log);
+            }
             log("[4/5] 모드·리소스팩·셰이더 총 " + totalFiles + "개 동기화 완료");
 
             step++;
             if (onProgress != null) onProgress(step, totalSteps, "셰이더·리소스팩·서버 자동 설정 중...");
             List<string> appliedManaged;
             string texLabel = ConfigureResourcePacks(Path.Combine(gameDir, "options.txt"), m.resourcePacks, m.optionalResourcePacks, prevSettings.lastManagedResourcePacks, selectedTextureId, out appliedManaged);
+            bool usePbr = (chosenTex != null && (chosenTex.isPbr || string.Equals(chosenTex.id, "spbr", StringComparison.OrdinalIgnoreCase)));
+            ConfigureAllShaderPresets(shaderDir, m.shaders, usePbr, log);
             string shaderLabel = ConfigureIrisShader(Path.Combine(configDir, "iris.properties"), m.shaders, selectedShaderId);
             ServersDatHelper.EnsureServer(Path.Combine(gameDir, "servers.dat"), m.serverName, m.serverAddress);
 
@@ -674,13 +728,328 @@ namespace McDongariLauncher
             string updated = string.Join(newline, outLines.ToArray()) + newline;
             if (existingText == null || !string.Equals(updated, existingText, StringComparison.Ordinal))
             {
-                string tmp = optPath + ".tmp";
+                string tmp = optPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
                 File.WriteAllText(tmp, updated, new UTF8Encoding(false));
-                if (File.Exists(optPath)) File.Delete(optPath);
-                File.Move(tmp, optPath);
+                ReplaceFileAtomically(tmp, optPath);
             }
 
             return chosenTex != null ? (string.IsNullOrEmpty(chosenTex.label) ? chosenTex.file : chosenTex.label) : "기본 (바닐라)";
+        }
+
+        private static Dictionary<string, ShaderPatchMeta> LoadShaderPatchMeta(string configDir)
+        {
+            Dictionary<string, ShaderPatchMeta> map = new Dictionary<string, ShaderPatchMeta>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                string path = Path.Combine(configDir, "dongari-shader-meta.json");
+                if (File.Exists(path))
+                {
+                    JavaScriptSerializer ser = new JavaScriptSerializer();
+                    Dictionary<string, ShaderPatchMeta> loaded = ser.Deserialize<Dictionary<string, ShaderPatchMeta>>(File.ReadAllText(path, Encoding.UTF8));
+                    if (loaded != null)
+                    {
+                        foreach (KeyValuePair<string, ShaderPatchMeta> kv in loaded)
+                            if (kv.Value != null) map[kv.Key] = kv.Value;
+                    }
+                }
+            }
+            catch { }
+            return map;
+        }
+
+        private static void SaveShaderPatchMeta(string configDir, Dictionary<string, ShaderPatchMeta> meta, Action<string> log)
+        {
+            try
+            {
+                string path = Path.Combine(configDir, "dongari-shader-meta.json");
+                string tmp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+                JavaScriptSerializer ser = new JavaScriptSerializer();
+                File.WriteAllText(tmp, ser.Serialize(meta), new UTF8Encoding(false));
+                ReplaceFileAtomically(tmp, path);
+            }
+            catch (Exception ex)
+            {
+                if (log != null) log("[경고] 셰이더 번역 메타 저장 실패: " + ex.Message);
+            }
+        }
+
+        private static void DownloadShaderIfNeeded(ShaderItem si, string dest, Dictionary<string, ShaderPatchMeta> meta, int fIdx, int fTotal, int step, int totalSteps, Action<string> log, Action<int, int, string> onProgress)
+        {
+            if (File.Exists(dest))
+            {
+                long curLen = new FileInfo(dest).Length;
+                if (curLen == si.size)
+                {
+                    if (onProgress != null) onProgress(step, totalSteps, string.Format("확인 중 ({0}/{1}) · {2}", fIdx, fTotal, si.file));
+                    // Original unpatched zip present — clear langSha256 so PatchShadersKorean injects Korean cleanly
+                    if (meta != null && meta.ContainsKey(si.file) && meta[si.file] != null)
+                    {
+                        meta[si.file].origSize = si.size;
+                        meta[si.file].langSha256 = "";
+                        meta[si.file].patchedSha256 = "";
+                    }
+                    return;
+                }
+                if (meta != null && meta.ContainsKey(si.file) && meta[si.file] != null &&
+                    meta[si.file].origSize == si.size && !string.IsNullOrEmpty(meta[si.file].patchedSha256))
+                {
+                    try
+                    {
+                        if (string.Equals(ComputeSha256(dest), meta[si.file].patchedSha256, StringComparison.OrdinalIgnoreCase))
+                        {
+                            if (onProgress != null) onProgress(step, totalSteps, string.Format("확인 중 ({0}/{1}) · {2}", fIdx, fTotal, si.file));
+                            return;
+                        }
+                    }
+                    catch { }
+                }
+            }
+            DownloadIfNeeded(si, dest, fIdx, fTotal, step, totalSteps, log, onProgress);
+            if (meta != null)
+            {
+                ShaderPatchMeta pm = new ShaderPatchMeta();
+                pm.origSize = si.size;
+                pm.langSize = 0;
+                pm.langSha256 = "";
+                pm.patchedSha256 = "";
+                meta[si.file] = pm;
+            }
+        }
+
+        private static void PatchShadersKorean(string shaderDir, List<ShaderItem> shaders, string langZipPath, long langZipSize, Dictionary<string, ShaderPatchMeta> meta, Action<string> log)
+        {
+            try
+            {
+                UTF8Encoding utf8NoBom = new UTF8Encoding(false);
+                string curLangHash = ComputeSha256(langZipPath);
+                using (ZipArchive langZip = ZipFile.OpenRead(langZipPath))
+                {
+                    foreach (ShaderItem si in shaders)
+                    {
+                        if (si == null || string.IsNullOrEmpty(si.id) || string.IsNullOrEmpty(si.file)) continue;
+                        string shaderPath = Path.Combine(shaderDir, si.file);
+                        if (!File.Exists(shaderPath)) continue;
+
+                        if (meta.ContainsKey(si.file) && meta[si.file] != null &&
+                            meta[si.file].origSize == si.size &&
+                            string.Equals(meta[si.file].langSha256, curLangHash, StringComparison.OrdinalIgnoreCase) &&
+                            !string.IsNullOrEmpty(meta[si.file].patchedSha256))
+                        {
+                            try
+                            {
+                                if (string.Equals(ComputeSha256(shaderPath), meta[si.file].patchedSha256, StringComparison.OrdinalIgnoreCase))
+                                    continue;
+                            }
+                            catch { }
+                        }
+
+                        ZipArchiveEntry langEntry = langZip.GetEntry(si.id + ".lang");
+                        if (langEntry == null) continue;
+
+                        string koContent;
+                        using (StreamReader sr = new StreamReader(langEntry.Open(), utf8NoBom))
+                            koContent = sr.ReadToEnd();
+
+                        string tmpZip = shaderPath + "." + Guid.NewGuid().ToString("N") + ".kotmp";
+                        try
+                        {
+                            File.Copy(shaderPath, tmpZip, true);
+                            using (FileStream fs = File.Open(tmpZip, FileMode.Open, FileAccess.ReadWrite))
+                            using (ZipArchive sz = new ZipArchive(fs, ZipArchiveMode.Update, false))
+                            {
+                                List<ZipArchiveEntry> toRemove = new List<ZipArchiveEntry>();
+                                foreach (ZipArchiveEntry e in sz.Entries)
+                                {
+                                    if (string.Equals(e.FullName, "shaders/lang/ko_KR.lang", StringComparison.OrdinalIgnoreCase))
+                                        toRemove.Add(e);
+                                }
+                                foreach (ZipArchiveEntry e in toRemove) e.Delete();
+
+                                ZipArchiveEntry added = sz.CreateEntry("shaders/lang/ko_KR.lang", CompressionLevel.Optimal);
+                                using (StreamWriter sw = new StreamWriter(added.Open(), utf8NoBom))
+                                    sw.Write(koContent);
+                            }
+
+                            // Verify patched zip integrity before atomic swap
+                            using (ZipArchive verifyZip = ZipFile.OpenRead(tmpZip))
+                            {
+                                if (verifyZip.GetEntry("shaders/lang/ko_KR.lang") == null)
+                                    throw new Exception("패치 검증 실패: ko_KR.lang 누락");
+                            }
+                            string patchedHash = ComputeSha256(tmpZip);
+                            ReplaceFileAtomically(tmpZip, shaderPath);
+
+                            ShaderPatchMeta pm = new ShaderPatchMeta();
+                            pm.origSize = si.size;
+                            pm.langSize = langZipSize;
+                            pm.langSha256 = curLangHash;
+                            pm.patchedSha256 = patchedHash;
+                            meta[si.file] = pm;
+                            if (log != null) log("  [셰이더 번역] 한국어 설정 메뉴 적용: " + si.file);
+                        }
+                        catch (Exception ex)
+                        {
+                            try { if (File.Exists(tmpZip)) File.Delete(tmpZip); } catch { }
+                            if (log != null) log("  [경고] 셰이더 한국어 적용 건너뜀(" + si.file + "): " + ex.Message);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                if (log != null) log("[경고] 셰이더 번역팩 로드 실패: " + ex.Message);
+            }
+        }
+
+        private static void ConfigureAllShaderPresets(string shaderDir, List<ShaderItem> shaders, bool isPbr, Action<string> log)
+        {
+            if (shaders == null) return;
+            foreach (ShaderItem si in shaders)
+            {
+                if (si == null || string.IsNullOrEmpty(si.id) || string.IsNullOrEmpty(si.file)) continue;
+                Dictionary<string, string> overrides = new Dictionary<string, string>();
+                string id = si.id.ToLowerInvariant();
+                if (id == "reimagined")
+                {
+                    overrides["RAIN_PUDDLES"] = "1";
+                    overrides["WATER_REFLECT_QUALITY"] = "2";
+                    overrides["BLOCK_REFLECT_QUALITY"] = "3";
+                    if (isPbr)
+                    {
+                        overrides["RP_MODE"] = "3";
+                        overrides["POM"] = "true";
+                        overrides["POM_QUALITY"] = "128";
+                        overrides["POM_DISTANCE"] = "32";
+                        overrides["NORMAL_MAP_STRENGTH"] = "100";
+                    }
+                    else
+                    {
+                        overrides["RP_MODE"] = "1";
+                        overrides["POM"] = "false";
+                    }
+                }
+                else if (id == "bsl")
+                {
+                    overrides["ADVANCED_MATERIALS"] = "true";
+                    overrides["MATERIAL_FORMAT"] = "1";
+                    overrides["REFLECTION"] = "2";
+                    overrides["REFLECTION_TRANSLUCENT"] = "true";
+                    overrides["REFLECTION_SPECULAR"] = "true";
+                    overrides["SPECULAR_HIGHLIGHT"] = "2";
+                    overrides["REFLECTION_RAIN"] = "true";
+                    overrides["REFLECTION_RAIN_AMOUNT"] = "1.0";
+                    overrides["WATER_PARALLAX"] = "true";
+                    if (isPbr)
+                    {
+                        overrides["PARALLAX"] = "true";
+                        overrides["PARALLAX_DEPTH"] = "0.25";
+                        overrides["PARALLAX_QUALITY"] = "128";
+                        overrides["PARALLAX_DISTANCE"] = "64";
+                    }
+                    else
+                    {
+                        overrides["PARALLAX"] = "false";
+                    }
+                }
+                else if (id == "photon")
+                {
+                    overrides["RAIN_PUDDLES"] = "true";
+                    overrides["ENVIRONMENT_REFLECTIONS"] = "true";
+                    overrides["SKY_REFLECTIONS"] = "true";
+                    overrides["WATER_PARALLAX"] = "true";
+                    overrides["HARDCODED_SPECULAR"] = "true";
+                    if (isPbr)
+                    {
+                        overrides["TEXTURE_FORMAT"] = "TEXTURE_FORMAT_LAB";
+                        overrides["NORMAL_MAPPING"] = "true";
+                        overrides["SPECULAR_MAPPING"] = "true";
+                        overrides["POM"] = "true";
+                        overrides["POM_SHADOW"] = "true";
+                        overrides["POM_DEPTH"] = "0.25";
+                        overrides["POM_SAMPLES"] = "40";
+                        overrides["POM_DISTANCE"] = "32";
+                    }
+                    else
+                    {
+                        overrides["NORMAL_MAPPING"] = "false";
+                        overrides["SPECULAR_MAPPING"] = "false";
+                        overrides["POM"] = "false";
+                        overrides["POM_SHADOW"] = "false";
+                    }
+                }
+                else if (id == "bliss")
+                {
+                    overrides["WATER_REFLECTIONS"] = "true";
+                    overrides["Specular_Reflections"] = "true";
+                    overrides["Puddles"] = "true";
+                    overrides["Puddle_Size"] = "1.0";
+                    overrides["Screen_Space_Reflections"] = "true";
+                    overrides["Sky_reflection"] = "true";
+                    if (isPbr)
+                    {
+                        overrides["Porosity"] = "true";
+                        overrides["POM"] = "true";
+                        overrides["POM_DEPTH"] = "0.25";
+                        overrides["MAX_ITERATIONS"] = "40";
+                        overrides["MAX_DIST"] = "30.0";
+                        overrides["MATERIAL_AO"] = "true";
+                    }
+                    else
+                    {
+                        overrides["Porosity"] = "false";
+                        overrides["POM"] = "false";
+                        overrides["MATERIAL_AO"] = "false";
+                    }
+                }
+
+                if (overrides.Count == 0) continue;
+                try
+                {
+                    string cfgPath = Path.Combine(shaderDir, si.file + ".txt");
+                    MergeKeyValueFile(cfgPath, overrides);
+                }
+                catch (Exception ex)
+                {
+                    if (log != null) log("  [경고] 셰이더 프리셋 적용 실패(" + si.file + "): " + ex.Message);
+                }
+            }
+            if (log != null) log("  [셰이더 프리셋] 4종 셰이더 빗물 웅덩이·반사 + " + (isPbr ? "LabPBR·POM 입체 모드" : "일반 고화질 반사 모드") + " 적용 완료");
+        }
+
+        private static void MergeKeyValueFile(string path, Dictionary<string, string> overrides)
+        {
+            List<string> lines = new List<string>();
+            HashSet<string> written = new HashSet<string>(StringComparer.Ordinal);
+            if (File.Exists(path))
+            {
+                foreach (string raw in File.ReadAllLines(path, Encoding.UTF8))
+                {
+                    string t = raw.Trim();
+                    int eq = t.IndexOf('=');
+                    if (!t.StartsWith("#") && eq > 0)
+                    {
+                        string k = t.Substring(0, eq).Trim();
+                        if (overrides.ContainsKey(k))
+                        {
+                            if (!written.Contains(k))
+                            {
+                                lines.Add(k + "=" + overrides[k]);
+                                written.Add(k);
+                            }
+                            continue;
+                        }
+                    }
+                    lines.Add(raw);
+                }
+            }
+            foreach (KeyValuePair<string, string> kv in overrides)
+            {
+                if (!written.Contains(kv.Key))
+                    lines.Add(kv.Key + "=" + kv.Value);
+            }
+            string tmp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            File.WriteAllText(tmp, string.Join("\r\n", lines.ToArray()) + "\r\n", new UTF8Encoding(false));
+            ReplaceFileAtomically(tmp, path);
         }
 
         private static string ConfigureIrisShader(string irisPropPath, List<ShaderItem> shaders, string selectedShaderId)
@@ -2782,9 +3151,9 @@ namespace McDongariLauncher
         {
             if (tag.Contains("무기") || tag.Contains("직업") || tag.Contains("습격") || tag.Contains("방어"))
             { bg = Color.FromArgb(245, 232, 228); fg = Color.FromArgb(148, 66, 50); }
-            else if (tag.Contains("동물") || tag.Contains("생활") || tag.Contains("교감") || tag.Contains("목축") || tag.Contains("자연"))
+            else if (tag.Contains("동물") || tag.Contains("생활") || tag.Contains("교감") || tag.Contains("목축") || tag.Contains("자연") || tag.Contains("날씨"))
             { bg = Color.FromArgb(232, 242, 233); fg = Color.FromArgb(56, 102, 62); }
-            else if (tag.Contains("지도") || tag.Contains("네트워크") || tag.Contains("셰이더") || tag.Contains("리소스팩"))
+            else if (tag.Contains("지도") || tag.Contains("네트워크") || tag.Contains("셰이더") || tag.Contains("리소스팩") || tag.Contains("PBR"))
             { bg = Color.FromArgb(231, 238, 246); fg = Color.FromArgb(55, 88, 122); }
             else if (tag.Contains("모션") || tag.Contains("런처") || tag.Contains("한국어"))
             { bg = Color.FromArgb(243, 236, 224); fg = Color.FromArgb(128, 91, 46); }

@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-git add manifest.json
+git add manifest.json resourcepacks/
 git commit -m "Update modpack manifest"
 git push origin main
 echo.

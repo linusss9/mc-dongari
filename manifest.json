@@ -1,6 +1,6 @@
 {
     "appName":  "마크동아리",
-    "packVersion":  "1.6.0",
+    "packVersion":  "1.7.0",
     "minecraftVersion":  "26.3",
     "fabricLoader":  "0.20.1",
     "profileId":  "mc-dongari-26-3",
@@ -10,6 +10,17 @@
     "serverAddress":  "lr-regardless.tun.ply.gg",
     "remoteManifestUrl":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes":  [
+                       {
+                           "version":  "1.7.0",
+                           "date":  "2026-12-12",
+                           "title":  "빗물 이펙트 · 셰이더 한글화 · PBR 연동",
+                           "items":  [
+                                         "[날씨/이펙트] Particle Rain(입체 빗줄기·바닥 물튀김·물결 파문) · Subtle Effects(폭포 물안개·불티·자연 디테일) 추가",
+                                         "[셰이더 한글화] Complementary · BSL · Photon · Bliss 4종 셰이더 설정 메뉴 전체 한국어 자동 번역 (3,194개 항목)",
+                                         "[PBR/반사 연동] 4종 셰이더 빗물 웅덩이·반사 기본 켜기 및 선택 화질팩(SPBR 등)에 맞춰 LabPBR·POM 자동 설정",
+                                         "[한국어 번역] 신규 이펙트·최적화 모드 누락 번역까지 통합 한국어 팩(40개 모드 · 3,616개 항목) 갱신"
+                                     ]
+                       },
                        {
                            "version":  "1.6.0",
                            "date":  "2026-12-12",
@@ -412,6 +423,43 @@
                      "guide":  [
                                    "마인크래프트 Netty 네트워크 패킷 압축·전송 효율을 높여 멀티플레이 반응성을 개선합니다."
                                ]
+                 },
+                 {
+                     "file":  "particlerain-4.0.4+26.3-fabric.jar",
+                     "url":  "https://cdn.modrinth.com/data/nrikgvxm/versions/PbaF66N6/particlerain-4.0.4%2B26.3-fabric.jar",
+                     "size":  631030,
+                     "category":  "관절 · 전투 · 모션",
+                     "name":  "Particle Rain",
+                     "desc":  "바닐라 비를 입체 빗줄기·바닥 물튀김·물결 파문·안개로 개선",
+                     "keys":  [
+                                  "Mod Menu|빗방울 밀도·물튀김·파문 조절"
+                              ],
+                     "guide":  [
+                                   "비가 올 때 바닥에 빗물이 톡톡 튀고 물 표면에 파문이 퍼지며, 바람에 날리는 입체 빗줄기가 표현됩니다.",
+                                   "셰이더의 빗물 웅덩이·반사 효과와 함께 쓰면 비 오는 날 분위기가 극대화됩니다."
+                               ]
+                 },
+                 {
+                     "file":  "SubtleEffects-fabric-26.3-1.15.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/4q8UOK1d/versions/igsrd43g/SubtleEffects-fabric-26.3-1.15.3.jar",
+                     "size":  3546137,
+                     "category":  "관절 · 전투 · 모션",
+                     "name":  "Subtle Effects",
+                     "desc":  "물튀김·폭포 물안개·횃불 불티·나뭇잎 흩날림 등 자연 파티클 추가",
+                     "keys":  [
+                                  "Mod Menu|이펙트 항목별 켜기/끄기"
+                              ],
+                     "guide":  [
+                                   "물방울 튀김, 폭포 물보라, 모닥불·횃불 불티, 발자국 먼지 등 섬세한 자연 이펙트를 더해줍니다."
+                               ]
+                 },
+                 {
+                     "file":  "fzzy_config-0.7.7+fix3+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/hYykXjDp/versions/YkOumqzV/fzzy_config-0.7.7%2Bfix3%2B26.3.jar",
+                     "size":  2375413,
+                     "category":  "기반 라이브러리",
+                     "name":  "fzzy_config-0.7.7+fix3+26.3",
+                     "desc":  "Subtle Effects 설정 화면 구동을 위한 필수 라이브러리"
                  },
                  {
                      "file":  "entity_model_features-3.3.15-26.3-fabric.jar",
@@ -897,9 +945,14 @@
                           {
                               "file":  "McDongari_Korean_v1.zip",
                               "url":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-                              "size":  160904
+                              "size":  172820
                           }
                       ],
+    "shaderLangPack":  {
+                           "file":  "McDongari_Shader_Korean_v1.zip",
+                           "url":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Shader_Korean_v1.zip",
+                           "size":  57792
+                       },
     "optionalResourcePacks":  [
                                   {
                                       "id":  "faithful32",
@@ -923,7 +976,8 @@
                                       "label":  "SPBR · 셰이더 반사 · 입체 요철",
                                       "file":  "SPBR-23.zip",
                                       "url":  "https://cdn.modrinth.com/data/aNcOVoD7/versions/uTBXuDvf/SPBR-23.zip",
-                                      "size":  25061806
+                                      "size":  25061806,
+                                      "isPbr":  true
                                   }
                               ],
     "shaders":  [
