@@ -1,6 +1,6 @@
 {
     "appName":  "마크동아리",
-    "packVersion":  "1.4.0",
+    "packVersion":  "1.5.0",
     "minecraftVersion":  "26.3",
     "fabricLoader":  "0.20.1",
     "profileId":  "mc-dongari-26-3",
@@ -10,6 +10,16 @@
     "serverAddress":  "lr-regardless.tun.ply.gg",
     "remoteManifestUrl":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes":  [
+                       {
+                           "version":  "1.5.0",
+                           "date":  "2026-12-12",
+                           "title":  "화질 팩 선택 · 입체 나뭇잎 · 작물 추가",
+                           "items":  [
+                                         "[리소스팩] 런처에서 화질 리소스팩 선택 가능 — 기본 / Faithful 32x(2배 선명) / Faithful 64x(4배 고화질) / SPBR(셰이더 입체 질감)",
+                                         "[자연 디테일] Motschen\u0027s Better Leaves(둥글고 풍성한 나뭇잎) · Fancy Crops(입체 농작물) 전원 기본 적용",
+                                         "[런처] 글자 크기·간격·선택 표시 정돈 및 선택한 화질팩만 자동 다운로드(Fresh Animations·한국어 번역 우선순위 보호)"
+                                     ]
+                       },
                        {
                            "version":  "1.4.0",
                            "date":  "2026-12-10",
@@ -778,6 +788,16 @@
              ],
     "resourcePacks":  [
                           {
+                              "file":  "Better-Leaves-9.6.zip",
+                              "url":  "https://cdn.modrinth.com/data/uvpymuxq/versions/w4ReEpuG/Better-Leaves-9.6.zip",
+                              "size":  1977146
+                          },
+                          {
+                              "file":  "Fancy Crops v1.4.zip",
+                              "url":  "https://cdn.modrinth.com/data/UGEVQ6t9/versions/I3d6FlUX/Fancy%20Crops%20v1.4.zip",
+                              "size":  93156
+                          },
+                          {
                               "file":  "FreshAnimations_v1.11.2_26.1+.zip",
                               "url":  "https://cdn.modrinth.com/data/50dA9Sha/versions/xfE3qfr5/FreshAnimations_v1.11.2_26.1%2B.zip",
                               "size":  778725
@@ -793,6 +813,32 @@
                               "size":  160904
                           }
                       ],
+    "optionalResourcePacks":  [
+                                  {
+                                      "id":  "faithful32",
+                                      "shortLabel":  "32x 선명",
+                                      "label":  "Faithful 32x · 깔끔한 2배 해상도",
+                                      "file":  "Faithful 32x - 26.3.zip",
+                                      "url":  "https://cdn.modrinth.com/data/w0TnApzs/versions/lDYpMiqk/Faithful%2032x%20-%2026.3.zip",
+                                      "size":  13116019
+                                  },
+                                  {
+                                      "id":  "faithful64",
+                                      "shortLabel":  "64x 고화질",
+                                      "label":  "Faithful 64x · 초선명 4배 해상도",
+                                      "file":  "Faithful 64x - Release 15.zip",
+                                      "url":  "https://cdn.modrinth.com/data/r4GILswZ/versions/6QfM0mZq/Faithful%2064x%20-%20Release%2015.zip",
+                                      "size":  19411638
+                                  },
+                                  {
+                                      "id":  "spbr",
+                                      "shortLabel":  "입체 질감",
+                                      "label":  "SPBR · 셰이더 반사 · 입체 요철",
+                                      "file":  "SPBR-23.zip",
+                                      "url":  "https://cdn.modrinth.com/data/aNcOVoD7/versions/uTBXuDvf/SPBR-23.zip",
+                                      "size":  25061806
+                                  }
+                              ],
     "shaders":  [
                     {
                         "id":  "reimagined",
