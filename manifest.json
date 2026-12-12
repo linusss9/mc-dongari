@@ -1,6 +1,6 @@
 {
     "appName":  "마크동아리",
-    "packVersion":  "1.5.0",
+    "packVersion":  "1.5.1",
     "minecraftVersion":  "26.3",
     "fabricLoader":  "0.20.1",
     "profileId":  "mc-dongari-26-3",
@@ -10,6 +10,15 @@
     "serverAddress":  "lr-regardless.tun.ply.gg",
     "remoteManifestUrl":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes":  [
+                       {
+                           "version":  "1.5.1",
+                           "date":  "2026-12-12",
+                           "title":  "서버 렉 근본 해결 (Wild Animals 제거)",
+                           "items":  [
+                                         "[성능 개선] 유령 해파리 엔티티(item_display) 폭증과 틱 지연을 유발하던 데이터팩형 모드 Wild Animals 제거",
+                                         "[동물 유지] Naturalist(진짜 해파리·코끼리 포함), Hybrid Birds, Animal Garden, Fish of Thieves, Cosy Critters 등 네이티브 동물 모드는 모두 유지"
+                                     ]
+                       },
                        {
                            "version":  "1.5.0",
                            "date":  "2026-12-12",
@@ -203,21 +212,6 @@
                      "guide":  [
                                    "숲과 초원에 나타나는 거대 달팽이에게 버섯이나 잎을 주어 길들일 수 있습니다.",
                                    "길들인 달팽이에게 안장과 상자를 장착하면 느긋하게 타고 다니며 짐을 실을 수 있습니다."
-                               ]
-                 },
-                 {
-                     "file":  "wild-animals-2.2.jar",
-                     "url":  "https://cdn.modrinth.com/data/keCK51Z8/versions/mxccgYpC/wild-animals-2.2.jar",
-                     "size":  17950091,
-                     "category":  "야생동물 · 교감 · 목축",
-                     "name":  "Wild Animals",
-                     "desc":  "사바나·정글 코끼리, 타조, 해변 게, 바다 상어·해파리 자연 스폰",
-                     "keys":  [
-                                  "/function animals:kill|렉 시 야생동물 정리 (OP)"
-                              ],
-                     "guide":  [
-                                   "사바나·정글(코끼리), 사바나(타조), 해변(게), 바다(상어·해파리)가 자연 스폰됩니다.",
-                                   "플레이어가 멀어지면 자동으로 디스폰되어 서버 렉을 최소화합니다."
                                ]
                  },
                  {
