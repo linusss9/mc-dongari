@@ -1,1211 +1,1448 @@
 {
-    "appName":  "마크동아리",
-    "packVersion":  "1.8.0",
-    "minecraftVersion":  "26.3",
-    "fabricLoader":  "0.20.1",
-    "profileId":  "mc-dongari-26-3",
-    "profileName":  "마크동아리 (26.3)",
-    "gameDirName":  ".minecraft-mc-dongari-26.3",
-    "serverName":  "마크동아리 서버",
-    "serverAddress":  "lr-regardless.tun.ply.gg",
-    "remoteManifestUrl":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
-    "patchNotes":  [
-                       {
-                           "version":  "1.8.0",
-                           "date":  "2026-12-13",
-                           "title":  "편의성 모드 8종 대거 추가 및 완역",
-                           "items":  [
-                                         "[인벤토리/HUD] AppleSkin(포화도·음식 회복량) · Mouse Tweaks(드래그·휠 정리) · ShulkerBoxTooltip(셜커·엔더상자 미리보기) · Simple HUD Enhanced · Status Effect Timer 추가",
-                                         "[생활 편의] Easy Magic(마법 부여대 아이템 유지·리롤) · Retraining(주민 거래 리롤) · Zoomify(C키 부드러운 확대 줌) 추가",
-                                         "[한국어 번역] 신규 8종 및 필수 라이브러리(Forge Config API Port · Puzzles Lib) 미번역·영문 잔존 226개 항목 전수 번역 반영 (Jade는 기존 설치 유지)"
-                                     ]
-                       },
-                       {
-                           "version":  "1.7.2",
-                           "date":  "2026-12-13",
-                           "title":  "전체 66개 모드 잔존 영문 354개 완역 보강",
-                           "items":  [
-                                         "[한국어 보강] 전체 66개 모드 기존 ko_kr.json 내 영문 그대로 남아 있던 17개 모드 354개 항목 전수 번역 (총 45개 모드 3,996개 항목)",
-                                         "[주요 보강] Sodium Extra(FPS 표시·툴팁 206개), Naturalist(53개), Fish of Thieves(24개), Jade(22개), JEI·Mod Menu·BetterF3 잔존 영문 해소"
-                                     ]
-                       },
-                       {
-                           "version":  "1.7.1",
-                           "date":  "2026-12-13",
-                           "title":  "FPS 표시(Sodium Extra) · F3 개선(BetterF3)",
-                           "items":  [
-                                         "[프레임 표시] Sodium Extra 추가 — 비디오 설정 → 추가(Extras)에서 현재/평균/1%·0.1% 하위 FPS 표시 및 안개·파티클 세부 조절",
-                                         "[F3 개선] BetterF3 추가 — F3 디버그 화면을 색상·항목별로 깔끔하게 정리 (F3+M으로 표시 항목 커스터마이징 가능)"
-                                     ]
-                       },
-                       {
-                           "version":  "1.7.0",
-                           "date":  "2026-12-12",
-                           "title":  "빗물 이펙트 · 셰이더 한글화 · PBR 연동",
-                           "items":  [
-                                         "[날씨/이펙트] Particle Rain(입체 빗줄기·바닥 물튀김·물결 파문) · Subtle Effects(폭포 물안개·불티·자연 디테일) 추가",
-                                         "[셰이더 한글화] Complementary · BSL · Photon · Bliss 4종 셰이더 설정 메뉴 전체 한국어 자동 번역 (3,194개 항목)",
-                                         "[PBR/반사 연동] 4종 셰이더 빗물 웅덩이·반사 기본 켜기 및 선택 화질팩(SPBR 등)에 맞춰 LabPBR·POM 자동 설정",
-                                         "[한국어 번역] 신규 이펙트·최적화 모드 누락 번역까지 통합 한국어 팩(40개 모드 · 3,616개 항목) 갱신"
-                                     ]
-                       },
-                       {
-                           "version":  "1.6.0",
-                           "date":  "2026-12-12",
-                           "title":  "클라이언트·서버 최적화 모드 7종 추가",
-                           "items":  [
-                                         "[클라 최적화] Entity Culling · ImmediatelyFast · More Culling · Dynamic FPS · BadOptimizations 추가 — 동물·나뭇잎·셰이더 프레임 대폭 향상",
-                                         "[서버 최적화] Krypton(네트워크 패킷 최적화, 서버+클라) · ServerCore(원거리 몹 AI 최적화, 서버 전용) 추가"
-                                     ]
-                       },
-                       {
-                           "version":  "1.5.1",
-                           "date":  "2026-12-12",
-                           "title":  "서버 렉 근본 해결 (Wild Animals 제거)",
-                           "items":  [
-                                         "[성능 개선] 유령 해파리 엔티티(item_display) 폭증과 틱 지연을 유발하던 데이터팩형 모드 Wild Animals 제거",
-                                         "[동물 유지] Naturalist(진짜 해파리·코끼리 포함), Hybrid Birds, Animal Garden, Fish of Thieves, Cosy Critters 등 네이티브 동물 모드는 모두 유지"
-                                     ]
-                       },
-                       {
-                           "version":  "1.5.0",
-                           "date":  "2026-12-12",
-                           "title":  "화질 팩 선택 · 입체 나뭇잎 · 작물 추가",
-                           "items":  [
-                                         "[리소스팩] 런처에서 화질 리소스팩 선택 가능 — 기본 / Faithful 32x(2배 선명) / Faithful 64x(4배 고화질) / SPBR(셰이더 입체 질감)",
-                                         "[자연 디테일] Motschen\u0027s Better Leaves(둥글고 풍성한 나뭇잎) · Fancy Crops(입체 농작물) 전원 기본 적용",
-                                         "[런처] 글자 크기·간격·선택 표시 정돈 및 선택한 화질팩만 자동 다운로드(Fresh Animations·한국어 번역 우선순위 보호)"
-                                     ]
-                       },
-                       {
-                           "version":  "1.4.0",
-                           "date":  "2026-12-10",
-                           "title":  "전체 모드 한국어 완역 리소스팩 적용",
-                           "items":  [
-                                         "[한국어 번역] 미번역 35개 모드 총 3,153개 항목 전체 한국어 완역 리소스팩(McDongari_Korean_v1.zip) 탑재",
-                                         "[주요 번역] Naturalist(동물), Undead Nights(습격), Gone Fishing!(낚시), Hybrid Birds(새), 해달·사막여우, Cosy Critters, BackSlot, PatPat 완역",
-                                         "[UI/편의] JEI, Xaero\u0027s Minimap/World Map, Jade, Emotecraft, Sodium, EMF/ETF, Farmer\u0027s Delight 누락 텍스트 전면 한국어화",
-                                         "[자동 적용] 런처에서 게임 시작 시 번역 리소스팩 자동 다운로드 및 인게임 자동 활성화"
-                                     ]
-                       },
-                       {
-                           "version":  "1.3.0",
-                           "date":  "2026-12-10",
-                           "title":  "무기·RPG 직업 · 미니맵 · 자동 업데이트",
-                           "items":  [
-                                         "[무기/직업] RPG Series 3종 추가 (Rogues \u0026 Warriors, Paladins \u0026 Priests, Archers — 전사·도적·성기사·힐러·궁수 무기 및 스킬)",
-                                         "[편의] BackSlot 추가 — 검·활·도끼를 등에 착용 (G키 교체)",
-                                         "[지도] Xaero\u0027s Minimap \u0026 World Map 추가 (M키 전체 지도, 웨이포인트)",
-                                         "[습격 밸런스] 대규모 연합 습격 적용 (좀비·스켈레톤·약탈자·얼음술사·파괴수) + 경비병(Villager Guards) 호환 패치",
-                                         "[런처] GitHub 실시간 자동 업데이트, 패치노트 및 모드별 한국어 안내 추가"
-                                     ]
-                       },
-                       {
-                           "version":  "1.2.0",
-                           "date":  "2026-12-09",
-                           "title":  "동네 기지방어 · 외부 접속 서버 구축",
-                           "items":  [
-                                         "[습격] Undead Nights 추가 — 5일마다 밤에 동네로 몰려오는 습격의 밤",
-                                         "[방어] Villager Guards 추가 — 주민에게 무기(철검·철창·활)를 던져 경비병 고용",
-                                         "[네트워크] playit.gg 고정 외부 접속 주소(lr-regardless.tun.ply.gg) 연동"
-                                     ]
-                       },
-                       {
-                           "version":  "1.1.0",
-                           "date":  "2026-12-09",
-                           "title":  "야생동물 · 교감 · 고사양 셰이더 확장",
-                           "items":  [
-                                         "[동물] Hybrid Birds(야생 새), Animal Garden(해달·사막여우), Fish of Thieves(3D 물고기), Cosy Critters(소동물) 추가",
-                                         "[교감/목축] PatPat(동물 쓰다듬기), Animal Feeding Trough(자동 먹이통) 추가",
-                                         "[셰이더] 고사양 셰이더 2종 추가 — Photon Shaders, Bliss Shaders (총 4종 선택 가능)",
-                                         "[런처] 웜 스톤 미니멀 리디자인 및 새싹 잔디블록 마스코트 아이콘 적용"
-                                     ]
-                       },
-                       {
-                           "version":  "1.0.0",
-                           "date":  "2026-12-09",
-                           "title":  "마크동아리 26.3 초기 출시",
-                           "items":  [
-                                         "[생활] Farmer\u0027s Delight(농사·요리), Serene Seasons(4계절), Gone Fishing!(낚시) 구성",
-                                         "[동물] Naturalist, Friends\u0026Foes, Lovely Snails, Wild Animals 구성",
-                                         "[모션] Fresh Animations(+Player), Better Combat, Not Enough Animations, Emotecraft, 3D Skin Layers",
-                                         "[최적화/편의] Sodium, Iris, Lithium, FerriteCore, JEI, Jade + Complementary/BSL 셰이더"
-                                     ]
-                       }
-                   ],
-    "mods":  [
-                 {
-                     "file":  "fabric-api-0.169.0+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/P7dR8mSH/versions/nhe4QKNC/fabric-api-0.169.0%2B26.3.jar",
-                     "size":  1830910,
-                     "category":  "기반 라이브러리",
-                     "name":  "fabric-api-0.169.0+26.3",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "polymer-bundled-0.18.8+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/xGdtZczs/versions/frFCXC9H/polymer-bundled-0.18.8%2B26.3.jar",
-                     "size":  1445801,
-                     "category":  "기반 라이브러리",
-                     "name":  "polymer-bundled-0.18.8+26.3",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "FarmersDelight-26.3-3.6.30+refabricated.jar",
-                     "url":  "https://cdn.modrinth.com/data/7vxePowz/versions/dRScyUeE/FarmersDelight-26.3-3.6.30%2Brefabricated.jar",
-                     "size":  3482244,
-                     "category":  "농사 · 계절 · 낚시",
-                     "name":  "Farmer\u0027s Delight",
-                     "desc":  "토마토·양파·쌀 등 신규 작물과 냄비·도마 요리 시스템 추가",
-                     "keys":  [
-                                  "우클릭|요리 냄비 열기 / 도마에 재료 올리기"
-                              ],
-                     "guide":  [
-                                   "야생에서 토마토·양파·양배추·쌀을 채집해 밭에서 재배할 수 있습니다.",
-                                   "모닥불이나 스토브 위에 요리 냄비(Cooking Pot)를 올리고 재료를 넣어 고급 요리를 만드세요.",
-                                   "도마(Cutting Board)에 식재료를 올리고 칼(Knife)로 우클릭하면 손질된 재료가 나옵니다.",
-                                   "고급 요리를 먹으면 포만감뿐 아니라 지속 회복(Nourishment/Comfort) 버프를 얻습니다."
-                               ]
-                 },
-                 {
-                     "file":  "SereneSeasons-fabric-26.3-26.1.2.0.12.jar",
-                     "url":  "https://cdn.modrinth.com/data/e0bNACJD/versions/ebrw0hDS/SereneSeasons-fabric-26.3-26.1.2.0.12.jar",
-                     "size":  410645,
-                     "category":  "농사 · 계절 · 낚시",
-                     "name":  "Serene Seasons",
-                     "desc":  "봄·여름·가을·겨울 4계절 변화, 계절별 작물 성장 속도 및 나뭇잎 색 변화",
-                     "keys":  [
-                                  "/season get|현재 계절·일차 확인 (채팅)"
-                              ],
-                     "guide":  [
-                                   "봄 → 여름 → 가을 → 겨울이 순환하며 나뭇잎·풀·하늘 색과 날씨가 바뀝니다.",
-                                   "계절 시계(Season Clock)를 조합해 들고 다니면 현재 계절을 한눈에 볼 수 있습니다.",
-                                   "각 작물은 잘 자라는 계절이 다르며, 겨울에는 온실 유리(Greenhouse Glass) 아래에 심으면 사계절 내내 자랍니다."
-                               ]
-                 },
-                 {
-                     "file":  "GlitchCore-fabric-26.3-26.3.0.0.5.jar",
-                     "url":  "https://cdn.modrinth.com/data/s3dmwKy5/versions/kfFeDnrp/GlitchCore-fabric-26.3-26.3.0.0.5.jar",
-                     "size":  339788,
-                     "category":  "기반 라이브러리",
-                     "name":  "GlitchCore-fabric-26.3-26.3.0.0.5",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "go-fish-1.13.0+26.3-rc-1.jar",
-                     "url":  "https://cdn.modrinth.com/data/EAw8Gldo/versions/43wAgC2c/go-fish-1.13.0%2B26.3-rc-1.jar",
-                     "size":  478724,
-                     "category":  "농사 · 계절 · 낚시",
-                     "name":  "Gone Fishing!",
-                     "desc":  "바이옴별 희귀 물고기, 보물 상자, 용암 낚시, 특수 낚싯대 추가",
-                     "keys":  [
-                                  "우클릭|낚싯대 던지기 \u0026 보물 상자 열기"
-                              ],
-                     "guide":  [
-                                   "평원·정글·사막·늪·눈밭·바다 등 바이옴마다 잡히는 희귀 물고기가 다릅니다.",
-                                   "낚시로 얻은 보물 상자(Crate)를 우클릭하면 특수 낚싯대와 희귀 아이템이 나옵니다.",
-                                   "강화 낚싯대를 만들면 네더 용암에서도 용암 낚시를 할 수 있습니다!"
-                               ]
-                 },
-                 {
-                     "file":  "naturalist-2.0.7-fabric-26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/F8BQNPWX/versions/4SzCjLeS/naturalist-2.0.7-fabric-26.3.jar",
-                     "size":  11406776,
-                     "category":  "야생동물 · 교감 · 목축",
-                     "name":  "Naturalist",
-                     "desc":  "곰·사슴·사자·기린·코끼리·악어·나비·새 등 본격 야생동물 추가",
-                     "keys":  [
-                                  "먹이 우클릭|동물 길들이기 및 번식"
-                              ],
-                     "guide":  [
-                                   "숲(곰·사슴·새·반딧불이), 사바나(사자·기린·코끼리·얼룩말·코뿔소), 늪(악어·잠자리) 등 바이옴별 야생동물이 등장합니다.",
-                                   "곰에게 연어/꿀을 주거나, 다양한 야생동물을 관찰하며 새끼 동물도 만나보세요.",
-                                   "밤에는 반딧불이가 날아다니며 병에 담아 조명으로 쓸 수 있습니다."
-                               ]
-                 },
-                 {
-                     "file":  "friendsandfoes-fabric-5.0.6+mc26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/POQ2i9zu/versions/PaUSeMwn/friendsandfoes-fabric-5.0.6%2Bmc26.3.jar",
-                     "size":  4422479,
-                     "category":  "야생동물 · 교감 · 목축",
-                     "name":  "Friends\u0026Foes",
-                     "desc":  "펭귄·모블룸·글레어·게·구리 골렘·얼음술사 등 신규 생명체 추가",
-                     "keys":  [
-                                  "우클릭|구리 골렘·글레어·모블룸 상호작용"
-                              ],
-                     "guide":  [
-                                   "펭귄, 모블룸(꽃소), 글레어, 게, 구리/터프 골렘, 마올러 등 몹 투표 생명체들이 추가됩니다.",
-                                   "글레어는 어두워서 몬스터가 스폰될 수 있는 곳을 알려줍니다.",
-                                   "눈밭 산악 지대나 습격에서는 얼음술사(Iceologer)가 얼음 구름 마법을 쓰니 주의하세요!"
-                               ]
-                 },
-                 {
-                     "file":  "ResourcefulLib-6.0.1.jar",
-                     "url":  "https://cdn.modrinth.com/data/G1hIVOrD/versions/P6Jq77km/ResourcefulLib-6.0.1.jar",
-                     "size":  458351,
-                     "category":  "기반 라이브러리",
-                     "name":  "ResourcefulLib-6.0.1",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "lovely_snails-1.4.0+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/hBVVhStr/versions/YRmEMscP/lovely_snails-1.4.0%2B26.3.jar",
-                     "size":  327667,
-                     "category":  "야생동물 · 교감 · 목축",
-                     "name":  "Lovely Snails",
-                     "desc":  "길들이고 탑승·상자 장착이 가능한 귀여운 거대 달팽이 추가",
-                     "keys":  [
-                                  "우클릭|달팽이 탑승 / Shift+우클릭 상자 열기"
-                              ],
-                     "guide":  [
-                                   "숲과 초원에 나타나는 거대 달팽이에게 버섯이나 잎을 주어 길들일 수 있습니다.",
-                                   "길들인 달팽이에게 안장과 상자를 장착하면 느긋하게 타고 다니며 짐을 실을 수 있습니다."
-                               ]
-                 },
-                 {
-                     "file":  "bettercombat-fabric-3.2.2+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/5sy6g3kz/versions/8Vyq1h9a/bettercombat-fabric-3.2.2%2B26.3.jar",
-                     "size":  931245,
-                     "category":  "관절 · 전투 · 모션",
-                     "name":  "Better Combat",
-                     "desc":  "무기별 부드러운 양손 콤보 공격 및 광역 타격 관절 모션",
-                     "keys":  [
-                                  "좌클릭 꾹 누르기|자동 연속 콤보 공격"
-                              ],
-                     "guide":  [
-                                   "무기 종류에 따라 베기·찌르기·내려찍기 등 부드러운 관절 전투 모션이 적용됩니다.",
-                                   "무기 사거리가 실제 모델 크기에 맞춰지며, 광역 베기로 여러 적을 동시에 타격할 수 있습니다."
-                               ]
-                 },
-                 {
-                     "file":  "cloth-config-fabric-26.3.161.jar",
-                     "url":  "https://cdn.modrinth.com/data/9s6osm5g/versions/x10ElkQ0/cloth-config-fabric-26.3.161.jar",
-                     "size":  1135028,
-                     "category":  "기반 라이브러리",
-                     "name":  "cloth-config-fabric-26.3.161",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "emotecraft-for-MC26.3-3.5.0-b.build.179.jar",
-                     "url":  "https://cdn.modrinth.com/data/pZ2wrerK/versions/TYkuVa5C/emotecraft-for-MC26.3-3.5.0-b.build.179.jar",
-                     "size":  2246411,
-                     "category":  "관절 · 전투 · 모션",
-                     "name":  "Emotecraft",
-                     "desc":  "B키로 춤추기·인사 등 친구들과 함께 쓰는 감정표현 이모트",
-                     "keys":  [
-                                  "B|이모트 휠 메뉴 열기"
-                              ],
-                     "guide":  [
-                                   "B 키를 눌러 감정표현(손 흔들기·박수·춤 등) 휠을 열고 친구들에게 모션을 보여줄 수 있습니다.",
-                                   "단축키가 다른 모드와 겹치면 ESC → 설정 → 조작 → 키 지정에서 원하는 키로 바꾸세요."
-                               ]
-                 },
-                 {
-                     "file":  "Jade-mc26.3-Fabric-26.3.5.jar",
-                     "url":  "https://cdn.modrinth.com/data/nvQzSEkH/versions/71CTWqdE/Jade-mc26.3-Fabric-26.3.5.jar",
-                     "size":  1092685,
-                     "category":  "편의 · 최적화",
-                     "name":  "Jade (정보 표시)",
-                     "desc":  "바라보는 동물 체력, 작물 성장률, 블록 정보를 화면 상단에 표시",
-                     "keys":  [
-                                  "Numpad 1|Jade 정보창 표시 켜기/끄기",
-                                  "Numpad 0|Jade 설정 열기"
-                              ],
-                     "guide":  [
-                                   "에임을 블록·작물·동물에 대면 화면 상단에 이름, 체력, 작물 성장률(%), 소속 모드가 바로 표시됩니다."
-                               ]
-                 },
-                 {
-                     "file":  "jei-26.3-fabric-31.25.0.136.jar",
-                     "url":  "https://cdn.modrinth.com/data/u6dRKJwZ/versions/E9rh5OqA/jei-26.3-fabric-31.25.0.136.jar",
-                     "size":  7158502,
-                     "category":  "편의 · 최적화",
-                     "name":  "JEI (조합법 사전)",
-                     "desc":  "인벤토리 오른쪽에서 모든 모드 아이템과 조합법 검색",
-                     "keys":  [
-                                  "R|마우스 올린 아이템 조합법 보기",
-                                  "U|해당 아이템의 사용처 보기",
-                                  "Ctrl + O|JEI 창 숨기기/보이기"
-                              ],
-                     "guide":  [
-                                   "인벤토리(E) 오른쪽에서 모든 모드 아이템을 검색할 수 있습니다.",
-                                   "검색창에 @모드이름(예: @farmers, @paladins)을 치면 해당 모드 아이템만 모아볼 수 있습니다."
-                               ]
-                 },
-                 {
-                     "file":  "mezz_config-26.3-fabric-0.7.1.jar",
-                     "url":  "https://cdn.modrinth.com/data/7tEfOcA7/versions/26GXFp06/mezz_config-26.3-fabric-0.7.1.jar",
-                     "size":  390537,
-                     "category":  "기반 라이브러리",
-                     "name":  "mezz_config-26.3-fabric-0.7.1",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "lithium-fabric-0.26.6+mc26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/gvQqBUqZ/versions/W9og9eYF/lithium-fabric-0.26.6%2Bmc26.3.jar",
-                     "size":  924614,
-                     "category":  "편의 · 최적화",
-                     "name":  "Lithium",
-                     "desc":  "물리·AI·청크 연산 최적화로 쾌적한 멀티플레이 환경 유지",
-                     "keys":  [
-                                  "자동 적용|별도 조작 불필요"
-                              ],
-                     "guide":  [
-                                   "게임 로직·몹 AI·물리 연산을 최적화해 동물이 많거나 대규모 습격이 와도 부드럽게 유지해 줍니다."
-                               ]
-                 },
-                 {
-                     "file":  "ferritecore-9.0.0-fabric.jar",
-                     "url":  "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar",
-                     "size":  72677,
-                     "category":  "편의 · 최적화",
-                     "name":  "FerriteCore",
-                     "desc":  "메모리(RAM) 사용량을 줄여 렉과 프리징 방지",
-                     "keys":  [
-                                  "자동 적용|별도 조작 불필요"
-                              ],
-                     "guide":  [
-                                   "모드가 많을 때 메모리(RAM) 사용량을 크게 줄여 끊김 현상을 방지합니다."
-                               ]
-                 },
-                 {
-                     "file":  "entityculling-fabric-1.12.3-mc26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/NNAgCjsB/versions/GhNW7PQ9/entityculling-fabric-1.12.3-mc26.3.jar",
-                     "size":  1525400,
-                     "category":  "편의 · 최적화",
-                     "name":  "Entity Culling",
-                     "desc":  "벽·지형 뒤에 가려진 동물·습격 몹·상자 렌더링을 생략해 FPS 향상",
-                     "keys":  [
-                                  "자동 적용|별도 조작 불필요"
-                              ],
-                     "guide":  [
-                                   "시야에 보이지 않는 몹과 블록 엔티티를 비동기 추적해 그리기를 건너뛰어 프레임 드랍을 줄입니다."
-                               ]
-                 },
-                 {
-                     "file":  "ImmediatelyFast-Fabric-1.17.1+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/5ZwdcRci/versions/3MP9UR23/ImmediatelyFast-Fabric-1.17.1%2B26.3.jar",
-                     "size":  99586,
-                     "category":  "편의 · 최적화",
-                     "name":  "ImmediatelyFast",
-                     "desc":  "몹·표지판·상자·HUD 등 즉시 렌더링 성능 가속",
-                     "keys":  [
-                                  "자동 적용|별도 조작 불필요"
-                              ],
-                     "guide":  [
-                                   "몹 모델·텍스트·인벤토리 UI 렌더링 배치를 최적화해 동물이나 주민이 많은 마을에서 프레임을 높입니다."
-                               ]
-                 },
-                 {
-                     "file":  "moreculling-fabric-26.3-1.9.2.jar",
-                     "url":  "https://cdn.modrinth.com/data/51shyZVL/versions/loquqFkT/moreculling-fabric-26.3-1.9.2.jar",
-                     "size":  297119,
-                     "category":  "편의 · 최적화",
-                     "name":  "More Culling",
-                     "desc":  "겹친 나뭇잎(Better Leaves)·액자·표지판의 불필요한 면 렌더링 제거",
-                     "keys":  [
-                                  "Mod Menu|세부 컬링 강도 조절 가능"
-                              ],
-                     "guide":  [
-                                   "숲이나 나뭇잎이 많은 곳에서 보이지 않는 잎사귀 면을 제거해 셰이더 사용 시 프레임을 방어합니다."
-                               ]
-                 },
-                 {
-                     "file":  "dynamic-fps-3.11.11+minecraft-26.3.0-fabric.jar",
-                     "url":  "https://cdn.modrinth.com/data/LQ3K71Q1/versions/czyFT0J7/dynamic-fps-3.11.11%2Bminecraft-26.3.0-fabric.jar",
-                     "size":  189665,
-                     "category":  "편의 · 최적화",
-                     "name":  "Dynamic FPS",
-                     "desc":  "창을 내리거나 비활성화(Alt+Tab) 시 프레임 제한으로 발열·전력 절감",
-                     "keys":  [
-                                  "자동 적용|창 비활성화 시 자동 절전"
-                              ],
-                     "guide":  [
-                                   "게임을 잠시 내려놓았을 때 GPU·CPU 점유율을 자동으로 낮춰 다른 작업을 쾌적하게 해줍니다."
-                               ]
-                 },
-                 {
-                     "file":  "BadOptimizations-3.0.2-26.1-4.jar",
-                     "url":  "https://cdn.modrinth.com/data/g96Z4WVZ/versions/Yvs8Kmgr/BadOptimizations-3.0.2-26.1-4.jar",
-                     "size":  75769,
-                     "category":  "편의 · 최적화",
-                     "name":  "BadOptimizations",
-                     "desc":  "광원맵·하늘·HUD 등 렌더링 외 자잘한 CPU 병목 경량화",
-                     "keys":  [
-                                  "자동 적용|별도 조작 불필요"
-                              ],
-                     "guide":  [
-                                   "Sodium이 다루지 않는 미세한 클라이언트 CPU 연산을 최적화해 프레임 안정성을 높입니다."
-                               ]
-                 },
-                 {
-                     "file":  "krypton-0.3.2.jar",
-                     "url":  "https://cdn.modrinth.com/data/fQEb0iXm/versions/UugdIYJw/krypton-0.3.2.jar",
-                     "size":  268849,
-                     "category":  "편의 · 최적화",
-                     "name":  "Krypton",
-                     "desc":  "네트워크 패킷 스택 최적화로 멀티플레이 지연과 CPU 부담 감소",
-                     "keys":  [
-                                  "자동 적용|서버·클라 양쪽 자동 동작"
-                              ],
-                     "guide":  [
-                                   "마인크래프트 Netty 네트워크 패킷 압축·전송 효율을 높여 멀티플레이 반응성을 개선합니다."
-                               ]
-                 },
-                 {
-                     "file":  "particlerain-4.0.4+26.3-fabric.jar",
-                     "url":  "https://cdn.modrinth.com/data/nrikgvxm/versions/PbaF66N6/particlerain-4.0.4%2B26.3-fabric.jar",
-                     "size":  631030,
-                     "category":  "관절 · 전투 · 모션",
-                     "name":  "Particle Rain",
-                     "desc":  "바닐라 비를 입체 빗줄기·바닥 물튀김·물결 파문·안개로 개선",
-                     "keys":  [
-                                  "Mod Menu|빗방울 밀도·물튀김·파문 조절"
-                              ],
-                     "guide":  [
-                                   "비가 올 때 바닥에 빗물이 톡톡 튀고 물 표면에 파문이 퍼지며, 바람에 날리는 입체 빗줄기가 표현됩니다.",
-                                   "셰이더의 빗물 웅덩이·반사 효과와 함께 쓰면 비 오는 날 분위기가 극대화됩니다."
-                               ]
-                 },
-                 {
-                     "file":  "SubtleEffects-fabric-26.3-1.15.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/4q8UOK1d/versions/igsrd43g/SubtleEffects-fabric-26.3-1.15.3.jar",
-                     "size":  3546137,
-                     "category":  "관절 · 전투 · 모션",
-                     "name":  "Subtle Effects",
-                     "desc":  "물튀김·폭포 물안개·횃불 불티·나뭇잎 흩날림 등 자연 파티클 추가",
-                     "keys":  [
-                                  "Mod Menu|이펙트 항목별 켜기/끄기"
-                              ],
-                     "guide":  [
-                                   "물방울 튀김, 폭포 물보라, 모닥불·횃불 불티, 발자국 먼지 등 섬세한 자연 이펙트를 더해줍니다."
-                               ]
-                 },
-                 {
-                     "file":  "fzzy_config-0.7.7+fix3+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/hYykXjDp/versions/YkOumqzV/fzzy_config-0.7.7%2Bfix3%2B26.3.jar",
-                     "size":  2375413,
-                     "category":  "기반 라이브러리",
-                     "name":  "fzzy_config-0.7.7+fix3+26.3",
-                     "desc":  "Subtle Effects 설정 화면 구동을 위한 필수 라이브러리"
-                 },
-                 {
-                     "file":  "entity_model_features-3.3.15-26.3-fabric.jar",
-                     "url":  "https://cdn.modrinth.com/data/4I1XuqiY/versions/nFpkhGzf/entity_model_features-3.3.15-26.3-fabric.jar",
-                     "size":  677760,
-                     "category":  "관절 · 전투 · 모션",
-                     "name":  "EMF (엔티티 모델)",
-                     "desc":  "Fresh Animations 플레이어·동물 관절 모션 구동을 위한 엔진",
-                     "keys":  [
-                                  "자동 적용|Fresh Animations 필수 엔진"
-                              ],
-                     "guide":  [
-                                   "Fresh Animations 리소스팩의 플레이어·동물 관절 애니메이션을 구동하는 핵심 모델 엔진입니다.",
-                                   "런처가 리소스팩을 자동으로 활성화해 두었으므로 별도 설정이 필요 없습니다."
-                               ]
-                 },
-                 {
-                     "file":  "entity_texture_features-7.2.8-26.3-fabric.jar",
-                     "url":  "https://cdn.modrinth.com/data/BVzZfTc1/versions/tQx5oshc/entity_texture_features-7.2.8-26.3-fabric.jar",
-                     "size":  806738,
-                     "category":  "관절 · 전투 · 모션",
-                     "name":  "ETF (엔티티 텍스처)",
-                     "desc":  "동물 표정·눈 깜빡임 등 동적 텍스처 표현 엔진",
-                     "keys":  [
-                                  "자동 적용|Fresh Animations 필수 엔진"
-                              ],
-                     "guide":  [
-                                   "동물과 플레이어의 눈 깜빡임·표정 변화 등 동적 텍스처를 표현하는 엔진입니다."
-                               ]
-                 },
-                 {
-                     "file":  "notenoughanimations-fabric-1.12.7-mc26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/MPCX6s5C/versions/bznXVEiI/notenoughanimations-fabric-1.12.7-mc26.3.jar",
-                     "size":  1866974,
-                     "category":  "관절 · 전투 · 모션",
-                     "name":  "Not Enough Animations",
-                     "desc":  "먹기·사다리 타기·노 젓기·지도 들기 등 3인칭 생활 모션",
-                     "keys":  [
-                                  "F5|3인칭 시점으로 내 모션 확인"
-                              ],
-                     "guide":  [
-                                   "음식 먹기, 사다리 오르기, 보트 노 젓기, 지도 들기, 말 타기 등 바닐라에서 뻣뻣하던 동작이 자연스럽게 바뀝니다.",
-                                   "별도 조작 없이 항상 자동 적용됩니다."
-                               ]
-                 },
-                 {
-                     "file":  "skinlayers3d-fabric-1.11.4-mc26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/zV5r3pPn/versions/gjM2TO0L/skinlayers3d-fabric-1.11.4-mc26.3.jar",
-                     "size":  1892299,
-                     "category":  "관절 · 전투 · 모션",
-                     "name":  "3D Skin Layers",
-                     "desc":  "캐릭터 스킨의 옷·머리카락 겉면 레이어를 입체 3D로 표현",
-                     "keys":  [
-                                  "자동 적용|ESC → 모드 메뉴에서 세부 조절"
-                              ],
-                     "guide":  [
-                                   "캐릭터 스킨의 겉옷·머리카락·모자 레이어가 평면이 아닌 입체 3D 블록으로 살아납니다."
-                               ]
-                 },
-                 {
-                     "file":  "sodium-fabric-0.9.4+mc26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/AANobbMI/versions/WpLMZKBh/sodium-fabric-0.9.4%2Bmc26.3.jar",
-                     "size":  1918734,
-                     "category":  "편의 · 최적화",
-                     "name":  "Sodium",
-                     "desc":  "마인크래프트 렌더링 최적화로 프레임(FPS) 대폭 향상",
-                     "keys":  [
-                                  "ESC → 비디오 설정|그래픽·프레임 최적화 설정"
-                              ],
-                     "guide":  [
-                                   "마인크래프트의 렌더링 파이프라인을 최적화해 셰이더를 켜도 높은 프레임을 유지해 줍니다."
-                               ]
-                 },
-                 {
-                     "file":  "sodium-extra-fabric-0.9.7+mc26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/PtjYWJkn/versions/x7dhlTg5/sodium-extra-fabric-0.9.7%2Bmc26.3.jar",
-                     "size":  483057,
-                     "category":  "편의 · 최적화",
-                     "name":  "Sodium Extra (FPS 표시)",
-                     "desc":  "현재·평균·1%/0.1% 하위 FPS 오버레이 표시 및 안개·파티클·구름 세부 조절",
-                     "keys":  [
-                                  "ESC → 비디오 설정 → 추가|FPS 표시 켜기 및 위치 선택"
-                              ],
-                     "guide":  [
-                                   "ESC → 설정 → 비디오 설정 → 추가(Extras)에서 'FPS 표시'를 켜면 화면 구석에 실시간 프레임이 표시됩니다.",
-                                   "왼쪽 위에 미니맵이 있으므로 오버레이 위치를 '오른쪽 위' 등으로 맞추면 겹치지 않습니다."
-                               ]
-                 },
-                 {
-                     "file":  "BetterF3-20.0.0-Fabric-26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/8shC1gFX/versions/XB7u4eSf/BetterF3-20.0.0-Fabric-26.3.jar",
-                     "size":  719577,
-                     "category":  "편의 · 최적화",
-                     "name":  "BetterF3 (F3 정보 개선)",
-                     "desc":  "F3 디버그 화면을 색상과 그룹별로 깔끔하게 정리해 한눈에 확인",
-                     "keys":  [
-                                  "F3|개선된 디버그 정보 보기",
-                                  "F3 + M|BetterF3 표시 항목 설정 열기"
-                              ],
-                     "guide":  [
-                                   "F3을 누르면 FPS, 좌표, 바이옴, 메모리, 그래픽카드, 엔티티 수 등이 보기 좋게 색상별로 정리되어 표시됩니다.",
-                                   "F3 + M을 누르면 원하는 정보만 켜거나 순서를 바꿀 수 있습니다."
-                               ]
-                 },
-                 {
-                     "file":  "appleskin-fabric-mc26.3-3.0.10.jar",
-                     "url":  "https://cdn.modrinth.com/data/EsAfCjCV/versions/PHjDtQay/appleskin-fabric-mc26.3-3.0.10.jar",
-                     "size":  180194,
-                     "category":  "편의 · 최적화",
-                     "name":  "AppleSkin (포화도 표시)",
-                     "desc":  "허기 바 위에 포화도·탈진도와 음식의 회복량 미리보기 표시",
-                     "keys":  [
-                                  "자동 적용|음식에 마우스 올리면 회복량 표시"
-                              ],
-                     "guide":  [
-                                   "음식을 손에 들거나 인벤토리에서 마우스를 올리면 회복되는 허기와 포화도(노란 테두리)를 미리 확인할 수 있습니다.",
-                                   "서버에도 함께 적용되어 멀티플레이에서도 포화도가 정확히 실시간 동기화됩니다."
-                               ]
-                 },
-                 {
-                     "file":  "easymagic-v26.3.1-mc26.3.x+fabric.jar",
-                     "url":  "https://cdn.modrinth.com/data/9hx3AbJM/versions/74oaolkD/easymagic-v26.3.1-mc26.3.x%2Bfabric.jar",
-                     "size":  123456,
-                     "category":  "편의 · 최적화",
-                     "name":  "Easy Magic (편리한 인챈트)",
-                     "desc":  "마법 부여대 창을 닫아도 아이템·청금석이 그대로 유지되고 마법 리롤 가능",
-                     "keys":  [
-                                  "우클릭|마법 부여대 열기 (아이템·청금석 보관)"
-                              ],
-                     "guide":  [
-                                   "마법 부여대에 올린 장비와 청금석이 창을 닫아도 떨어지지 않고 테이블 위에 그대로 전시·보관됩니다.",
-                                   "원하는 마법이 안 떴을 때 소량의 경험치와 청금석으로 목록을 다시 굴릴(리롤) 수 있습니다.",
-                                   "모드 추가 전부터 월드에 놓여 있던 마법 부여대는 한 번 부쉈다가 다시 설치해야 기능이 적용됩니다."
-                               ]
-                 },
-                 {
-                     "file":  "Retraining-fabric-26.3-6.0.1.jar",
-                     "url":  "https://cdn.modrinth.com/data/Iugiwphr/versions/qlN5KgUn/Retraining-fabric-26.3-6.0.1.jar",
-                     "size":  22682,
-                     "category":  "편의 · 최적화",
-                     "name":  "Retraining (주민 거래 리롤)",
-                     "desc":  "직업 블록을 부수지 않고 거래창에서 버튼 한 번으로 주민 거래 품목 재설정",
-                     "keys":  [
-                                  "거래창 리롤 버튼|미거래 주민의 거래 목록 다시 뽑기"
-                              ],
-                     "guide":  [
-                                   "아직 한 번도 거래하지 않은 주민의 거래창에서 리롤 버튼을 누르면 직업 블록을 부쉈다 놓지 않아도 거래 품목이 바로 바뀝니다."
-                               ]
-                 },
-                 {
-                     "file":  "shulkerboxtooltip-fabric-5.4.3+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/2M01OLQq/versions/60krd8u8/shulkerboxtooltip-fabric-5.4.3%2B26.3.jar",
-                     "size":  424841,
-                     "category":  "편의 · 최적화",
-                     "name":  "ShulkerBoxTooltip (셜커 미리보기)",
-                     "desc":  "인벤토리에서 셜커 상자·엔더 상자에 마우스를 올리면 내부 아이템 미리보기",
-                     "keys":  [
-                                  "Shift|마우스 올린 셜커 상자 요약 미리보기",
-                                  "Alt|셜커 상자 전체 상세 미리보기"
-                              ],
-                     "guide":  [
-                                   "셜커 상자를 바닥에 설치하지 않고도 인벤토리에서 마우스를 올린 채 Shift(요약) 또는 Alt(전체)를 누르면 내부 아이템을 확인할 수 있습니다.",
-                                   "서버에도 함께 적용되어 엔더 상자 내부 미리보기까지 지원되며, Mod Menu 설정에서 키 없이 바로 표시되도록 바꿀 수도 있습니다."
-                               ]
-                 },
-                 {
-                     "file":  "MouseTweaks-fabric-mc26.3-2.31.jar",
-                     "url":  "https://cdn.modrinth.com/data/aC3cM3Vq/versions/LeMuMhLv/MouseTweaks-fabric-mc26.3-2.31.jar",
-                     "size":  74569,
-                     "category":  "편의 · 최적화",
-                     "name":  "Mouse Tweaks (인벤토리 정리)",
-                     "desc":  "마우스 드래그·휠 스크롤로 인벤토리와 상자 아이템을 빠르게 이동·분배",
-                     "keys":  [
-                                  "Shift + 좌클릭 드래그|지나가는 아이템 한 번에 이동",
-                                  "마우스 휠|아이템 1개씩 빠르게 넣기/빼기"
-                              ],
-                     "guide":  [
-                                   "상자나 인벤토리에서 Shift를 누른 채 마우스를 드래그하면 훑고 지나가는 아이템을 순식간에 옮길 수 있습니다.",
-                                   "아이템 위에 마우스를 올리고 휠을 굴리면 1개 단위로 빠르게 이동합니다."
-                               ]
-                 },
-                 {
-                     "file":  "simple-hud-enhanced+26.3-4.7.5.jar",
-                     "url":  "https://cdn.modrinth.com/data/PE656UHx/versions/zV7Skn9n/simple-hud-enhanced%2B26.3-4.7.5.jar",
-                     "size":  1171946,
-                     "category":  "편의 · 최적화",
-                     "name":  "Simple HUD Enhanced (정보 HUD)",
-                     "desc":  "좌표·방향·FPS·장비 내구도·게임 시간 등을 화면 구석에 깔끔하게 표시",
-                     "keys":  [
-                                  "Mod Menu|HUD 표시 항목·위치·색상 설정"
-                              ],
-                     "guide":  [
-                                   "좌표, 바라보는 방향, FPS, 착용 갑옷·도구 내구도, 게임 내 시간 등을 F3 없이 상시 확인할 수 있습니다.",
-                                   "미니맵과 겹치지 않게 ESC → 모드 → Simple HUD Enhanced에서 위치와 표시 항목을 원하는 대로 조정하세요."
-                               ]
-                 },
-                 {
-                     "file":  "statuseffecttimer-2.0.0+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/T9FDHbY5/versions/NfHPutHW/statuseffecttimer-2.0.0%2B26.3.jar",
-                     "size":  14952,
-                     "category":  "편의 · 최적화",
-                     "name":  "Status Effect Timer (버프 타이머)",
-                     "desc":  "화면 오른쪽 위 포션·버프 아이콘 위에 남은 지속 시간을 숫자로 표시",
-                     "keys":  [
-                                  "자동 적용|버프 아이콘 위 남은 시간 표시"
-                              ],
-                     "guide":  [
-                                   "인벤토리를 열지 않아도 화면 오른쪽 위 상태 효과 아이콘에 남은 시간이 바로 표시됩니다."
-                               ]
-                 },
-                 {
-                     "file":  "zoomify-2.17.2+mc26.3-universal.jar",
-                     "url":  "https://cdn.modrinth.com/data/w7ThoJFB/versions/TmQ26dl5/zoomify-2.17.2%2Bmc26.3-universal.jar",
-                     "size":  580221,
-                     "category":  "편의 · 최적화",
-                     "name":  "Zoomify (부드러운 줌)",
-                     "desc":  "C키로 부드럽게 시야를 확대하고 마우스 휠로 배율을 자유롭게 조절",
-                     "keys":  [
-                                  "C|화면 확대 줌 (누르고 있기)",
-                                  "C + 마우스 휠|확대 배율 조절"
-                              ],
-                     "guide":  [
-                                   "C 키를 누르면 멀리 있는 지형·동물·습격 무리를 부드럽게 확대해 볼 수 있습니다.",
-                                   "줌 상태에서 마우스 휠을 굴리면 배율을 더 키우거나 줄일 수 있습니다.",
-                                   "C 키가 크리에이티브 단축바 저장 키와 겹치면 ESC → 설정 → 조작 → 키 지정에서 둘 중 하나를 다른 키로 바꾸세요."
-                               ]
-                 },
-                 {
-                     "file":  "ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar",
-                     "url":  "https://cdn.modrinth.com/data/ohNO6lps/versions/JpKvrr9J/ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar",
-                     "size":  609574,
-                     "category":  "기반 라이브러리",
-                     "name":  "ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric",
-                     "desc":  "Easy Magic · Retraining 설정 구동용 필수 라이브러리"
-                 },
-                 {
-                     "file":  "puzzleslib-v26.3.19-mc26.3.x+fabric.jar",
-                     "url":  "https://cdn.modrinth.com/data/QAGBst4M/versions/DD11hxwX/puzzleslib-v26.3.19-mc26.3.x%2Bfabric.jar",
-                     "size":  1097860,
-                     "category":  "기반 라이브러리",
-                     "name":  "puzzleslib-v26.3.19-mc26.3.x+fabric",
-                     "desc":  "Easy Magic 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "iris-fabric-1.12.3+mc26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/YL57xq9U/versions/fvZhQOqk/iris-fabric-1.12.3%2Bmc26.3.jar",
-                     "size":  3233440,
-                     "category":  "편의 · 최적화",
-                     "name":  "Iris Shaders",
-                     "desc":  "O키로 실시간 셰이더 전환이 가능한 고성능 셰이더 엔진",
-                     "keys":  [
-                                  "O|셰이더 목록 열기 (4종 실시간 전환)",
-                                  "K|셰이더 즉시 켜기/끄기"
-                              ],
-                     "guide":  [
-                                   "게임 중 언제든 O 키를 눌러 Complementary, BSL, Photon, Bliss 4가지 셰이더를 바로 바꿔볼 수 있습니다.",
-                                   "전투나 건축 중 프레임이 필요할 때는 K 키 한 번으로 셰이더를 껐다 켤 수 있습니다."
-                               ]
-                 },
-                 {
-                     "file":  "modmenu-21.0.2.jar",
-                     "url":  "https://cdn.modrinth.com/data/mOgUt4GM/versions/Gu63yAGP/modmenu-21.0.2.jar",
-                     "size":  864098,
-                     "category":  "편의 · 최적화",
-                     "name":  "Mod Menu",
-                     "desc":  "설정 화면에서 설치된 모드 목록과 세부 옵션 확인",
-                     "keys":  [
-                                  "ESC → 모드|설치된 모드 목록 및 개별 설정"
-                              ],
-                     "guide":  [
-                                   "일시정지(ESC) 화면의 [모드] 버튼에서 설치된 모든 모드의 세부 옵션을 직접 조정할 수 있습니다."
-                               ]
-                 },
-                 {
-                     "file":  "placeholder-api-3.2.0+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/eXts2L7r/versions/lXytLqWj/placeholder-api-3.2.0%2B26.3.jar",
-                     "size":  254959,
-                     "category":  "기반 라이브러리",
-                     "name":  "placeholder-api-3.2.0+26.3",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "cosycritters-0.3.3+26.2-fabric.jar",
-                     "url":  "https://cdn.modrinth.com/data/61PI8Hzj/versions/BrSfHZnf/cosycritters-0.3.3%2B26.2-fabric.jar",
-                     "size":  103703,
-                     "category":  "야생동물 · 교감 · 목축",
-                     "name":  "Cosy Critters",
-                     "desc":  "오리·숲속 소동물·곤충 등 아기자기한 자연 분위기 생명체 추가",
-                     "keys":  [
-                                  "자동 적용|별도 조작 불필요"
-                              ],
-                     "guide":  [
-                                   "물가 오리, 숲속 작은 새, 밤에 등불 주변으로 모이는 나방 등 아기자기한 소동물이 자연스럽게 등장합니다.",
-                                   "클라이언트 전용 분위기 모드라 서버 부하 없이 월드를 생동감 있게 만들어 줍니다."
-                               ]
-                 },
-                 {
-                     "file":  "hybrid_birds-fabric-26.3-1.3.4.jar",
-                     "url":  "https://cdn.modrinth.com/data/txgXquyE/versions/A6VnUoPk/hybrid_birds-fabric-26.3-1.3.4.jar",
-                     "size":  1884784,
-                     "category":  "야생동물 · 교감 · 목축",
-                     "name":  "Hybrid Birds",
-                     "desc":  "숲·초원·하늘을 날아다니는 다양한 야생 새 추가",
-                     "keys":  [
-                                  "씨앗 우클릭|새 길들이기 및 먹이 주기"
-                              ],
-                     "guide":  [
-                                   "숲·정글·해변·평원 등 각 바이옴에 어울리는 다양한 야생 새들이 날아다닙니다.",
-                                   "새마다 울음소리와 깃털 색이 달라 탐험하는 재미를 더해줍니다."
-                               ]
-                 },
-                 {
-                     "file":  "animalgarden-seaotter-1.1.1-fabric-26.3-0.161.0.jar",
-                     "url":  "https://cdn.modrinth.com/data/PFr3jBbA/versions/pgWym68y/animalgarden-seaotter-1.1.1-fabric-26.3-0.161.0.jar",
-                     "size":  277794,
-                     "category":  "야생동물 · 교감 · 목축",
-                     "name":  "Animal Garden: 해달",
-                     "desc":  "길들이면 함께 다니며 지켜주는 귀여운 해달 추가",
-                     "keys":  [
-                                  "생선 우클릭|해달 길들이기 \u0026 앉히기"
-                              ],
-                     "guide":  [
-                                   "바다와 해안가에서 만나는 해달에게 생선을 주어 길들일 수 있습니다.",
-                                   "길들인 해달은 주인을 따라다니며 적이 공격하면 함께 싸워줍니다."
-                               ]
-                 },
-                 {
-                     "file":  "animalgarden-fennecfox-1.0.2-fabric-26.3-0.161.0.jar",
-                     "url":  "https://cdn.modrinth.com/data/BRO0Qo3Y/versions/iqy2nsHQ/animalgarden-fennecfox-1.0.2-fabric-26.3-0.161.0.jar",
-                     "size":  198698,
-                     "category":  "야생동물 · 교감 · 목축",
-                     "name":  "Animal Garden: 사막여우",
-                     "desc":  "사막 바이옴에 스폰되는 귀 큰 사막여우(페넥여우) 추가",
-                     "keys":  [
-                                  "먹이 우클릭|사막여우 교감 및 번식"
-                              ],
-                     "guide":  [
-                                   "사막 바이옴에 커다란 귀를 가진 사막여우(페넥여우)가 자연 스폰됩니다.",
-                                   "JEI에서 Fennec으로 검색해 관련 아이템과 스폰 알을 확인할 수 있습니다."
-                               ]
-                 },
-                 {
-                     "file":  "fish_of_thieves-mc26.3-v26.3.1.3-fabric.jar",
-                     "url":  "https://cdn.modrinth.com/data/BzOTnuqM/versions/6TA8ZJB6/fish_of_thieves-mc26.3-v26.3.1.3-fabric.jar",
-                     "size":  2027445,
-                     "category":  "농사 · 계절 · 낚시",
-                     "name":  "Fish of Thieves",
-                     "desc":  "강·바다에서 직접 헤엄치는 3D 물고기 수십 종과 요리 추가",
-                     "keys":  [
-                                  "양동이 우클릭|살아있는 3D 물고기 포획"
-                              ],
-                     "guide":  [
-                                   "강·바다·해변에 다양한 종류의 3D 물고기들이 직접 헤엄쳐 다닙니다.",
-                                   "낚싯대로 낚거나 물 양동이로 잡아 집 수족관에 풀어놓을 수 있습니다.",
-                                   "잡은 물고기는 모닥불이나 화로에 구워 먹을 수 있습니다."
-                               ]
-                 },
-                 {
-                     "file":  "PatPat-1.3.2+26.3+fabric.jar",
-                     "url":  "https://cdn.modrinth.com/data/dw7LChq9/versions/WVRk2pJA/PatPat-1.3.2%2B26.3%2Bfabric.jar",
-                     "size":  1211460,
-                     "category":  "야생동물 · 교감 · 목축",
-                     "name":  "PatPat (쓰다듬기)",
-                     "desc":  "Shift+우클릭으로 모든 동물을 쓰다듬으면 귀여운 하트 반응",
-                     "keys":  [
-                                  "Shift + 우클릭|동물·주민·친구 쓰다듬기"
-                              ],
-                     "guide":  [
-                                   "아무 동물이나 몹, 심지어 친구 앞에서도 웅크린 채 우클릭하면 손으로 쓰다듬습니다!",
-                                   "쓰다듬힌 동물이 귀엽게 찌부(?)되며 하트 파티클이 터집니다."
-                               ]
-                 },
-                 {
-                     "file":  "animal_feeding_trough-1.2.1+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/bRFWnJ87/versions/pTYiM3Eb/animal_feeding_trough-1.2.1%2B26.3.jar",
-                     "size":  274338,
-                     "category":  "야생동물 · 교감 · 목축",
-                     "name":  "Animal Feeding Trough",
-                     "desc":  "먹이통에 밀·당근을 넣어두면 농장 동물들이 스스로 먹고 번식",
-                     "keys":  [
-                                  "우클릭|먹이통에 밀·당근·씨앗 넣기"
-                              ],
-                     "guide":  [
-                                   "나무 판자로 먹이통(Feeding Trough)을 조합해 동물 우리 안에 설치하세요.",
-                                   "밀·당근·씨앗을 넣어두면 소·돼지·양·닭이 스스로 먹이를 먹고 자동으로 번식합니다."
-                               ]
-                 },
-                 {
-                     "file":  "hapi-fabric-26.3-1.2.1.jar",
-                     "url":  "https://cdn.modrinth.com/data/yv9f5EAG/versions/OcNrW9k6/hapi-fabric-26.3-1.2.1.jar",
-                     "size":  785888,
-                     "category":  "기반 라이브러리",
-                     "name":  "hapi-fabric-26.3-1.2.1",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "geckolib-fabric-26.3-5.5.7.jar",
-                     "url":  "https://cdn.modrinth.com/data/8BmcQJ2H/versions/kSxHvs99/geckolib-fabric-26.3-5.5.7.jar",
-                     "size":  1191230,
-                     "category":  "기반 라이브러리",
-                     "name":  "geckolib-fabric-26.3-5.5.7",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
-                     "url":  "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar",
-                     "size":  8344584,
-                     "category":  "기반 라이브러리",
-                     "name":  "fabric-language-kotlin-1.14.4+kotlin.2.5.0",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "aquariuslibs-1.2.0-fabric-26.3-0.160.5.jar",
-                     "url":  "https://cdn.modrinth.com/data/KkHnyaL6/versions/ATIOZEGZ/aquariuslibs-1.2.0-fabric-26.3-0.160.5.jar",
-                     "size":  205224,
-                     "category":  "기반 라이브러리",
-                     "name":  "aquariuslibs-1.2.0-fabric-26.3-0.160.5",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "yet_another_config_lib_v3-3.9.12+26.3-fabric.jar",
-                     "url":  "https://cdn.modrinth.com/data/1eAoo2KR/versions/GAdyZJj9/yet_another_config_lib_v3-3.9.12%2B26.3-fabric.jar",
-                     "size":  1127152,
-                     "category":  "기반 라이브러리",
-                     "name":  "yet_another_config_lib_v3-3.9.12+26.3-fabric",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "UndeadNights-2.2.6-Fabric-mc26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/g0mmcQV2/versions/yfdKZWca/UndeadNights-2.2.6-Fabric-mc26.3.jar",
-                     "size":  1396317,
-                     "category":  "기지방어 · 습격",
-                     "name":  "Undead Nights",
-                     "desc":  "5일마다 밤에 대규모 연합 습격(좀비·스켈레톤·약탈자·얼음술사·파괴수)",
-                     "keys":  [
-                                  "/undeadnights status|다음 습격까지 남은 일수 확인",
-                                  "/undeadnights spawn_horde|즉시 습격 소환 (OP)",
-                                  "/undeadnights horde_mobs remove_all|습격 몹 정리 (OP)"
-                              ],
-                     "guide":  [
-                                   "5일마다 밤이 되면 대규모 연합 습격(좀비·스켈레톤·약탈자·얼음술사·파괴수)이 우리 동네로 몰려옵니다.",
-                                   "습격의 밤에는 침대로 잠을 자서 넘길 수 없으며, 호드 좀비는 서로 목마를 타고 벽을 기어오릅니다.",
-                                   "벽 위쪽에 턱(처마)을 만들고 경비병·친구들과 함께 동네를 방어해 보세요!"
-                               ]
-                 },
-                 {
-                     "file":  "villager-guards-1.2.0.jar",
-                     "url":  "https://cdn.modrinth.com/data/SJq1tpNO/versions/51yjXquZ/villager-guards-1.2.0.jar",
-                     "size":  6082435,
-                     "category":  "기지방어 · 습격",
-                     "name":  "Villager Guards",
-                     "desc":  "주민에게 검·창·활을 던져 경비병으로 고용해 동네를 함께 방어",
-                     "keys":  [
-                                  "Q (던지기)|주민 앞에 무기 던져 경비병 고용",
-                                  "/function villager_guards:config|경비병 설정 메뉴 (OP)"
-                              ],
-                     "guide":  [
-                                   "무기 대장장이(숫돌) 앞에 철 검 → 검사 경비병 / 철 창 → 창병 경비병으로 전직합니다.",
-                                   "화살 제조인(화살 작업대) 앞에 활 → 궁수 경비병으로 전직합니다.",
-                                   "경비병 발밑에 좋은 갑옷이나 불사의 토템을 던져주면 직접 장착하며, 습격 좀비와 얼음술사를 함께 막아줍니다."
-                               ]
-                 },
-                 {
-                     "file":  "xaerominimap-fabric-26.3-26.6.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/1bokaNcj/versions/nlWMQvIZ/xaerominimap-fabric-26.3-26.6.3.jar",
-                     "size":  2233178,
-                     "category":  "무기 · RPG · 미니맵",
-                     "name":  "Xaero\u0027s Minimap",
-                     "desc":  "화면 구석 미니맵, 주변 친구·몹 표시 및 웨이포인트 기능",
-                     "keys":  [
-                                  "Y|미니맵 설정 열기",
-                                  "N|현재 위치 웨이포인트(북마크) 추가",
-                                  "U|웨이포인트 목록 관리"
-                              ],
-                     "guide":  [
-                                   "화면 구석에 실시간 미니맵이 표시되며 주변 친구·동물·몬스터 위치를 바로 확인할 수 있습니다.",
-                                   "집이나 광산에서 N 키로 웨이포인트를 찍어두면 길을 잃지 않습니다."
-                               ]
-                 },
-                 {
-                     "file":  "xaeroworldmap-fabric-26.3-1.47.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/NcUtCpym/versions/WcnIWnOg/xaeroworldmap-fabric-26.3-1.47.3.jar",
-                     "size":  1488742,
-                     "category":  "무기 · RPG · 미니맵",
-                     "name":  "Xaero\u0027s World Map",
-                     "desc":  "M키로 탐험한 전체 지도를 크게 확인하는 월드맵",
-                     "keys":  [
-                                  "M|전체 월드맵 열기/닫기",
-                                  "마우스 휠|지도 확대/축소"
-                              ],
-                     "guide":  [
-                                   "M 키를 누르면 지금까지 탐험한 전체 지도를 크게 펼쳐 볼 수 있습니다.",
-                                   "지도를 우클릭해 웨이포인트를 찍거나(OP는 순간이동 가능) 동네 지형을 한눈에 파악하세요."
-                               ]
-                 },
-                 {
-                     "file":  "backslot-fabric-1.4.1+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/1H9ZkJwF/versions/IcH2a688/backslot-fabric-1.4.1%2B26.3.jar",
-                     "size":  107098,
-                     "category":  "무기 · RPG · 미니맵",
-                     "name":  "BackSlot",
-                     "desc":  "검·활·도끼를 등에 메고 다니는 슬롯 추가 (G키로 교체)",
-                     "keys":  [
-                                  "G|등 슬롯 무기 ↔ 손에 든 무기 즉시 교체"
-                              ],
-                     "guide":  [
-                                   "인벤토리의 전용 등 슬롯(Back Slot)에 검·도끼·활을 넣어두면 캐릭터 등 뒤에 멋지게 착용됩니다.",
-                                   "전투 중 G 키 한 번으로 등 뒤의 보조 무기를 빠르게 꺼내 바꿀 수 있습니다."
-                               ]
-                 },
-                 {
-                     "file":  "rogues-fabric-3.1.4.1+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/3MKqoGuP/versions/vMFN5Fd1/rogues-fabric-3.1.4.1%2B26.3.jar",
-                     "size":  1810048,
-                     "category":  "무기 · RPG · 미니맵",
-                     "name":  "Rogues \u0026 Warriors (RPG)",
-                     "desc":  "전사·도적 전용 무기(양손검·쌍검·전투도끼)와 직업 스킬 추가",
-                     "keys":  [
-                                  "좌클릭|전용 무기 콤보 공격",
-                                  "R / Z / X|직업 스킬 시전 (키 설정 확인)"
-                              ],
-                     "guide":  [
-                                   "단검·쌍검·양손대검·전투도끼 등 전사·도적 전용 무기를 조합해 장착할 수 있습니다.",
-                                   "스킬북(Spell Book)을 장신구 슬롯(Trinkets)에 장착하고, 스킬 바인딩 테이블에서 스킬을 등록해 사용하세요."
-                               ]
-                 },
-                 {
-                     "file":  "paladins-fabric-3.1.4.1+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/FxXkHaLe/versions/miPZjBNT/paladins-fabric-3.1.4.1%2B26.3.jar",
-                     "size":  3139847,
-                     "category":  "무기 · RPG · 미니맵",
-                     "name":  "Paladins \u0026 Priests (RPG)",
-                     "desc":  "성기사 전투망치·방패와 아군 회복 힐러 지팡이·스킬 추가",
-                     "keys":  [
-                                  "좌클릭|성기사 망치·지팡이 공격",
-                                  "R / Z / X|치유·보호막 스킬 시전"
-                              ],
-                     "guide":  [
-                                   "성기사(전투망치·방패·도발/보호막)와 사제(지팡이·광역 힐·버프) 역할을 맡을 수 있습니다.",
-                                   "친구들과 대규모 습격을 막을 때 힐러가 아군과 경비병을 치유해 주면 생존력이 대폭 올라갑니다!"
-                               ]
-                 },
-                 {
-                     "file":  "archers-fabric-3.1.4+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/QgooUXAJ/versions/SXwTz6Sf/archers-fabric-3.1.4%2B26.3.jar",
-                     "size":  964820,
-                     "category":  "무기 · RPG · 미니맵",
-                     "name":  "Archers (RPG)",
-                     "desc":  "특수 장궁·석궁과 궁수 전용 원거리 스킬 추가",
-                     "keys":  [
-                                  "우클릭|특수 장궁·석궁 사격",
-                                  "R / Z / X|연사·관통 궁수 스킬 시전"
-                              ],
-                     "guide":  [
-                                   "장궁(Longbow), 급속 석궁 등 다양한 원거리 무기와 전용 화살통을 제작할 수 있습니다.",
-                                   "성벽 위에서 궁수 스킬로 원거리 화력 지원을 담당하기 좋습니다."
-                               ]
-                 },
-                 {
-                     "file":  "armor_model_api-fabric-1.1.2+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/onz2NN2n/versions/1smYVF1k/armor_model_api-fabric-1.1.2%2B26.3.jar",
-                     "size":  101021,
-                     "category":  "기반 라이브러리",
-                     "name":  "armor_model_api-fabric-1.1.2+26.3",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "structure_pool_api-fabric-1.3.0+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/LrYZi08Q/versions/Zxs162Py/structure_pool_api-fabric-1.3.0%2B26.3.jar",
-                     "size":  127264,
-                     "category":  "기반 라이브러리",
-                     "name":  "structure_pool_api-fabric-1.3.0+26.3",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "spell_engine-fabric-1.10.9+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/XvoWJaA2/versions/kgVsejrW/spell_engine-fabric-1.10.9%2B26.3.jar",
-                     "size":  4763225,
-                     "category":  "기반 라이브러리",
-                     "name":  "spell_engine-fabric-1.10.9+26.3",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "runes-fabric-1.3.2+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/lP9Yrr1E/versions/PwSpmtFJ/runes-fabric-1.3.2%2B26.3.jar",
-                     "size":  386519,
-                     "category":  "기반 라이브러리",
-                     "name":  "runes-fabric-1.3.2+26.3",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "ranged_weapon_api-fabric-4.0.0+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/AqaIIO6D/versions/5ywtfrkS/ranged_weapon_api-fabric-4.0.0%2B26.3.jar",
-                     "size":  158362,
-                     "category":  "기반 라이브러리",
-                     "name":  "ranged_weapon_api-fabric-4.0.0+26.3",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "bundle-api-fabric-5.0.0+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/n8QN6Z1a/versions/mQ3mo5tp/bundle-api-fabric-5.0.0%2B26.3.jar",
-                     "size":  110433,
-                     "category":  "기반 라이브러리",
-                     "name":  "bundle-api-fabric-5.0.0+26.3",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "PlayerAnimationLibMerged-1.3.0+mc.26.x.jar",
-                     "url":  "https://cdn.modrinth.com/data/ha1mEyJS/versions/fN0Xg4Uq/PlayerAnimationLibMerged-1.3.0%2Bmc.26.x.jar",
-                     "size":  1495813,
-                     "category":  "기반 라이브러리",
-                     "name":  "PlayerAnimationLibMerged-1.3.0+mc.26.x",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "trinkets-4.2.1+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/XaT8sLP6/versions/lVR1OKgV/trinkets-4.2.1%2B26.3.jar",
-                     "size":  663821,
-                     "category":  "기반 라이브러리",
-                     "name":  "trinkets-4.2.1+26.3",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 },
-                 {
-                     "file":  "spell_power-fabric-1.6.2+26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/8ooWzSQP/versions/YdRPWTj8/spell_power-fabric-1.6.2%2B26.3.jar",
-                     "size":  226520,
-                     "category":  "기반 라이브러리",
-                     "name":  "spell_power-fabric-1.6.2+26.3",
-                     "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
-                 }
-             ],
-    "resourcePacks":  [
-                          {
-                              "file":  "Better-Leaves-9.6.zip",
-                              "url":  "https://cdn.modrinth.com/data/uvpymuxq/versions/w4ReEpuG/Better-Leaves-9.6.zip",
-                              "size":  1977146
-                          },
-                          {
-                              "file":  "Fancy Crops v1.4.zip",
-                              "url":  "https://cdn.modrinth.com/data/UGEVQ6t9/versions/I3d6FlUX/Fancy%20Crops%20v1.4.zip",
-                              "size":  93156
-                          },
-                          {
-                              "file":  "FreshAnimations_v1.11.2_26.1+.zip",
-                              "url":  "https://cdn.modrinth.com/data/50dA9Sha/versions/xfE3qfr5/FreshAnimations_v1.11.2_26.1%2B.zip",
-                              "size":  778725
-                          },
-                          {
-                              "file":  "FA+Player-v1.1.zip",
-                              "url":  "https://cdn.modrinth.com/data/TAIMVZCL/versions/Wj7NeGjP/FA%2BPlayer-v1.1.zip",
-                              "size":  110203
-                          },
-                          {
-                              "file":  "McDongari_Korean_v1.zip",
-                              "url":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-                              "size":  191916
-                          }
-                      ],
-    "shaderLangPack":  {
-                           "file":  "McDongari_Shader_Korean_v1.zip",
-                           "url":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Shader_Korean_v1.zip",
-                           "size":  57792
-                       },
-    "optionalResourcePacks":  [
-                                  {
-                                      "id":  "faithful32",
-                                      "shortLabel":  "32x 선명",
-                                      "label":  "Faithful 32x · 깔끔한 2배 해상도",
-                                      "file":  "Faithful 32x - 26.3.zip",
-                                      "url":  "https://cdn.modrinth.com/data/w0TnApzs/versions/lDYpMiqk/Faithful%2032x%20-%2026.3.zip",
-                                      "size":  13116019
-                                  },
-                                  {
-                                      "id":  "faithful64",
-                                      "shortLabel":  "64x 고화질",
-                                      "label":  "Faithful 64x · 초선명 4배 해상도",
-                                      "file":  "Faithful 64x - Release 15.zip",
-                                      "url":  "https://cdn.modrinth.com/data/r4GILswZ/versions/6QfM0mZq/Faithful%2064x%20-%20Release%2015.zip",
-                                      "size":  19411638
-                                  },
-                                  {
-                                      "id":  "spbr",
-                                      "shortLabel":  "입체 질감",
-                                      "label":  "SPBR · 셰이더 반사 · 입체 요철",
-                                      "file":  "SPBR-23.zip",
-                                      "url":  "https://cdn.modrinth.com/data/aNcOVoD7/versions/uTBXuDvf/SPBR-23.zip",
-                                      "size":  25061806,
-                                      "isPbr":  true
-                                  }
-                              ],
-    "shaders":  [
-                    {
-                        "id":  "reimagined",
-                        "label":  "Complementary Reimagined (깔끔한 바닐라 감성)",
-                        "file":  "ComplementaryReimagined_r5.10.1.zip",
-                        "url":  "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
-                        "size":  567666
-                    },
-                    {
-                        "id":  "bsl",
-                        "label":  "BSL Shaders (화사하고 따뜻한 감성)",
-                        "file":  "BSL_v10.1.9.zip",
-                        "url":  "https://cdn.modrinth.com/data/Q1vvjJYV/versions/UOovZBcu/BSL_v10.1.9.zip",
-                        "size":  1137645
-                    },
-                    {
-                        "id":  "photon",
-                        "label":  "Photon Shaders (실사 3D 구름 · 선명한 광원)",
-                        "file":  "photon_v1.4.zip",
-                        "url":  "https://cdn.modrinth.com/data/lLqFfGNs/versions/BnGklH5y/photon_v1.4.zip",
-                        "size":  3857333
-                    },
-                    {
-                        "id":  "bliss",
-                        "label":  "Bliss Shaders (시네마틱 대기 · 계절 분위기)",
-                        "file":  "Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip",
-                        "url":  "https://cdn.modrinth.com/data/ZvMtQlho/versions/kC2Y8q1P/Bliss_v2.1.2_%28Chocapic13_Shaders_edit%29.zip",
-                        "size":  1791406
-                    }
-                ]
+    "appName": "마크동아리",
+    "packVersion": "1.9.0",
+    "minecraftVersion": "26.3",
+    "fabricLoader": "0.20.1",
+    "profileId": "mc-dongari-26-3",
+    "profileName": "마크동아리 (26.3)",
+    "gameDirName": ".minecraft-mc-dongari-26.3",
+    "serverName": "마크동아리 서버",
+    "serverAddress": "lr-regardless.tun.ply.gg",
+    "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
+    "patchNotes": [
+        {
+            "version": "1.9.0",
+            "date": "2026-12-13",
+            "title": "연출·파티클·3인칭·인벤토리·한글 채팅 13종 추가",
+            "items": [
+                "[모션/연출] Hold My Items(1인칭 손·아이템 물리 애니메이션) · Shoulder Surfing Reloaded(어깨너머 3인칭 시점) · Golem/Wither Spawn Animation(골렘·위더 소환 연출) 추가",
+                "[이펙트/자연] Dynamic Crosshair(상황별 동적 조준선) · Effectual(입김·물방울·모닥불 불티 파티클) · Particle Effects(상태 효과 전용 파티클) · Dense Flowers(풍성한 꽃밭) 추가",
+                "[UI/인벤/한글] Advancement Plaques(발전과제 배너) · Legendary Tooltips(등급별 툴팁) · Smooth Swapping · Smooth Gui(부드러운 인벤토리·메뉴 열림) · Koreanify(MC 26.3 한글 채팅·크리에이티브/제작법 검색 개선) 추가",
+                "[한국어 번역] 신규 11개 네임스페이스 미번역 809개 항목 전수 번역 → McDongari_Korean_v1.zip(63개 네임스페이스 · 5,031개 항목) 반영 (Particle Rain · Mouse Tweaks는 기존 설치 유지)"
+            ]
+        },
+        {
+            "version": "1.8.0",
+            "date": "2026-12-13",
+            "title": "편의성 모드 8종 대거 추가 및 완역",
+            "items": [
+                "[인벤토리/HUD] AppleSkin(포화도·음식 회복량) · Mouse Tweaks(드래그·휠 정리) · ShulkerBoxTooltip(셜커·엔더상자 미리보기) · Simple HUD Enhanced · Status Effect Timer 추가",
+                "[생활 편의] Easy Magic(마법 부여대 아이템 유지·리롤) · Retraining(주민 거래 리롤) · Zoomify(C키 부드러운 확대 줌) 추가",
+                "[한국어 번역] 신규 8종 및 필수 라이브러리(Forge Config API Port · Puzzles Lib) 미번역·영문 잔존 226개 항목 전수 번역 반영 (Jade는 기존 설치 유지)"
+            ]
+        },
+        {
+            "version": "1.7.2",
+            "date": "2026-12-13",
+            "title": "전체 66개 모드 잔존 영문 354개 완역 보강",
+            "items": [
+                "[한국어 보강] 전체 66개 모드 기존 ko_kr.json 내 영문 그대로 남아 있던 17개 모드 354개 항목 전수 번역 (총 45개 모드 3,996개 항목)",
+                "[주요 보강] Sodium Extra(FPS 표시·툴팁 206개), Naturalist(53개), Fish of Thieves(24개), Jade(22개), JEI·Mod Menu·BetterF3 잔존 영문 해소"
+            ]
+        },
+        {
+            "version": "1.7.1",
+            "date": "2026-12-13",
+            "title": "FPS 표시(Sodium Extra) · F3 개선(BetterF3)",
+            "items": [
+                "[프레임 표시] Sodium Extra 추가 — 비디오 설정 → 추가(Extras)에서 현재/평균/1%·0.1% 하위 FPS 표시 및 안개·파티클 세부 조절",
+                "[F3 개선] BetterF3 추가 — F3 디버그 화면을 색상·항목별로 깔끔하게 정리 (F3+M으로 표시 항목 커스터마이징 가능)"
+            ]
+        },
+        {
+            "version": "1.7.0",
+            "date": "2026-12-12",
+            "title": "빗물 이펙트 · 셰이더 한글화 · PBR 연동",
+            "items": [
+                "[날씨/이펙트] Particle Rain(입체 빗줄기·바닥 물튀김·물결 파문) · Subtle Effects(폭포 물안개·불티·자연 디테일) 추가",
+                "[셰이더 한글화] Complementary · BSL · Photon · Bliss 4종 셰이더 설정 메뉴 전체 한국어 자동 번역 (3,194개 항목)",
+                "[PBR/반사 연동] 4종 셰이더 빗물 웅덩이·반사 기본 켜기 및 선택 화질팩(SPBR 등)에 맞춰 LabPBR·POM 자동 설정",
+                "[한국어 번역] 신규 이펙트·최적화 모드 누락 번역까지 통합 한국어 팩(40개 모드 · 3,616개 항목) 갱신"
+            ]
+        },
+        {
+            "version": "1.6.0",
+            "date": "2026-12-12",
+            "title": "클라이언트·서버 최적화 모드 7종 추가",
+            "items": [
+                "[클라 최적화] Entity Culling · ImmediatelyFast · More Culling · Dynamic FPS · BadOptimizations 추가 — 동물·나뭇잎·셰이더 프레임 대폭 향상",
+                "[서버 최적화] Krypton(네트워크 패킷 최적화, 서버+클라) · ServerCore(원거리 몹 AI 최적화, 서버 전용) 추가"
+            ]
+        },
+        {
+            "version": "1.5.1",
+            "date": "2026-12-12",
+            "title": "서버 렉 근본 해결 (Wild Animals 제거)",
+            "items": [
+                "[성능 개선] 유령 해파리 엔티티(item_display) 폭증과 틱 지연을 유발하던 데이터팩형 모드 Wild Animals 제거",
+                "[동물 유지] Naturalist(진짜 해파리·코끼리 포함), Hybrid Birds, Animal Garden, Fish of Thieves, Cosy Critters 등 네이티브 동물 모드는 모두 유지"
+            ]
+        },
+        {
+            "version": "1.5.0",
+            "date": "2026-12-12",
+            "title": "화질 팩 선택 · 입체 나뭇잎 · 작물 추가",
+            "items": [
+                "[리소스팩] 런처에서 화질 리소스팩 선택 가능 — 기본 / Faithful 32x(2배 선명) / Faithful 64x(4배 고화질) / SPBR(셰이더 입체 질감)",
+                "[자연 디테일] Motschen's Better Leaves(둥글고 풍성한 나뭇잎) · Fancy Crops(입체 농작물) 전원 기본 적용",
+                "[런처] 글자 크기·간격·선택 표시 정돈 및 선택한 화질팩만 자동 다운로드(Fresh Animations·한국어 번역 우선순위 보호)"
+            ]
+        },
+        {
+            "version": "1.4.0",
+            "date": "2026-12-10",
+            "title": "전체 모드 한국어 완역 리소스팩 적용",
+            "items": [
+                "[한국어 번역] 미번역 35개 모드 총 3,153개 항목 전체 한국어 완역 리소스팩(McDongari_Korean_v1.zip) 탑재",
+                "[주요 번역] Naturalist(동물), Undead Nights(습격), Gone Fishing!(낚시), Hybrid Birds(새), 해달·사막여우, Cosy Critters, BackSlot, PatPat 완역",
+                "[UI/편의] JEI, Xaero's Minimap/World Map, Jade, Emotecraft, Sodium, EMF/ETF, Farmer's Delight 누락 텍스트 전면 한국어화",
+                "[자동 적용] 런처에서 게임 시작 시 번역 리소스팩 자동 다운로드 및 인게임 자동 활성화"
+            ]
+        },
+        {
+            "version": "1.3.0",
+            "date": "2026-12-10",
+            "title": "무기·RPG 직업 · 미니맵 · 자동 업데이트",
+            "items": [
+                "[무기/직업] RPG Series 3종 추가 (Rogues & Warriors, Paladins & Priests, Archers — 전사·도적·성기사·힐러·궁수 무기 및 스킬)",
+                "[편의] BackSlot 추가 — 검·활·도끼를 등에 착용 (G키 교체)",
+                "[지도] Xaero's Minimap & World Map 추가 (M키 전체 지도, 웨이포인트)",
+                "[습격 밸런스] 대규모 연합 습격 적용 (좀비·스켈레톤·약탈자·얼음술사·파괴수) + 경비병(Villager Guards) 호환 패치",
+                "[런처] GitHub 실시간 자동 업데이트, 패치노트 및 모드별 한국어 안내 추가"
+            ]
+        },
+        {
+            "version": "1.2.0",
+            "date": "2026-12-09",
+            "title": "동네 기지방어 · 외부 접속 서버 구축",
+            "items": [
+                "[습격] Undead Nights 추가 — 5일마다 밤에 동네로 몰려오는 습격의 밤",
+                "[방어] Villager Guards 추가 — 주민에게 무기(철검·철창·활)를 던져 경비병 고용",
+                "[네트워크] playit.gg 고정 외부 접속 주소(lr-regardless.tun.ply.gg) 연동"
+            ]
+        },
+        {
+            "version": "1.1.0",
+            "date": "2026-12-09",
+            "title": "야생동물 · 교감 · 고사양 셰이더 확장",
+            "items": [
+                "[동물] Hybrid Birds(야생 새), Animal Garden(해달·사막여우), Fish of Thieves(3D 물고기), Cosy Critters(소동물) 추가",
+                "[교감/목축] PatPat(동물 쓰다듬기), Animal Feeding Trough(자동 먹이통) 추가",
+                "[셰이더] 고사양 셰이더 2종 추가 — Photon Shaders, Bliss Shaders (총 4종 선택 가능)",
+                "[런처] 웜 스톤 미니멀 리디자인 및 새싹 잔디블록 마스코트 아이콘 적용"
+            ]
+        },
+        {
+            "version": "1.0.0",
+            "date": "2026-12-09",
+            "title": "마크동아리 26.3 초기 출시",
+            "items": [
+                "[생활] Farmer's Delight(농사·요리), Serene Seasons(4계절), Gone Fishing!(낚시) 구성",
+                "[동물] Naturalist, Friends&Foes, Lovely Snails, Wild Animals 구성",
+                "[모션] Fresh Animations(+Player), Better Combat, Not Enough Animations, Emotecraft, 3D Skin Layers",
+                "[최적화/편의] Sodium, Iris, Lithium, FerriteCore, JEI, Jade + Complementary/BSL 셰이더"
+            ]
+        }
+    ],
+    "mods": [
+        {
+            "file": "fabric-api-0.169.0+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/nhe4QKNC/fabric-api-0.169.0%2B26.3.jar",
+            "size": 1830910,
+            "category": "기반 라이브러리",
+            "name": "fabric-api-0.169.0+26.3",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "polymer-bundled-0.18.8+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/xGdtZczs/versions/frFCXC9H/polymer-bundled-0.18.8%2B26.3.jar",
+            "size": 1445801,
+            "category": "기반 라이브러리",
+            "name": "polymer-bundled-0.18.8+26.3",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "FarmersDelight-26.3-3.6.30+refabricated.jar",
+            "url": "https://cdn.modrinth.com/data/7vxePowz/versions/dRScyUeE/FarmersDelight-26.3-3.6.30%2Brefabricated.jar",
+            "size": 3482244,
+            "category": "농사 · 계절 · 낚시",
+            "name": "Farmer's Delight",
+            "desc": "토마토·양파·쌀 등 신규 작물과 냄비·도마 요리 시스템 추가",
+            "keys": [
+                "우클릭|요리 냄비 열기 / 도마에 재료 올리기"
+            ],
+            "guide": [
+                "야생에서 토마토·양파·양배추·쌀을 채집해 밭에서 재배할 수 있습니다.",
+                "모닥불이나 스토브 위에 요리 냄비(Cooking Pot)를 올리고 재료를 넣어 고급 요리를 만드세요.",
+                "도마(Cutting Board)에 식재료를 올리고 칼(Knife)로 우클릭하면 손질된 재료가 나옵니다.",
+                "고급 요리를 먹으면 포만감뿐 아니라 지속 회복(Nourishment/Comfort) 버프를 얻습니다."
+            ]
+        },
+        {
+            "file": "SereneSeasons-fabric-26.3-26.1.2.0.12.jar",
+            "url": "https://cdn.modrinth.com/data/e0bNACJD/versions/ebrw0hDS/SereneSeasons-fabric-26.3-26.1.2.0.12.jar",
+            "size": 410645,
+            "category": "농사 · 계절 · 낚시",
+            "name": "Serene Seasons",
+            "desc": "봄·여름·가을·겨울 4계절 변화, 계절별 작물 성장 속도 및 나뭇잎 색 변화",
+            "keys": [
+                "/season get|현재 계절·일차 확인 (채팅)"
+            ],
+            "guide": [
+                "봄 → 여름 → 가을 → 겨울이 순환하며 나뭇잎·풀·하늘 색과 날씨가 바뀝니다.",
+                "계절 시계(Season Clock)를 조합해 들고 다니면 현재 계절을 한눈에 볼 수 있습니다.",
+                "각 작물은 잘 자라는 계절이 다르며, 겨울에는 온실 유리(Greenhouse Glass) 아래에 심으면 사계절 내내 자랍니다."
+            ]
+        },
+        {
+            "file": "GlitchCore-fabric-26.3-26.3.0.0.5.jar",
+            "url": "https://cdn.modrinth.com/data/s3dmwKy5/versions/kfFeDnrp/GlitchCore-fabric-26.3-26.3.0.0.5.jar",
+            "size": 339788,
+            "category": "기반 라이브러리",
+            "name": "GlitchCore-fabric-26.3-26.3.0.0.5",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "go-fish-1.13.0+26.3-rc-1.jar",
+            "url": "https://cdn.modrinth.com/data/EAw8Gldo/versions/43wAgC2c/go-fish-1.13.0%2B26.3-rc-1.jar",
+            "size": 478724,
+            "category": "농사 · 계절 · 낚시",
+            "name": "Gone Fishing!",
+            "desc": "바이옴별 희귀 물고기, 보물 상자, 용암 낚시, 특수 낚싯대 추가",
+            "keys": [
+                "우클릭|낚싯대 던지기 & 보물 상자 열기"
+            ],
+            "guide": [
+                "평원·정글·사막·늪·눈밭·바다 등 바이옴마다 잡히는 희귀 물고기가 다릅니다.",
+                "낚시로 얻은 보물 상자(Crate)를 우클릭하면 특수 낚싯대와 희귀 아이템이 나옵니다.",
+                "강화 낚싯대를 만들면 네더 용암에서도 용암 낚시를 할 수 있습니다!"
+            ]
+        },
+        {
+            "file": "naturalist-2.0.7-fabric-26.3.jar",
+            "url": "https://cdn.modrinth.com/data/F8BQNPWX/versions/4SzCjLeS/naturalist-2.0.7-fabric-26.3.jar",
+            "size": 11406776,
+            "category": "야생동물 · 교감 · 목축",
+            "name": "Naturalist",
+            "desc": "곰·사슴·사자·기린·코끼리·악어·나비·새 등 본격 야생동물 추가",
+            "keys": [
+                "먹이 우클릭|동물 길들이기 및 번식"
+            ],
+            "guide": [
+                "숲(곰·사슴·새·반딧불이), 사바나(사자·기린·코끼리·얼룩말·코뿔소), 늪(악어·잠자리) 등 바이옴별 야생동물이 등장합니다.",
+                "곰에게 연어/꿀을 주거나, 다양한 야생동물을 관찰하며 새끼 동물도 만나보세요.",
+                "밤에는 반딧불이가 날아다니며 병에 담아 조명으로 쓸 수 있습니다."
+            ]
+        },
+        {
+            "file": "friendsandfoes-fabric-5.0.6+mc26.3.jar",
+            "url": "https://cdn.modrinth.com/data/POQ2i9zu/versions/PaUSeMwn/friendsandfoes-fabric-5.0.6%2Bmc26.3.jar",
+            "size": 4422479,
+            "category": "야생동물 · 교감 · 목축",
+            "name": "Friends&Foes",
+            "desc": "펭귄·모블룸·글레어·게·구리 골렘·얼음술사 등 신규 생명체 추가",
+            "keys": [
+                "우클릭|구리 골렘·글레어·모블룸 상호작용"
+            ],
+            "guide": [
+                "펭귄, 모블룸(꽃소), 글레어, 게, 구리/터프 골렘, 마올러 등 몹 투표 생명체들이 추가됩니다.",
+                "글레어는 어두워서 몬스터가 스폰될 수 있는 곳을 알려줍니다.",
+                "눈밭 산악 지대나 습격에서는 얼음술사(Iceologer)가 얼음 구름 마법을 쓰니 주의하세요!"
+            ]
+        },
+        {
+            "file": "ResourcefulLib-6.0.1.jar",
+            "url": "https://cdn.modrinth.com/data/G1hIVOrD/versions/P6Jq77km/ResourcefulLib-6.0.1.jar",
+            "size": 458351,
+            "category": "기반 라이브러리",
+            "name": "ResourcefulLib-6.0.1",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "lovely_snails-1.4.0+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/hBVVhStr/versions/YRmEMscP/lovely_snails-1.4.0%2B26.3.jar",
+            "size": 327667,
+            "category": "야생동물 · 교감 · 목축",
+            "name": "Lovely Snails",
+            "desc": "길들이고 탑승·상자 장착이 가능한 귀여운 거대 달팽이 추가",
+            "keys": [
+                "우클릭|달팽이 탑승 / Shift+우클릭 상자 열기"
+            ],
+            "guide": [
+                "숲과 초원에 나타나는 거대 달팽이에게 버섯이나 잎을 주어 길들일 수 있습니다.",
+                "길들인 달팽이에게 안장과 상자를 장착하면 느긋하게 타고 다니며 짐을 실을 수 있습니다."
+            ]
+        },
+        {
+            "file": "bettercombat-fabric-3.2.2+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/5sy6g3kz/versions/8Vyq1h9a/bettercombat-fabric-3.2.2%2B26.3.jar",
+            "size": 931245,
+            "category": "관절 · 전투 · 모션",
+            "name": "Better Combat",
+            "desc": "무기별 부드러운 양손 콤보 공격 및 광역 타격 관절 모션",
+            "keys": [
+                "좌클릭 꾹 누르기|자동 연속 콤보 공격"
+            ],
+            "guide": [
+                "무기 종류에 따라 베기·찌르기·내려찍기 등 부드러운 관절 전투 모션이 적용됩니다.",
+                "무기 사거리가 실제 모델 크기에 맞춰지며, 광역 베기로 여러 적을 동시에 타격할 수 있습니다."
+            ]
+        },
+        {
+            "file": "cloth-config-fabric-26.3.161.jar",
+            "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/x10ElkQ0/cloth-config-fabric-26.3.161.jar",
+            "size": 1135028,
+            "category": "기반 라이브러리",
+            "name": "cloth-config-fabric-26.3.161",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "emotecraft-for-MC26.3-3.5.0-b.build.179.jar",
+            "url": "https://cdn.modrinth.com/data/pZ2wrerK/versions/TYkuVa5C/emotecraft-for-MC26.3-3.5.0-b.build.179.jar",
+            "size": 2246411,
+            "category": "관절 · 전투 · 모션",
+            "name": "Emotecraft",
+            "desc": "B키로 춤추기·인사 등 친구들과 함께 쓰는 감정표현 이모트",
+            "keys": [
+                "B|이모트 휠 메뉴 열기"
+            ],
+            "guide": [
+                "B 키를 눌러 감정표현(손 흔들기·박수·춤 등) 휠을 열고 친구들에게 모션을 보여줄 수 있습니다.",
+                "단축키가 다른 모드와 겹치면 ESC → 설정 → 조작 → 키 지정에서 원하는 키로 바꾸세요."
+            ]
+        },
+        {
+            "file": "Jade-mc26.3-Fabric-26.3.5.jar",
+            "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/71CTWqdE/Jade-mc26.3-Fabric-26.3.5.jar",
+            "size": 1092685,
+            "category": "편의 · 최적화",
+            "name": "Jade (정보 표시)",
+            "desc": "바라보는 동물 체력, 작물 성장률, 블록 정보를 화면 상단에 표시",
+            "keys": [
+                "Numpad 1|Jade 정보창 표시 켜기/끄기",
+                "Numpad 0|Jade 설정 열기"
+            ],
+            "guide": [
+                "에임을 블록·작물·동물에 대면 화면 상단에 이름, 체력, 작물 성장률(%), 소속 모드가 바로 표시됩니다."
+            ]
+        },
+        {
+            "file": "jei-26.3-fabric-31.25.0.136.jar",
+            "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/E9rh5OqA/jei-26.3-fabric-31.25.0.136.jar",
+            "size": 7158502,
+            "category": "편의 · 최적화",
+            "name": "JEI (조합법 사전)",
+            "desc": "인벤토리 오른쪽에서 모든 모드 아이템과 조합법 검색",
+            "keys": [
+                "R|마우스 올린 아이템 조합법 보기",
+                "U|해당 아이템의 사용처 보기",
+                "Ctrl + O|JEI 창 숨기기/보이기"
+            ],
+            "guide": [
+                "인벤토리(E) 오른쪽에서 모든 모드 아이템을 검색할 수 있습니다.",
+                "검색창에 @모드이름(예: @farmers, @paladins)을 치면 해당 모드 아이템만 모아볼 수 있습니다."
+            ]
+        },
+        {
+            "file": "mezz_config-26.3-fabric-0.7.1.jar",
+            "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/26GXFp06/mezz_config-26.3-fabric-0.7.1.jar",
+            "size": 390537,
+            "category": "기반 라이브러리",
+            "name": "mezz_config-26.3-fabric-0.7.1",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "lithium-fabric-0.26.6+mc26.3.jar",
+            "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/W9og9eYF/lithium-fabric-0.26.6%2Bmc26.3.jar",
+            "size": 924614,
+            "category": "편의 · 최적화",
+            "name": "Lithium",
+            "desc": "물리·AI·청크 연산 최적화로 쾌적한 멀티플레이 환경 유지",
+            "keys": [
+                "자동 적용|별도 조작 불필요"
+            ],
+            "guide": [
+                "게임 로직·몹 AI·물리 연산을 최적화해 동물이 많거나 대규모 습격이 와도 부드럽게 유지해 줍니다."
+            ]
+        },
+        {
+            "file": "ferritecore-9.0.0-fabric.jar",
+            "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar",
+            "size": 72677,
+            "category": "편의 · 최적화",
+            "name": "FerriteCore",
+            "desc": "메모리(RAM) 사용량을 줄여 렉과 프리징 방지",
+            "keys": [
+                "자동 적용|별도 조작 불필요"
+            ],
+            "guide": [
+                "모드가 많을 때 메모리(RAM) 사용량을 크게 줄여 끊김 현상을 방지합니다."
+            ]
+        },
+        {
+            "file": "entityculling-fabric-1.12.3-mc26.3.jar",
+            "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/GhNW7PQ9/entityculling-fabric-1.12.3-mc26.3.jar",
+            "size": 1525400,
+            "category": "편의 · 최적화",
+            "name": "Entity Culling",
+            "desc": "벽·지형 뒤에 가려진 동물·습격 몹·상자 렌더링을 생략해 FPS 향상",
+            "keys": [
+                "자동 적용|별도 조작 불필요"
+            ],
+            "guide": [
+                "시야에 보이지 않는 몹과 블록 엔티티를 비동기 추적해 그리기를 건너뛰어 프레임 드랍을 줄입니다."
+            ]
+        },
+        {
+            "file": "ImmediatelyFast-Fabric-1.17.1+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/3MP9UR23/ImmediatelyFast-Fabric-1.17.1%2B26.3.jar",
+            "size": 99586,
+            "category": "편의 · 최적화",
+            "name": "ImmediatelyFast",
+            "desc": "몹·표지판·상자·HUD 등 즉시 렌더링 성능 가속",
+            "keys": [
+                "자동 적용|별도 조작 불필요"
+            ],
+            "guide": [
+                "몹 모델·텍스트·인벤토리 UI 렌더링 배치를 최적화해 동물이나 주민이 많은 마을에서 프레임을 높입니다."
+            ]
+        },
+        {
+            "file": "moreculling-fabric-26.3-1.9.2.jar",
+            "url": "https://cdn.modrinth.com/data/51shyZVL/versions/loquqFkT/moreculling-fabric-26.3-1.9.2.jar",
+            "size": 297119,
+            "category": "편의 · 최적화",
+            "name": "More Culling",
+            "desc": "겹친 나뭇잎(Better Leaves)·액자·표지판의 불필요한 면 렌더링 제거",
+            "keys": [
+                "Mod Menu|세부 컬링 강도 조절 가능"
+            ],
+            "guide": [
+                "숲이나 나뭇잎이 많은 곳에서 보이지 않는 잎사귀 면을 제거해 셰이더 사용 시 프레임을 방어합니다."
+            ]
+        },
+        {
+            "file": "dynamic-fps-3.11.11+minecraft-26.3.0-fabric.jar",
+            "url": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/czyFT0J7/dynamic-fps-3.11.11%2Bminecraft-26.3.0-fabric.jar",
+            "size": 189665,
+            "category": "편의 · 최적화",
+            "name": "Dynamic FPS",
+            "desc": "창을 내리거나 비활성화(Alt+Tab) 시 프레임 제한으로 발열·전력 절감",
+            "keys": [
+                "자동 적용|창 비활성화 시 자동 절전"
+            ],
+            "guide": [
+                "게임을 잠시 내려놓았을 때 GPU·CPU 점유율을 자동으로 낮춰 다른 작업을 쾌적하게 해줍니다."
+            ]
+        },
+        {
+            "file": "BadOptimizations-3.0.2-26.1-4.jar",
+            "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/Yvs8Kmgr/BadOptimizations-3.0.2-26.1-4.jar",
+            "size": 75769,
+            "category": "편의 · 최적화",
+            "name": "BadOptimizations",
+            "desc": "광원맵·하늘·HUD 등 렌더링 외 자잘한 CPU 병목 경량화",
+            "keys": [
+                "자동 적용|별도 조작 불필요"
+            ],
+            "guide": [
+                "Sodium이 다루지 않는 미세한 클라이언트 CPU 연산을 최적화해 프레임 안정성을 높입니다."
+            ]
+        },
+        {
+            "file": "krypton-0.3.2.jar",
+            "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/UugdIYJw/krypton-0.3.2.jar",
+            "size": 268849,
+            "category": "편의 · 최적화",
+            "name": "Krypton",
+            "desc": "네트워크 패킷 스택 최적화로 멀티플레이 지연과 CPU 부담 감소",
+            "keys": [
+                "자동 적용|서버·클라 양쪽 자동 동작"
+            ],
+            "guide": [
+                "마인크래프트 Netty 네트워크 패킷 압축·전송 효율을 높여 멀티플레이 반응성을 개선합니다."
+            ]
+        },
+        {
+            "file": "particlerain-4.0.4+26.3-fabric.jar",
+            "url": "https://cdn.modrinth.com/data/nrikgvxm/versions/PbaF66N6/particlerain-4.0.4%2B26.3-fabric.jar",
+            "size": 631030,
+            "category": "관절 · 전투 · 모션",
+            "name": "Particle Rain",
+            "desc": "바닐라 비를 입체 빗줄기·바닥 물튀김·물결 파문·안개로 개선",
+            "keys": [
+                "Mod Menu|빗방울 밀도·물튀김·파문 조절"
+            ],
+            "guide": [
+                "비가 올 때 바닥에 빗물이 톡톡 튀고 물 표면에 파문이 퍼지며, 바람에 날리는 입체 빗줄기가 표현됩니다.",
+                "셰이더의 빗물 웅덩이·반사 효과와 함께 쓰면 비 오는 날 분위기가 극대화됩니다."
+            ]
+        },
+        {
+            "file": "SubtleEffects-fabric-26.3-1.15.3.jar",
+            "url": "https://cdn.modrinth.com/data/4q8UOK1d/versions/igsrd43g/SubtleEffects-fabric-26.3-1.15.3.jar",
+            "size": 3546137,
+            "category": "관절 · 전투 · 모션",
+            "name": "Subtle Effects",
+            "desc": "물튀김·폭포 물안개·횃불 불티·나뭇잎 흩날림 등 자연 파티클 추가",
+            "keys": [
+                "Mod Menu|이펙트 항목별 켜기/끄기"
+            ],
+            "guide": [
+                "물방울 튀김, 폭포 물보라, 모닥불·횃불 불티, 발자국 먼지 등 섬세한 자연 이펙트를 더해줍니다."
+            ]
+        },
+        {
+            "file": "fzzy_config-0.7.7+fix3+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/hYykXjDp/versions/YkOumqzV/fzzy_config-0.7.7%2Bfix3%2B26.3.jar",
+            "size": 2375413,
+            "category": "기반 라이브러리",
+            "name": "fzzy_config-0.7.7+fix3+26.3",
+            "desc": "Subtle Effects 설정 화면 구동을 위한 필수 라이브러리"
+        },
+        {
+            "file": "entity_model_features-3.3.15-26.3-fabric.jar",
+            "url": "https://cdn.modrinth.com/data/4I1XuqiY/versions/nFpkhGzf/entity_model_features-3.3.15-26.3-fabric.jar",
+            "size": 677760,
+            "category": "관절 · 전투 · 모션",
+            "name": "EMF (엔티티 모델)",
+            "desc": "Fresh Animations 플레이어·동물 관절 모션 구동을 위한 엔진",
+            "keys": [
+                "자동 적용|Fresh Animations 필수 엔진"
+            ],
+            "guide": [
+                "Fresh Animations 리소스팩의 플레이어·동물 관절 애니메이션을 구동하는 핵심 모델 엔진입니다.",
+                "런처가 리소스팩을 자동으로 활성화해 두었으므로 별도 설정이 필요 없습니다."
+            ]
+        },
+        {
+            "file": "entity_texture_features-7.2.8-26.3-fabric.jar",
+            "url": "https://cdn.modrinth.com/data/BVzZfTc1/versions/tQx5oshc/entity_texture_features-7.2.8-26.3-fabric.jar",
+            "size": 806738,
+            "category": "관절 · 전투 · 모션",
+            "name": "ETF (엔티티 텍스처)",
+            "desc": "동물 표정·눈 깜빡임 등 동적 텍스처 표현 엔진",
+            "keys": [
+                "자동 적용|Fresh Animations 필수 엔진"
+            ],
+            "guide": [
+                "동물과 플레이어의 눈 깜빡임·표정 변화 등 동적 텍스처를 표현하는 엔진입니다."
+            ]
+        },
+        {
+            "file": "notenoughanimations-fabric-1.12.7-mc26.3.jar",
+            "url": "https://cdn.modrinth.com/data/MPCX6s5C/versions/bznXVEiI/notenoughanimations-fabric-1.12.7-mc26.3.jar",
+            "size": 1866974,
+            "category": "관절 · 전투 · 모션",
+            "name": "Not Enough Animations",
+            "desc": "먹기·사다리 타기·노 젓기·지도 들기 등 3인칭 생활 모션",
+            "keys": [
+                "F5|3인칭 시점으로 내 모션 확인"
+            ],
+            "guide": [
+                "음식 먹기, 사다리 오르기, 보트 노 젓기, 지도 들기, 말 타기 등 바닐라에서 뻣뻣하던 동작이 자연스럽게 바뀝니다.",
+                "별도 조작 없이 항상 자동 적용됩니다."
+            ]
+        },
+        {
+            "file": "skinlayers3d-fabric-1.11.4-mc26.3.jar",
+            "url": "https://cdn.modrinth.com/data/zV5r3pPn/versions/gjM2TO0L/skinlayers3d-fabric-1.11.4-mc26.3.jar",
+            "size": 1892299,
+            "category": "관절 · 전투 · 모션",
+            "name": "3D Skin Layers",
+            "desc": "캐릭터 스킨의 옷·머리카락 겉면 레이어를 입체 3D로 표현",
+            "keys": [
+                "자동 적용|ESC → 모드 메뉴에서 세부 조절"
+            ],
+            "guide": [
+                "캐릭터 스킨의 겉옷·머리카락·모자 레이어가 평면이 아닌 입체 3D 블록으로 살아납니다."
+            ]
+        },
+        {
+            "file": "sodium-fabric-0.9.4+mc26.3.jar",
+            "url": "https://cdn.modrinth.com/data/AANobbMI/versions/WpLMZKBh/sodium-fabric-0.9.4%2Bmc26.3.jar",
+            "size": 1918734,
+            "category": "편의 · 최적화",
+            "name": "Sodium",
+            "desc": "마인크래프트 렌더링 최적화로 프레임(FPS) 대폭 향상",
+            "keys": [
+                "ESC → 비디오 설정|그래픽·프레임 최적화 설정"
+            ],
+            "guide": [
+                "마인크래프트의 렌더링 파이프라인을 최적화해 셰이더를 켜도 높은 프레임을 유지해 줍니다."
+            ]
+        },
+        {
+            "file": "sodium-extra-fabric-0.9.7+mc26.3.jar",
+            "url": "https://cdn.modrinth.com/data/PtjYWJkn/versions/x7dhlTg5/sodium-extra-fabric-0.9.7%2Bmc26.3.jar",
+            "size": 483057,
+            "category": "편의 · 최적화",
+            "name": "Sodium Extra (FPS 표시)",
+            "desc": "현재·평균·1%/0.1% 하위 FPS 오버레이 표시 및 안개·파티클·구름 세부 조절",
+            "keys": [
+                "ESC → 비디오 설정 → 추가|FPS 표시 켜기 및 위치 선택"
+            ],
+            "guide": [
+                "ESC → 설정 → 비디오 설정 → 추가(Extras)에서 'FPS 표시'를 켜면 화면 구석에 실시간 프레임이 표시됩니다.",
+                "왼쪽 위에 미니맵이 있으므로 오버레이 위치를 '오른쪽 위' 등으로 맞추면 겹치지 않습니다."
+            ]
+        },
+        {
+            "file": "BetterF3-20.0.0-Fabric-26.3.jar",
+            "url": "https://cdn.modrinth.com/data/8shC1gFX/versions/XB7u4eSf/BetterF3-20.0.0-Fabric-26.3.jar",
+            "size": 719577,
+            "category": "편의 · 최적화",
+            "name": "BetterF3 (F3 정보 개선)",
+            "desc": "F3 디버그 화면을 색상과 그룹별로 깔끔하게 정리해 한눈에 확인",
+            "keys": [
+                "F3|개선된 디버그 정보 보기",
+                "F3 + M|BetterF3 표시 항목 설정 열기"
+            ],
+            "guide": [
+                "F3을 누르면 FPS, 좌표, 바이옴, 메모리, 그래픽카드, 엔티티 수 등이 보기 좋게 색상별로 정리되어 표시됩니다.",
+                "F3 + M을 누르면 원하는 정보만 켜거나 순서를 바꿀 수 있습니다."
+            ]
+        },
+        {
+            "file": "appleskin-fabric-mc26.3-3.0.10.jar",
+            "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/PHjDtQay/appleskin-fabric-mc26.3-3.0.10.jar",
+            "size": 180194,
+            "category": "편의 · 최적화",
+            "name": "AppleSkin (포화도 표시)",
+            "desc": "허기 바 위에 포화도·탈진도와 음식의 회복량 미리보기 표시",
+            "keys": [
+                "자동 적용|음식에 마우스 올리면 회복량 표시"
+            ],
+            "guide": [
+                "음식을 손에 들거나 인벤토리에서 마우스를 올리면 회복되는 허기와 포화도(노란 테두리)를 미리 확인할 수 있습니다.",
+                "서버에도 함께 적용되어 멀티플레이에서도 포화도가 정확히 실시간 동기화됩니다."
+            ]
+        },
+        {
+            "file": "easymagic-v26.3.1-mc26.3.x+fabric.jar",
+            "url": "https://cdn.modrinth.com/data/9hx3AbJM/versions/74oaolkD/easymagic-v26.3.1-mc26.3.x%2Bfabric.jar",
+            "size": 123456,
+            "category": "편의 · 최적화",
+            "name": "Easy Magic (편리한 인챈트)",
+            "desc": "마법 부여대 창을 닫아도 아이템·청금석이 그대로 유지되고 마법 리롤 가능",
+            "keys": [
+                "우클릭|마법 부여대 열기 (아이템·청금석 보관)"
+            ],
+            "guide": [
+                "마법 부여대에 올린 장비와 청금석이 창을 닫아도 떨어지지 않고 테이블 위에 그대로 전시·보관됩니다.",
+                "원하는 마법이 안 떴을 때 소량의 경험치와 청금석으로 목록을 다시 굴릴(리롤) 수 있습니다.",
+                "모드 추가 전부터 월드에 놓여 있던 마법 부여대는 한 번 부쉈다가 다시 설치해야 기능이 적용됩니다."
+            ]
+        },
+        {
+            "file": "Retraining-fabric-26.3-6.0.1.jar",
+            "url": "https://cdn.modrinth.com/data/Iugiwphr/versions/qlN5KgUn/Retraining-fabric-26.3-6.0.1.jar",
+            "size": 22682,
+            "category": "편의 · 최적화",
+            "name": "Retraining (주민 거래 리롤)",
+            "desc": "직업 블록을 부수지 않고 거래창에서 버튼 한 번으로 주민 거래 품목 재설정",
+            "keys": [
+                "거래창 리롤 버튼|미거래 주민의 거래 목록 다시 뽑기"
+            ],
+            "guide": [
+                "아직 한 번도 거래하지 않은 주민의 거래창에서 리롤 버튼을 누르면 직업 블록을 부쉈다 놓지 않아도 거래 품목이 바로 바뀝니다."
+            ]
+        },
+        {
+            "file": "shulkerboxtooltip-fabric-5.4.3+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/2M01OLQq/versions/60krd8u8/shulkerboxtooltip-fabric-5.4.3%2B26.3.jar",
+            "size": 424841,
+            "category": "편의 · 최적화",
+            "name": "ShulkerBoxTooltip (셜커 미리보기)",
+            "desc": "인벤토리에서 셜커 상자·엔더 상자에 마우스를 올리면 내부 아이템 미리보기",
+            "keys": [
+                "Shift|마우스 올린 셜커 상자 요약 미리보기",
+                "Alt|셜커 상자 전체 상세 미리보기"
+            ],
+            "guide": [
+                "셜커 상자를 바닥에 설치하지 않고도 인벤토리에서 마우스를 올린 채 Shift(요약) 또는 Alt(전체)를 누르면 내부 아이템을 확인할 수 있습니다.",
+                "서버에도 함께 적용되어 엔더 상자 내부 미리보기까지 지원되며, Mod Menu 설정에서 키 없이 바로 표시되도록 바꿀 수도 있습니다."
+            ]
+        },
+        {
+            "file": "MouseTweaks-fabric-mc26.3-2.31.jar",
+            "url": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/LeMuMhLv/MouseTweaks-fabric-mc26.3-2.31.jar",
+            "size": 74569,
+            "category": "편의 · 최적화",
+            "name": "Mouse Tweaks (인벤토리 정리)",
+            "desc": "마우스 드래그·휠 스크롤로 인벤토리와 상자 아이템을 빠르게 이동·분배",
+            "keys": [
+                "Shift + 좌클릭 드래그|지나가는 아이템 한 번에 이동",
+                "마우스 휠|아이템 1개씩 빠르게 넣기/빼기"
+            ],
+            "guide": [
+                "상자나 인벤토리에서 Shift를 누른 채 마우스를 드래그하면 훑고 지나가는 아이템을 순식간에 옮길 수 있습니다.",
+                "아이템 위에 마우스를 올리고 휠을 굴리면 1개 단위로 빠르게 이동합니다."
+            ]
+        },
+        {
+            "file": "simple-hud-enhanced+26.3-4.7.5.jar",
+            "url": "https://cdn.modrinth.com/data/PE656UHx/versions/zV7Skn9n/simple-hud-enhanced%2B26.3-4.7.5.jar",
+            "size": 1171946,
+            "category": "편의 · 최적화",
+            "name": "Simple HUD Enhanced (정보 HUD)",
+            "desc": "좌표·방향·FPS·장비 내구도·게임 시간 등을 화면 구석에 깔끔하게 표시",
+            "keys": [
+                "Mod Menu|HUD 표시 항목·위치·색상 설정"
+            ],
+            "guide": [
+                "좌표, 바라보는 방향, FPS, 착용 갑옷·도구 내구도, 게임 내 시간 등을 F3 없이 상시 확인할 수 있습니다.",
+                "미니맵과 겹치지 않게 ESC → 모드 → Simple HUD Enhanced에서 위치와 표시 항목을 원하는 대로 조정하세요."
+            ]
+        },
+        {
+            "file": "statuseffecttimer-2.0.0+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/T9FDHbY5/versions/NfHPutHW/statuseffecttimer-2.0.0%2B26.3.jar",
+            "size": 14952,
+            "category": "편의 · 최적화",
+            "name": "Status Effect Timer (버프 타이머)",
+            "desc": "화면 오른쪽 위 포션·버프 아이콘 위에 남은 지속 시간을 숫자로 표시",
+            "keys": [
+                "자동 적용|버프 아이콘 위 남은 시간 표시"
+            ],
+            "guide": [
+                "인벤토리를 열지 않아도 화면 오른쪽 위 상태 효과 아이콘에 남은 시간이 바로 표시됩니다."
+            ]
+        },
+        {
+            "file": "zoomify-2.17.2+mc26.3-universal.jar",
+            "url": "https://cdn.modrinth.com/data/w7ThoJFB/versions/TmQ26dl5/zoomify-2.17.2%2Bmc26.3-universal.jar",
+            "size": 580221,
+            "category": "편의 · 최적화",
+            "name": "Zoomify (부드러운 줌)",
+            "desc": "C키로 부드럽게 시야를 확대하고 마우스 휠로 배율을 자유롭게 조절",
+            "keys": [
+                "C|화면 확대 줌 (누르고 있기)",
+                "C + 마우스 휠|확대 배율 조절"
+            ],
+            "guide": [
+                "C 키를 누르면 멀리 있는 지형·동물·습격 무리를 부드럽게 확대해 볼 수 있습니다.",
+                "줌 상태에서 마우스 휠을 굴리면 배율을 더 키우거나 줄일 수 있습니다.",
+                "C 키가 크리에이티브 단축바 저장 키와 겹치면 ESC → 설정 → 조작 → 키 지정에서 둘 중 하나를 다른 키로 바꾸세요."
+            ]
+        },
+        {
+            "file": "ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar",
+            "url": "https://cdn.modrinth.com/data/ohNO6lps/versions/JpKvrr9J/ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar",
+            "size": 609574,
+            "category": "기반 라이브러리",
+            "name": "ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric",
+            "desc": "Easy Magic · Retraining 설정 구동용 필수 라이브러리"
+        },
+        {
+            "file": "puzzleslib-v26.3.19-mc26.3.x+fabric.jar",
+            "url": "https://cdn.modrinth.com/data/QAGBst4M/versions/DD11hxwX/puzzleslib-v26.3.19-mc26.3.x%2Bfabric.jar",
+            "size": 1097860,
+            "category": "기반 라이브러리",
+            "name": "puzzleslib-v26.3.19-mc26.3.x+fabric",
+            "desc": "Easy Magic 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "iris-fabric-1.12.3+mc26.3.jar",
+            "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/fvZhQOqk/iris-fabric-1.12.3%2Bmc26.3.jar",
+            "size": 3233440,
+            "category": "편의 · 최적화",
+            "name": "Iris Shaders",
+            "desc": "O키로 실시간 셰이더 전환이 가능한 고성능 셰이더 엔진",
+            "keys": [
+                "O|셰이더 목록 열기 (4종 실시간 전환)",
+                "K|셰이더 즉시 켜기/끄기"
+            ],
+            "guide": [
+                "게임 중 언제든 O 키를 눌러 Complementary, BSL, Photon, Bliss 4가지 셰이더를 바로 바꿔볼 수 있습니다.",
+                "전투나 건축 중 프레임이 필요할 때는 K 키 한 번으로 셰이더를 껐다 켤 수 있습니다."
+            ]
+        },
+        {
+            "file": "modmenu-21.0.2.jar",
+            "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/Gu63yAGP/modmenu-21.0.2.jar",
+            "size": 864098,
+            "category": "편의 · 최적화",
+            "name": "Mod Menu",
+            "desc": "설정 화면에서 설치된 모드 목록과 세부 옵션 확인",
+            "keys": [
+                "ESC → 모드|설치된 모드 목록 및 개별 설정"
+            ],
+            "guide": [
+                "일시정지(ESC) 화면의 [모드] 버튼에서 설치된 모든 모드의 세부 옵션을 직접 조정할 수 있습니다."
+            ]
+        },
+        {
+            "file": "placeholder-api-3.2.0+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/eXts2L7r/versions/lXytLqWj/placeholder-api-3.2.0%2B26.3.jar",
+            "size": 254959,
+            "category": "기반 라이브러리",
+            "name": "placeholder-api-3.2.0+26.3",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "cosycritters-0.3.3+26.2-fabric.jar",
+            "url": "https://cdn.modrinth.com/data/61PI8Hzj/versions/BrSfHZnf/cosycritters-0.3.3%2B26.2-fabric.jar",
+            "size": 103703,
+            "category": "야생동물 · 교감 · 목축",
+            "name": "Cosy Critters",
+            "desc": "오리·숲속 소동물·곤충 등 아기자기한 자연 분위기 생명체 추가",
+            "keys": [
+                "자동 적용|별도 조작 불필요"
+            ],
+            "guide": [
+                "물가 오리, 숲속 작은 새, 밤에 등불 주변으로 모이는 나방 등 아기자기한 소동물이 자연스럽게 등장합니다.",
+                "클라이언트 전용 분위기 모드라 서버 부하 없이 월드를 생동감 있게 만들어 줍니다."
+            ]
+        },
+        {
+            "file": "hybrid_birds-fabric-26.3-1.3.4.jar",
+            "url": "https://cdn.modrinth.com/data/txgXquyE/versions/A6VnUoPk/hybrid_birds-fabric-26.3-1.3.4.jar",
+            "size": 1884784,
+            "category": "야생동물 · 교감 · 목축",
+            "name": "Hybrid Birds",
+            "desc": "숲·초원·하늘을 날아다니는 다양한 야생 새 추가",
+            "keys": [
+                "씨앗 우클릭|새 길들이기 및 먹이 주기"
+            ],
+            "guide": [
+                "숲·정글·해변·평원 등 각 바이옴에 어울리는 다양한 야생 새들이 날아다닙니다.",
+                "새마다 울음소리와 깃털 색이 달라 탐험하는 재미를 더해줍니다."
+            ]
+        },
+        {
+            "file": "animalgarden-seaotter-1.1.1-fabric-26.3-0.161.0.jar",
+            "url": "https://cdn.modrinth.com/data/PFr3jBbA/versions/pgWym68y/animalgarden-seaotter-1.1.1-fabric-26.3-0.161.0.jar",
+            "size": 277794,
+            "category": "야생동물 · 교감 · 목축",
+            "name": "Animal Garden: 해달",
+            "desc": "길들이면 함께 다니며 지켜주는 귀여운 해달 추가",
+            "keys": [
+                "생선 우클릭|해달 길들이기 & 앉히기"
+            ],
+            "guide": [
+                "바다와 해안가에서 만나는 해달에게 생선을 주어 길들일 수 있습니다.",
+                "길들인 해달은 주인을 따라다니며 적이 공격하면 함께 싸워줍니다."
+            ]
+        },
+        {
+            "file": "animalgarden-fennecfox-1.0.2-fabric-26.3-0.161.0.jar",
+            "url": "https://cdn.modrinth.com/data/BRO0Qo3Y/versions/iqy2nsHQ/animalgarden-fennecfox-1.0.2-fabric-26.3-0.161.0.jar",
+            "size": 198698,
+            "category": "야생동물 · 교감 · 목축",
+            "name": "Animal Garden: 사막여우",
+            "desc": "사막 바이옴에 스폰되는 귀 큰 사막여우(페넥여우) 추가",
+            "keys": [
+                "먹이 우클릭|사막여우 교감 및 번식"
+            ],
+            "guide": [
+                "사막 바이옴에 커다란 귀를 가진 사막여우(페넥여우)가 자연 스폰됩니다.",
+                "JEI에서 Fennec으로 검색해 관련 아이템과 스폰 알을 확인할 수 있습니다."
+            ]
+        },
+        {
+            "file": "fish_of_thieves-mc26.3-v26.3.1.3-fabric.jar",
+            "url": "https://cdn.modrinth.com/data/BzOTnuqM/versions/6TA8ZJB6/fish_of_thieves-mc26.3-v26.3.1.3-fabric.jar",
+            "size": 2027445,
+            "category": "농사 · 계절 · 낚시",
+            "name": "Fish of Thieves",
+            "desc": "강·바다에서 직접 헤엄치는 3D 물고기 수십 종과 요리 추가",
+            "keys": [
+                "양동이 우클릭|살아있는 3D 물고기 포획"
+            ],
+            "guide": [
+                "강·바다·해변에 다양한 종류의 3D 물고기들이 직접 헤엄쳐 다닙니다.",
+                "낚싯대로 낚거나 물 양동이로 잡아 집 수족관에 풀어놓을 수 있습니다.",
+                "잡은 물고기는 모닥불이나 화로에 구워 먹을 수 있습니다."
+            ]
+        },
+        {
+            "file": "PatPat-1.3.2+26.3+fabric.jar",
+            "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/WVRk2pJA/PatPat-1.3.2%2B26.3%2Bfabric.jar",
+            "size": 1211460,
+            "category": "야생동물 · 교감 · 목축",
+            "name": "PatPat (쓰다듬기)",
+            "desc": "Shift+우클릭으로 모든 동물을 쓰다듬으면 귀여운 하트 반응",
+            "keys": [
+                "Shift + 우클릭|동물·주민·친구 쓰다듬기"
+            ],
+            "guide": [
+                "아무 동물이나 몹, 심지어 친구 앞에서도 웅크린 채 우클릭하면 손으로 쓰다듬습니다!",
+                "쓰다듬힌 동물이 귀엽게 찌부(?)되며 하트 파티클이 터집니다."
+            ]
+        },
+        {
+            "file": "animal_feeding_trough-1.2.1+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/bRFWnJ87/versions/pTYiM3Eb/animal_feeding_trough-1.2.1%2B26.3.jar",
+            "size": 274338,
+            "category": "야생동물 · 교감 · 목축",
+            "name": "Animal Feeding Trough",
+            "desc": "먹이통에 밀·당근을 넣어두면 농장 동물들이 스스로 먹고 번식",
+            "keys": [
+                "우클릭|먹이통에 밀·당근·씨앗 넣기"
+            ],
+            "guide": [
+                "나무 판자로 먹이통(Feeding Trough)을 조합해 동물 우리 안에 설치하세요.",
+                "밀·당근·씨앗을 넣어두면 소·돼지·양·닭이 스스로 먹이를 먹고 자동으로 번식합니다."
+            ]
+        },
+        {
+            "file": "hapi-fabric-26.3-1.2.1.jar",
+            "url": "https://cdn.modrinth.com/data/yv9f5EAG/versions/OcNrW9k6/hapi-fabric-26.3-1.2.1.jar",
+            "size": 785888,
+            "category": "기반 라이브러리",
+            "name": "hapi-fabric-26.3-1.2.1",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "geckolib-fabric-26.3-5.5.7.jar",
+            "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/kSxHvs99/geckolib-fabric-26.3-5.5.7.jar",
+            "size": 1191230,
+            "category": "기반 라이브러리",
+            "name": "geckolib-fabric-26.3-5.5.7",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
+            "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar",
+            "size": 8344584,
+            "category": "기반 라이브러리",
+            "name": "fabric-language-kotlin-1.14.4+kotlin.2.5.0",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "aquariuslibs-1.2.0-fabric-26.3-0.160.5.jar",
+            "url": "https://cdn.modrinth.com/data/KkHnyaL6/versions/ATIOZEGZ/aquariuslibs-1.2.0-fabric-26.3-0.160.5.jar",
+            "size": 205224,
+            "category": "기반 라이브러리",
+            "name": "aquariuslibs-1.2.0-fabric-26.3-0.160.5",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "yet_another_config_lib_v3-3.9.12+26.3-fabric.jar",
+            "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/GAdyZJj9/yet_another_config_lib_v3-3.9.12%2B26.3-fabric.jar",
+            "size": 1127152,
+            "category": "기반 라이브러리",
+            "name": "yet_another_config_lib_v3-3.9.12+26.3-fabric",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "UndeadNights-2.2.6-Fabric-mc26.3.jar",
+            "url": "https://cdn.modrinth.com/data/g0mmcQV2/versions/yfdKZWca/UndeadNights-2.2.6-Fabric-mc26.3.jar",
+            "size": 1396317,
+            "category": "기지방어 · 습격",
+            "name": "Undead Nights",
+            "desc": "5일마다 밤에 대규모 연합 습격(좀비·스켈레톤·약탈자·얼음술사·파괴수)",
+            "keys": [
+                "/undeadnights status|다음 습격까지 남은 일수 확인",
+                "/undeadnights spawn_horde|즉시 습격 소환 (OP)",
+                "/undeadnights horde_mobs remove_all|습격 몹 정리 (OP)"
+            ],
+            "guide": [
+                "5일마다 밤이 되면 대규모 연합 습격(좀비·스켈레톤·약탈자·얼음술사·파괴수)이 우리 동네로 몰려옵니다.",
+                "습격의 밤에는 침대로 잠을 자서 넘길 수 없으며, 호드 좀비는 서로 목마를 타고 벽을 기어오릅니다.",
+                "벽 위쪽에 턱(처마)을 만들고 경비병·친구들과 함께 동네를 방어해 보세요!"
+            ]
+        },
+        {
+            "file": "villager-guards-1.2.0.jar",
+            "url": "https://cdn.modrinth.com/data/SJq1tpNO/versions/51yjXquZ/villager-guards-1.2.0.jar",
+            "size": 6082435,
+            "category": "기지방어 · 습격",
+            "name": "Villager Guards",
+            "desc": "주민에게 검·창·활을 던져 경비병으로 고용해 동네를 함께 방어",
+            "keys": [
+                "Q (던지기)|주민 앞에 무기 던져 경비병 고용",
+                "/function villager_guards:config|경비병 설정 메뉴 (OP)"
+            ],
+            "guide": [
+                "무기 대장장이(숫돌) 앞에 철 검 → 검사 경비병 / 철 창 → 창병 경비병으로 전직합니다.",
+                "화살 제조인(화살 작업대) 앞에 활 → 궁수 경비병으로 전직합니다.",
+                "경비병 발밑에 좋은 갑옷이나 불사의 토템을 던져주면 직접 장착하며, 습격 좀비와 얼음술사를 함께 막아줍니다."
+            ]
+        },
+        {
+            "file": "xaerominimap-fabric-26.3-26.6.3.jar",
+            "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/nlWMQvIZ/xaerominimap-fabric-26.3-26.6.3.jar",
+            "size": 2233178,
+            "category": "무기 · RPG · 미니맵",
+            "name": "Xaero's Minimap",
+            "desc": "화면 구석 미니맵, 주변 친구·몹 표시 및 웨이포인트 기능",
+            "keys": [
+                "Y|미니맵 설정 열기",
+                "N|현재 위치 웨이포인트(북마크) 추가",
+                "U|웨이포인트 목록 관리"
+            ],
+            "guide": [
+                "화면 구석에 실시간 미니맵이 표시되며 주변 친구·동물·몬스터 위치를 바로 확인할 수 있습니다.",
+                "집이나 광산에서 N 키로 웨이포인트를 찍어두면 길을 잃지 않습니다."
+            ]
+        },
+        {
+            "file": "xaeroworldmap-fabric-26.3-1.47.3.jar",
+            "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/WcnIWnOg/xaeroworldmap-fabric-26.3-1.47.3.jar",
+            "size": 1488742,
+            "category": "무기 · RPG · 미니맵",
+            "name": "Xaero's World Map",
+            "desc": "M키로 탐험한 전체 지도를 크게 확인하는 월드맵",
+            "keys": [
+                "M|전체 월드맵 열기/닫기",
+                "마우스 휠|지도 확대/축소"
+            ],
+            "guide": [
+                "M 키를 누르면 지금까지 탐험한 전체 지도를 크게 펼쳐 볼 수 있습니다.",
+                "지도를 우클릭해 웨이포인트를 찍거나(OP는 순간이동 가능) 동네 지형을 한눈에 파악하세요."
+            ]
+        },
+        {
+            "file": "backslot-fabric-1.4.1+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/1H9ZkJwF/versions/IcH2a688/backslot-fabric-1.4.1%2B26.3.jar",
+            "size": 107098,
+            "category": "무기 · RPG · 미니맵",
+            "name": "BackSlot",
+            "desc": "검·활·도끼를 등에 메고 다니는 슬롯 추가 (G키로 교체)",
+            "keys": [
+                "G|등 슬롯 무기 ↔ 손에 든 무기 즉시 교체"
+            ],
+            "guide": [
+                "인벤토리의 전용 등 슬롯(Back Slot)에 검·도끼·활을 넣어두면 캐릭터 등 뒤에 멋지게 착용됩니다.",
+                "전투 중 G 키 한 번으로 등 뒤의 보조 무기를 빠르게 꺼내 바꿀 수 있습니다."
+            ]
+        },
+        {
+            "file": "rogues-fabric-3.1.4.1+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/3MKqoGuP/versions/vMFN5Fd1/rogues-fabric-3.1.4.1%2B26.3.jar",
+            "size": 1810048,
+            "category": "무기 · RPG · 미니맵",
+            "name": "Rogues & Warriors (RPG)",
+            "desc": "전사·도적 전용 무기(양손검·쌍검·전투도끼)와 직업 스킬 추가",
+            "keys": [
+                "좌클릭|전용 무기 콤보 공격",
+                "R / Z / X|직업 스킬 시전 (키 설정 확인)"
+            ],
+            "guide": [
+                "단검·쌍검·양손대검·전투도끼 등 전사·도적 전용 무기를 조합해 장착할 수 있습니다.",
+                "스킬북(Spell Book)을 장신구 슬롯(Trinkets)에 장착하고, 스킬 바인딩 테이블에서 스킬을 등록해 사용하세요."
+            ]
+        },
+        {
+            "file": "paladins-fabric-3.1.4.1+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/FxXkHaLe/versions/miPZjBNT/paladins-fabric-3.1.4.1%2B26.3.jar",
+            "size": 3139847,
+            "category": "무기 · RPG · 미니맵",
+            "name": "Paladins & Priests (RPG)",
+            "desc": "성기사 전투망치·방패와 아군 회복 힐러 지팡이·스킬 추가",
+            "keys": [
+                "좌클릭|성기사 망치·지팡이 공격",
+                "R / Z / X|치유·보호막 스킬 시전"
+            ],
+            "guide": [
+                "성기사(전투망치·방패·도발/보호막)와 사제(지팡이·광역 힐·버프) 역할을 맡을 수 있습니다.",
+                "친구들과 대규모 습격을 막을 때 힐러가 아군과 경비병을 치유해 주면 생존력이 대폭 올라갑니다!"
+            ]
+        },
+        {
+            "file": "archers-fabric-3.1.4+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/QgooUXAJ/versions/SXwTz6Sf/archers-fabric-3.1.4%2B26.3.jar",
+            "size": 964820,
+            "category": "무기 · RPG · 미니맵",
+            "name": "Archers (RPG)",
+            "desc": "특수 장궁·석궁과 궁수 전용 원거리 스킬 추가",
+            "keys": [
+                "우클릭|특수 장궁·석궁 사격",
+                "R / Z / X|연사·관통 궁수 스킬 시전"
+            ],
+            "guide": [
+                "장궁(Longbow), 급속 석궁 등 다양한 원거리 무기와 전용 화살통을 제작할 수 있습니다.",
+                "성벽 위에서 궁수 스킬로 원거리 화력 지원을 담당하기 좋습니다."
+            ]
+        },
+        {
+            "file": "armor_model_api-fabric-1.1.2+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/onz2NN2n/versions/1smYVF1k/armor_model_api-fabric-1.1.2%2B26.3.jar",
+            "size": 101021,
+            "category": "기반 라이브러리",
+            "name": "armor_model_api-fabric-1.1.2+26.3",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "structure_pool_api-fabric-1.3.0+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/LrYZi08Q/versions/Zxs162Py/structure_pool_api-fabric-1.3.0%2B26.3.jar",
+            "size": 127264,
+            "category": "기반 라이브러리",
+            "name": "structure_pool_api-fabric-1.3.0+26.3",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "spell_engine-fabric-1.10.9+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/XvoWJaA2/versions/kgVsejrW/spell_engine-fabric-1.10.9%2B26.3.jar",
+            "size": 4763225,
+            "category": "기반 라이브러리",
+            "name": "spell_engine-fabric-1.10.9+26.3",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "runes-fabric-1.3.2+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/lP9Yrr1E/versions/PwSpmtFJ/runes-fabric-1.3.2%2B26.3.jar",
+            "size": 386519,
+            "category": "기반 라이브러리",
+            "name": "runes-fabric-1.3.2+26.3",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "ranged_weapon_api-fabric-4.0.0+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/AqaIIO6D/versions/5ywtfrkS/ranged_weapon_api-fabric-4.0.0%2B26.3.jar",
+            "size": 158362,
+            "category": "기반 라이브러리",
+            "name": "ranged_weapon_api-fabric-4.0.0+26.3",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "bundle-api-fabric-5.0.0+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/n8QN6Z1a/versions/mQ3mo5tp/bundle-api-fabric-5.0.0%2B26.3.jar",
+            "size": 110433,
+            "category": "기반 라이브러리",
+            "name": "bundle-api-fabric-5.0.0+26.3",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "PlayerAnimationLibMerged-1.3.0+mc.26.x.jar",
+            "url": "https://cdn.modrinth.com/data/ha1mEyJS/versions/fN0Xg4Uq/PlayerAnimationLibMerged-1.3.0%2Bmc.26.x.jar",
+            "size": 1495813,
+            "category": "기반 라이브러리",
+            "name": "PlayerAnimationLibMerged-1.3.0+mc.26.x",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "trinkets-4.2.1+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/XaT8sLP6/versions/lVR1OKgV/trinkets-4.2.1%2B26.3.jar",
+            "size": 663821,
+            "category": "기반 라이브러리",
+            "name": "trinkets-4.2.1+26.3",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "spell_power-fabric-1.6.2+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/8ooWzSQP/versions/YdRPWTj8/spell_power-fabric-1.6.2%2B26.3.jar",
+            "size": 226520,
+            "category": "기반 라이브러리",
+            "name": "spell_power-fabric-1.6.2+26.3",
+            "desc": "모드 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "golem-spawn-animation-FABRIC-26.3-1.0.0.jar",
+            "url": "https://cdn.modrinth.com/data/1FoZ14MZ/versions/Rv3PP5KF/golem-spawn-animation-FABRIC-26.3-1.0.0.jar",
+            "size": 355374,
+            "category": "관절 · 전투 · 모션",
+            "name": "Golem Spawn Animation (골렘 소환 연출)",
+            "desc": "철 골렘·눈 골렘을 블록으로 조립할 때 즉시 스폰 대신 웅장한 소환 연출 재생",
+            "keys": [
+                "자동 적용|철 블록/눈 블록 + 호박으로 골렘 조립 시 자동 재생"
+            ],
+            "guide": [
+                "철 블록 T자나 눈 블록 2칸 위에 호박을 올려 골렘을 만들면 땅에서 솟아오르는 소환 애니메이션이 재생됩니다.",
+                "서버와 클라이언트 모두에 적용되어 친구들과 함께 소환 장면을 볼 수 있습니다."
+            ]
+        },
+        {
+            "file": "wither-spawn-animation-FABRIC-26.3-1.0.0.jar",
+            "url": "https://cdn.modrinth.com/data/Vr6UqBIT/versions/anFRUG1i/wither-spawn-animation-FABRIC-26.3-1.0.0.jar",
+            "size": 943217,
+            "category": "관절 · 전투 · 모션",
+            "name": "Wither Spawn Animation (위더 소환 연출)",
+            "desc": "위더 제단을 완성할 때 보스 강림을 알리는 전용 소환 애니메이션 재생",
+            "keys": [
+                "자동 적용|영혼 모래 T자 + 위더 스켈레톤 해골 3개 배치 시 자동 재생"
+            ],
+            "guide": [
+                "영혼 모래(또는 영혼 흙)와 위더 스켈레톤 해골 3개로 위더를 소환하면 즉시 튀어나오는 대신 전용 연출 후 등장합니다.",
+                "보스전 시작 전 분위기를 끌어올려 주는 서버+클라이언트 공용 모드입니다."
+            ]
+        },
+        {
+            "file": "ShoulderSurfing-Fabric-26.3-5.4.0.jar",
+            "url": "https://cdn.modrinth.com/data/kepjj2sy/versions/RW0tWb1I/ShoulderSurfing-Fabric-26.3-5.4.0.jar",
+            "size": 404881,
+            "category": "관절 · 전투 · 모션",
+            "name": "Shoulder Surfing Reloaded (어깨너머 시점)",
+            "desc": "TPS 게임처럼 캐릭터 어깨 너머로 바라보는 커스터마이징 가능 3인칭 시점",
+            "keys": [
+                "F5|3인칭 어깨너머 시점 전환",
+                "U|카메라 좌/우 어깨 전환 (Xaero 경유지 키 U와 겹치면 재지정)",
+                "Left Alt|카메라 자유 회전 (Spell Engine 주문 단축바 우회와 공용)",
+                "방향키 / PageUp·Down|카메라 오프셋·거리 미세 조절"
+            ],
+            "guide": [
+                "F5 키로 3인칭으로 전환하면 어깨 너머 시점이 적용되어 캐릭터 동작과 무기를 감상하며 플레이할 수 있습니다.",
+                "기본 어깨 전환(U)은 Xaero 경유지 목록(U)과 겹치고 Left Alt는 Spell Engine 단축바 우회에도 쓰입니다(JEI 인벤토리 U 키와는 별도). 불편하면 설정 → 조작 → 키 지정에서 원하는 키로 재지정하세요."
+            ]
+        },
+        {
+            "file": "holdmyitems-6.0.0-fabric-26.3.jar",
+            "url": "https://cdn.modrinth.com/data/AP8rDDLS/versions/VT2nOUHy/holdmyitems-6.0.0-fabric-26.3.jar",
+            "size": 2436862,
+            "category": "관절 · 전투 · 모션",
+            "name": "Hold My Items (1인칭 손·무기 물리)",
+            "desc": "1인칭 화면에서 양손과 검·곡괭이·랜턴에 자연스러운 스윙과 물리 모션 적용",
+            "keys": [
+                "C|손에 든 아이템 자세히 살펴보기 (Zoomify와 겹치면 키 재지정)",
+                "ESC → 모드|Hold My Items 세부 연출 설정"
+            ],
+            "guide": [
+                "1인칭에서 검을 휘두르거나 곡괭이질을 할 때, 랜턴·횃불을 들고 달릴 때 실제 손과 아이템 물리 움직임이 생동감 있게 표현됩니다.",
+                "아이템 살펴보기 기본 키(C)가 Zoomify 줌 키(C)와 겹치면 조작 → 키 지정에서 원하는 키로 바꿔 사용하세요."
+            ]
+        },
+        {
+            "file": "dynamiccrosshair-9.15+26.3-fabric.jar",
+            "url": "https://cdn.modrinth.com/data/ZcR9weSm/versions/fs87t6jf/dynamiccrosshair-9.15%2B26.3-fabric.jar",
+            "size": 534473,
+            "category": "편의 · 최적화",
+            "name": "Dynamic Crosshair (동적 조준선)",
+            "desc": "검·활·도구·블록 설치 등 손에 든 아이템과 조준 대상에 따라 조준선이 자동 변화",
+            "keys": [
+                "ESC → 모드|Dynamic Crosshair 모양·표시 조건 설정"
+            ],
+            "guide": [
+                "평소에는 조준선을 깔끔하게 숨기거나 줄였다가, 몬스터 조준·활 당기기·블록 설치 시 상황에 맞는 조준선으로 바뀝니다.",
+                "ESC → 모드 → Dynamic Crosshair에서 항상 표시 여부와 스타일을 바꿀 수 있습니다."
+            ]
+        },
+        {
+            "file": "effectual-fabric-1.4.2-26.3.jar",
+            "url": "https://cdn.modrinth.com/data/OoF97Pto/versions/LJUNgffX/effectual-fabric-1.4.2-26.3.jar",
+            "size": 328864,
+            "category": "편의 · 최적화",
+            "name": "Effectual (대기·행동 파티클)",
+            "desc": "추운 곳 입김, 물속 산소 방울, 물에 젖은 후 물방울, 모닥불 불티 등 감성 효과 추가",
+            "keys": [
+                "ESC → 모드|Effectual 개별 파티클 켜기/끄기"
+            ],
+            "guide": [
+                "눈밭에서 하얀 입김이 나오거나, 물에서 나오면 몸에서 물방울이 떨어지고 모닥불·횃불 주변 불티가 풍부해집니다.",
+                "기존 Subtle Effects와 함께 자연스러운 몰입감을 더해줍니다."
+            ]
+        },
+        {
+            "file": "AdvancementPlaques-26.3-fabric-1.7.3.jar",
+            "url": "https://cdn.modrinth.com/data/9NM0dXub/versions/CWKBEIsY/AdvancementPlaques-26.3-fabric-1.7.3.jar",
+            "size": 196090,
+            "category": "편의 · 최적화",
+            "name": "Advancement Plaques (발전과제 배너)",
+            "desc": "발전과제 달성 시 화면 중앙 상단에 화려한 배너와 효과음으로 축하 연출 표시",
+            "keys": [
+                "자동 적용|발전과제 달성 시 상단 배너 연출 자동 표시"
+            ],
+            "guide": [
+                "기존의 작은 우측 상단 알림 대신 멋진 프레임과 애니메이션이 들어간 발전과제 배너가 나타납니다."
+            ]
+        },
+        {
+            "file": "dense-flowers-0.3.1+mc26.2.jar",
+            "url": "https://cdn.modrinth.com/data/Ud3A1Fat/versions/hAZimeFe/dense-flowers-0.3.1%2Bmc26.2.jar",
+            "size": 358349,
+            "category": "편의 · 최적화",
+            "name": "Dense Flowers (풍성한 꽃밭)",
+            "desc": "꽃 한 송이 블록도 시각적으로 여러 송이가 피어 있는 것처럼 풍성하게 렌더링",
+            "keys": [
+                "자동 적용|클라이언트 렌더링 자동 적용 (Sodium 연동)"
+            ],
+            "guide": [
+                "월드를 건드리지 않고 화면상에서만 꽃밭이 풍성하게 보이도록 렌더링해 자연 풍경이 훨씬 화사해집니다."
+            ]
+        },
+        {
+            "file": "LegendaryTooltips-26.3-fabric-1.6.3.jar",
+            "url": "https://cdn.modrinth.com/data/atHH8NyV/versions/Yqi0k5XH/LegendaryTooltips-26.3-fabric-1.6.3.jar",
+            "size": 67549,
+            "category": "편의 · 최적화",
+            "name": "Legendary Tooltips (희귀 아이템 툴팁)",
+            "desc": "등급(Rarity)·설정 기준 아이템 툴팁에 화려한 전용 테두리와 효과 적용",
+            "keys": [
+                "자동 적용|인벤토리에서 아이템에 마우스를 올리면 등급별 테두리 표시"
+            ],
+            "guide": [
+                "마법 부여·고급·희귀·에픽 등급(Rarity)이나 모드 설정에 지정된 아이템에 맞춰 화려한 장식 프레임 툴팁이 표시됩니다."
+            ]
+        },
+        {
+            "file": "ParticleEffects-1.7.0+26.3+fabric.jar",
+            "url": "https://cdn.modrinth.com/data/PLAGcSFJ/versions/rJXGDwQ0/ParticleEffects-1.7.0%2B26.3%2Bfabric.jar",
+            "size": 324648,
+            "category": "편의 · 최적화",
+            "name": "Particle Effects (버프 전용 파티클)",
+            "desc": "신속·힘·재생·독·화염 저항 등 포션·상태 효과마다 고유 아이콘 파티클 표시",
+            "keys": [
+                "ESC → 모드|Particle Effects 파티클 표시 세부 설정"
+            ],
+            "guide": [
+                "단순한 색깔 소용돌이 대신 각 포션/상태 효과의 특징을 담은 텍스처 파티클이 플레이어·몹 주변에 떠오릅니다."
+            ]
+        },
+        {
+            "file": "koreanify-fabric-0.2.2+mc26.3.jar",
+            "url": "https://cdn.modrinth.com/data/p1nSK3e3/versions/T4gIM3d6/koreanify-fabric-0.2.2%2Bmc26.3.jar",
+            "size": 95013,
+            "category": "편의 · 최적화",
+            "name": "Koreanify (한글 채팅 · 초성 검색)",
+            "desc": "MC 26.3 한글 채팅·IME 조합 안정화, 크리에이티브·제작법 책 초성·영타 검색 지원",
+            "keys": [
+                "채팅 / 검색창|한글 조합창 통합 + 초성(ㅊㅁㄴ)·영타→한글 검색 자동 지원",
+                "비디오 설정 → Koreanify|Sodium 비디오 설정 내 Koreanify 탭에서 세부 기능 설정"
+            ],
+            "guide": [
+                "구버전 Korean Chat Patch를 대체하는 26.3 전용 모드로, 한글 채팅 시 별도 IME 팝업 없이 입력창 안에서 자연스럽게 조합됩니다.",
+                "크리에이티브 인벤토리와 바닐라 제작법 책 검색창에서 초성 검색이나 한/영 전환을 깜빡했을 때의 영타 검색도 자동 인식하며, ESC → 비디오 설정 → Koreanify에서 세부 옵션을 켜고 끌 수 있습니다."
+            ]
+        },
+        {
+            "file": "smoothswapping-0.9.11-26.3-fabric.jar",
+            "url": "https://cdn.modrinth.com/data/ydZic5r4/versions/TYYQn5Mn/smoothswapping-0.9.11-26.3-fabric.jar",
+            "size": 67614,
+            "category": "편의 · 최적화",
+            "name": "Smooth Swapping (인벤 이동 모션)",
+            "desc": "인벤토리·상자에서 Shift+클릭 등으로 아이템을 옮길 때 슬롯 간 부드러운 슬라이딩 모션",
+            "keys": [
+                "ESC → 모드|Smooth Swapping 이동 속도·모션 설정"
+            ],
+            "guide": [
+                "상자나 인벤토리에서 Shift+클릭으로 아이템을 옮길 때 순간이동 대신 슬롯 사이를 미끄러지듯 부드럽게 이동합니다."
+            ]
+        },
+        {
+            "file": "smoothgui-fabric-2.1.0+mc26.3.jar",
+            "url": "https://cdn.modrinth.com/data/j6yrZogB/versions/xHGX2Zxy/smoothgui-fabric-2.1.0%2Bmc26.3.jar",
+            "size": 96339,
+            "category": "편의 · 최적화",
+            "name": "Smooth Gui (메뉴 열림 모션)",
+            "desc": "인벤토리·상자·설정 등 UI 창을 열 때 부드러운 전환 애니메이션 적용",
+            "keys": [
+                "ESC → 모드|Smooth Gui 창 전환 속도·대상 UI 설정"
+            ],
+            "guide": [
+                "E 키로 인벤토리를 열거나 상자·작업대·ESC 메뉴 창을 열 때 딱딱하게 뜨지 않고 부드럽게 펼쳐집니다."
+            ]
+        },
+        {
+            "file": "Iceberg-26.3-fabric-1.4.3.1.jar",
+            "url": "https://cdn.modrinth.com/data/5faXoLqX/versions/zhVGUJyW/Iceberg-26.3-fabric-1.4.3.1.jar",
+            "size": 361211,
+            "category": "기반 라이브러리",
+            "name": "Iceberg-26.3-fabric-1.4.3.1",
+            "desc": "Advancement Plaques · Legendary Tooltips 구동용 필수 라이브러리"
+        },
+        {
+            "file": "Prism-26.3-fabric-1.1.3.jar",
+            "url": "https://cdn.modrinth.com/data/1OE8wbN0/versions/ETN2U7Rc/Prism-26.3-fabric-1.1.3.jar",
+            "size": 60462,
+            "category": "기반 라이브러리",
+            "name": "Prism-26.3-fabric-1.1.3",
+            "desc": "Legendary Tooltips · Advancement Plaques 색상 처리용 필수 라이브러리"
+        },
+        {
+            "file": "architectury-fabric-22.1.7.jar",
+            "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/BqvOgTp1/architectury-fabric-22.1.7.jar",
+            "size": 652866,
+            "category": "기반 라이브러리",
+            "name": "architectury-fabric-22.1.7",
+            "desc": "Effectual · TLib 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "tlib-fabric-1.5.0-26.3.jar",
+            "url": "https://cdn.modrinth.com/data/sBn7rVvc/versions/4shvVPZP/tlib-fabric-1.5.0-26.3.jar",
+            "size": 231814,
+            "category": "기반 라이브러리",
+            "name": "tlib-fabric-1.5.0-26.3",
+            "desc": "Effectual 구동을 위한 필수 핵심 라이브러리"
+        }
+    ],
+    "resourcePacks": [
+        {
+            "file": "Better-Leaves-9.6.zip",
+            "url": "https://cdn.modrinth.com/data/uvpymuxq/versions/w4ReEpuG/Better-Leaves-9.6.zip",
+            "size": 1977146
+        },
+        {
+            "file": "Fancy Crops v1.4.zip",
+            "url": "https://cdn.modrinth.com/data/UGEVQ6t9/versions/I3d6FlUX/Fancy%20Crops%20v1.4.zip",
+            "size": 93156
+        },
+        {
+            "file": "FreshAnimations_v1.11.2_26.1+.zip",
+            "url": "https://cdn.modrinth.com/data/50dA9Sha/versions/xfE3qfr5/FreshAnimations_v1.11.2_26.1%2B.zip",
+            "size": 778725
+        },
+        {
+            "file": "FA+Player-v1.1.zip",
+            "url": "https://cdn.modrinth.com/data/TAIMVZCL/versions/Wj7NeGjP/FA%2BPlayer-v1.1.zip",
+            "size": 110203
+        },
+        {
+            "file": "McDongari_Korean_v1.zip",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
+            "size": 209248
+        }
+    ],
+    "shaderLangPack": {
+        "file": "McDongari_Shader_Korean_v1.zip",
+        "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Shader_Korean_v1.zip",
+        "size": 57792
+    },
+    "optionalResourcePacks": [
+        {
+            "id": "faithful32",
+            "shortLabel": "32x 선명",
+            "label": "Faithful 32x · 깔끔한 2배 해상도",
+            "file": "Faithful 32x - 26.3.zip",
+            "url": "https://cdn.modrinth.com/data/w0TnApzs/versions/lDYpMiqk/Faithful%2032x%20-%2026.3.zip",
+            "size": 13116019
+        },
+        {
+            "id": "faithful64",
+            "shortLabel": "64x 고화질",
+            "label": "Faithful 64x · 초선명 4배 해상도",
+            "file": "Faithful 64x - Release 15.zip",
+            "url": "https://cdn.modrinth.com/data/r4GILswZ/versions/6QfM0mZq/Faithful%2064x%20-%20Release%2015.zip",
+            "size": 19411638
+        },
+        {
+            "id": "spbr",
+            "shortLabel": "입체 질감",
+            "label": "SPBR · 셰이더 반사 · 입체 요철",
+            "file": "SPBR-23.zip",
+            "url": "https://cdn.modrinth.com/data/aNcOVoD7/versions/uTBXuDvf/SPBR-23.zip",
+            "size": 25061806,
+            "isPbr": true
+        }
+    ],
+    "shaders": [
+        {
+            "id": "reimagined",
+            "label": "Complementary Reimagined (깔끔한 바닐라 감성)",
+            "file": "ComplementaryReimagined_r5.10.1.zip",
+            "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
+            "size": 567666
+        },
+        {
+            "id": "bsl",
+            "label": "BSL Shaders (화사하고 따뜻한 감성)",
+            "file": "BSL_v10.1.9.zip",
+            "url": "https://cdn.modrinth.com/data/Q1vvjJYV/versions/UOovZBcu/BSL_v10.1.9.zip",
+            "size": 1137645
+        },
+        {
+            "id": "photon",
+            "label": "Photon Shaders (실사 3D 구름 · 선명한 광원)",
+            "file": "photon_v1.4.zip",
+            "url": "https://cdn.modrinth.com/data/lLqFfGNs/versions/BnGklH5y/photon_v1.4.zip",
+            "size": 3857333
+        },
+        {
+            "id": "bliss",
+            "label": "Bliss Shaders (시네마틱 대기 · 계절 분위기)",
+            "file": "Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip",
+            "url": "https://cdn.modrinth.com/data/ZvMtQlho/versions/kC2Y8q1P/Bliss_v2.1.2_%28Chocapic13_Shaders_edit%29.zip",
+            "size": 1791406
+        }
+    ]
 }
