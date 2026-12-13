@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.9.1",
+    "packVersion": "1.10.0",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,6 +10,16 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes": [
+        {
+            "version": "1.10.0",
+            "date": "2026-12-13",
+            "title": "동아리 주민 군단 (한옥편 1단계) 신규 탑재",
+            "items": [
+                "[자체 모드] MC 26.3 네이티브 '동아리 주민 군단 (한옥편 1단계)' 탑재 — 마을 주민을 군대로 편성해 채집·보관·건축·무장·포털 동행 지휘",
+                "[조작/UI] V 키(누르고 있기)로 원형 명령 휠 열기 · J 키로 주민 현황판(역할·체력·가방·소환·해제) 확인",
+                "[한옥 건축 4종] 초가 정자 사랑채 · 한옥 망루 누각 · 기와 2층 한옥 저택 · 군단 한옥 병영 시공 및 정지/재개 이어짓기 지원"
+            ]
+        },
         {
             "version": "1.9.1",
             "date": "2026-12-13",
@@ -1363,6 +1373,24 @@
             "category": "기반 라이브러리",
             "name": "tlib-fabric-1.5.0-26.3",
             "desc": "Effectual 구동을 위한 필수 핵심 라이브러리"
+        },
+        {
+            "file": "dongari-legion-1.0.0+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-legion-1.0.0%2B26.3.jar",
+            "size": 86617,
+            "category": "기지방어 · 습격",
+            "name": "동아리 주민 군단 (한옥편)",
+            "desc": "마을 주민을 지휘해 채집·상자 보관·한옥 4종 건축·장비 착용·포털 동행을 수행하는 자체 제작 26.3 모드",
+            "keys": [
+                "V (길게 누르기)|주민 군단 명령 휠 열기 (한옥 4종 선택 포함)",
+                "J|주민 군단 현황 화면 (역할·가방·소환·해제)",
+                "/legion help|군단 슬래시 명령어 안내"
+            ],
+            "guide": [
+                "V 키를 누른 채 마우스로 명령(주민 집합·나를 따르라·기초 자원 채집·자원 상자 보관·한옥 짓기·장비 나눠줘·정지·재개)을 골라 키를 떼면 즉시 실행됩니다.",
+                "채팅에 '주민 집합', '나를 따르라', '기초 자원 케와', '자원 가져와', '한옥 지어줘', '장비 나눠줘', '정지', '재개' 또는 '!집합'/'!따라와'/'!채집'/'!보관'/'!무장'/'!정지'/'!재개'를 입력해도 동작합니다.",
+                "한옥 4종(초가 사랑채 · 한옥 망루 · 2층 한옥 저택 · 한옥 병영)은 빈 터에서 착공하며 상자·침대 등 기존 보관 블록을 보호합니다. 고용한 Villager Guards 경비병은 군단에 편입되지 않고 안전하게 유지됩니다."
+            ]
         }
     ],
     "resourcePacks": [
