@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.11.0",
+    "packVersion": "1.11.1",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,6 +10,14 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes": [
+        {
+            "version": "1.11.1",
+            "date": "2026-12-13",
+            "title": "클라이언트 Mixin 패키지 핫픽스",
+            "items": [
+                "[충돌 해결] 동아리 주민 군단(1.1.1+26.3)에서 LegionVillagerSwingAccess 인터페이스를 Mixin 전용 패키지 밖으로 이동해 실행 초기 IllegalClassLoadError 크래시 해결"
+            ]
+        },
         {
             "version": "1.11.0",
             "date": "2026-12-13",
@@ -1394,9 +1402,9 @@
             "desc": "Effectual 구동을 위한 필수 핵심 라이브러리"
         },
         {
-            "file": "dongari-legion-1.1.0+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-legion-1.1.0%2B26.3.jar",
-            "size": 136393,
+            "file": "dongari-legion-1.1.1+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-legion-1.1.1%2B26.3.jar",
+            "size": 136381,
             "category": "기지방어 · 습격",
             "name": "동아리 주민 군단 (한옥편)",
             "desc": "마을 주민을 지휘해 채집·상자 보관·한옥 4종 건축·장비 착용·포털 동행을 수행하는 자체 제작 26.3 모드",
