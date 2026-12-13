@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.11.1",
+    "packVersion": "1.11.2",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,6 +10,16 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes": [
+        {
+            "version": "1.11.2",
+            "date": "2026-12-13",
+            "title": "서버 아이콘 등록 · 주민 군단 광물 직접 탐사·근접 채굴 개편",
+            "items": [
+                "[서버 아이콘] 마크동아리 로고(64×64 PNG)를 서버(server-icon.png)에 적용해 멀티플레이 서버 목록 좌측 아이콘에 표시",
+                "[광부 직접 탐사·원거리 채굴 차단] 광부가 광석 바로 앞까지 도달 가능한 발판으로 이동해 레이캐스트 시선이 닿는 면만 직접 바라보고 채굴하며, 연결된 광맥 연쇄 채굴 및 계단식·수평 갱도 탐색 지원",
+                "[능동 자원 탐색·경비병 보호] 주변 자원이 없으면 나무꾼·광부·사냥꾼이 사방으로 순회 탐색하고, 삽 전환 시 기존 곡괭이 스택 보존 및 Villager Guards 경비병 오인 공격 차단"
+            ]
+        },
         {
             "version": "1.11.1",
             "date": "2026-12-13",
@@ -1402,9 +1412,9 @@
             "desc": "Effectual 구동을 위한 필수 핵심 라이브러리"
         },
         {
-            "file": "dongari-legion-1.1.1+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-legion-1.1.1%2B26.3.jar",
-            "size": 136381,
+            "file": "dongari-legion-1.1.2+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-legion-1.1.2%2B26.3.jar",
+            "size": 147911,
             "category": "기지방어 · 습격",
             "name": "동아리 주민 군단 (한옥편)",
             "desc": "마을 주민을 지휘해 채집·상자 보관·한옥 4종 건축·장비 착용·포털 동행을 수행하는 자체 제작 26.3 모드",
