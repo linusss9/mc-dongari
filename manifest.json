@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.11.4",
+    "packVersion": "1.11.5",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,6 +10,16 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes": [
+        {
+            "version": "1.11.5",
+            "date": "2026-12-13",
+            "title": "동적 광원(LambDynamicLights) 추가 및 한국어 완역",
+            "items": [
+                "[실시간 동적 광원] LambDynamicLights(4.13.1+26.3) 추가 — 나와 다른 플레이어가 횃불·랜턴·발광석·용암 양동이 등을 손에 들면 주변이 실시간으로 밝아집니다.",
+                "[엔티티/드롭 광원] 바닥에 떨어진 횃불 아이템, 불붙은 몹·화살, 가디언 레이저 주변도 함께 밝아지며 셰이더 사용·미사용 환경 모두 지원합니다.",
+                "[한국어 완역] LambDynamicLights 및 내장 SpruceUI 누락·영문 키를 모두 번역해 McDongari_Korean_v1.zip(66개 네임스페이스 · 5,132개 항목)에 반영했습니다."
+            ]
+        },
         {
             "version": "1.11.4",
             "date": "2026-12-13",
@@ -1439,6 +1449,23 @@
                 "채팅에 '주민 집합', '나를 따르라', '기초 자원 케와', '자원 가져와', '한옥 지어줘', '장비 나눠줘', '정지', '재개' 또는 '!집합'/'!따라와'/'!채집'/'!보관'/'!무장'/'!정지'/'!재개'를 입력해도 동작합니다.",
                 "한옥 4종(초가 사랑채 · 한옥 망루 · 2층 한옥 저택 · 한옥 병영)은 빈 터에서 착공하며 상자·침대 등 기존 보관 블록을 보호합니다. 고용한 Villager Guards 경비병은 군단에 편입되지 않고 안전하게 유지됩니다."
             ]
+        },
+        {
+            "file": "lambdynamiclights-4.13.1+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/yBW8D80W/versions/psn1Sf1S/lambdynamiclights-4.13.1%2B26.3.jar",
+            "size": 1345731,
+            "category": "그래픽 · 연출",
+            "name": "LambDynamicLights (동적 광원)",
+            "desc": "내 손과 다른 플레이어가 든 횃불·랜턴, 바닥에 떨어진 빛나는 아이템 주변을 실시간으로 밝히는 동적 광원 모드",
+            "keys": [
+                "비디오 설정 → 동적 조명|화려함 / 빠름 / 가장 빠름 / 끄기 모드 전환",
+                "모드 메뉴 → LambDynamicLights|엔티티·블록 엔티티·1인칭 광원 세부 설정"
+            ],
+            "guide": [
+                "설치 후 별도 키 없이 나와 친구들이 횃불·랜턴·발광석·용암 양동이 등을 들고 걸어 다니면 주변이 자동으로 밝아집니다.",
+                "비디오 설정(또는 모드 메뉴 → LambDynamicLights → 설정)에서 '동적 조명: 화려함'과 '엔티티: 켜짐'이 활성화되어 있어야 다른 플레이어·몹·아이템 광원이 표시됩니다.",
+                "셰이더 자체 손 광원과 겹쳐 보일 때는 설정에서 '1인칭 시점'만 끄고 '엔티티'는 켜 두면 다른 사람 불빛만 깔끔하게 유지됩니다."
+            ]
         }
     ],
     "resourcePacks": [
@@ -1465,7 +1492,7 @@
         {
             "file": "McDongari_Korean_v1.zip",
             "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-            "size": 210420
+            "size": 213347
         }
     ],
     "shaderLangPack": {
