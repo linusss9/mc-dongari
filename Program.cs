@@ -88,6 +88,9 @@ namespace McDongariLauncher
         public int ramGb { get; set; }
         public string lastSyncedVersion { get; set; }
         public List<string> lastManagedResourcePacks { get; set; }
+        public int hudLayoutVersion { get; set; }
+        public bool hudXaeroDone { get; set; }
+        public bool hudSimpleDone { get; set; }
     }
 
     internal static class ManifestLoader
@@ -394,6 +397,9 @@ namespace McDongariLauncher
                         if (loaded.ramGb >= 2 && loaded.ramGb <= 32) us.ramGb = loaded.ramGb;
                         us.lastSyncedVersion = loaded.lastSyncedVersion;
                         if (loaded.lastManagedResourcePacks != null) us.lastManagedResourcePacks = loaded.lastManagedResourcePacks;
+                        us.hudLayoutVersion = loaded.hudLayoutVersion;
+                        us.hudXaeroDone = loaded.hudXaeroDone || (loaded.hudLayoutVersion >= 1);
+                        us.hudSimpleDone = loaded.hudSimpleDone || (loaded.hudLayoutVersion >= 1);
                     }
                 }
             }
@@ -544,6 +550,13 @@ namespace McDongariLauncher
             bool usePbr = (chosenTex != null && (chosenTex.isPbr || string.Equals(chosenTex.id, "spbr", StringComparison.OrdinalIgnoreCase)));
             ConfigureAllShaderPresets(shaderDir, m.shaders, usePbr, log);
             string shaderLabel = ConfigureIrisShader(Path.Combine(configDir, "iris.properties"), m.shaders, selectedShaderId);
+            bool xaeroDone = prevSettings.hudXaeroDone;
+            bool simpleDone = prevSettings.hudSimpleDone;
+            if (!xaeroDone || !simpleDone)
+            {
+                ConfigureDefaultHudLayout(configDir, ref xaeroDone, ref simpleDone, log);
+            }
+            int appliedHudVersion = (xaeroDone && simpleDone) ? 1 : 0;
             ServersDatHelper.EnsureServer(Path.Combine(gameDir, "servers.dat"), m.serverName, m.serverAddress);
 
             UserSettings us = new UserSettings();
@@ -552,6 +565,9 @@ namespace McDongariLauncher
             us.ramGb = ramGb;
             us.lastSyncedVersion = m.packVersion;
             us.lastManagedResourcePacks = appliedManaged;
+            us.hudLayoutVersion = appliedHudVersion;
+            us.hudXaeroDone = xaeroDone;
+            us.hudSimpleDone = simpleDone;
             SaveUserSettings(m, us, log);
 
             step = totalSteps;
@@ -585,6 +601,391 @@ namespace McDongariLauncher
             using (WebClient wc = ManifestLoader.CreateClient()) { wc.DownloadFile(fi.url, tmp); }
             if (File.Exists(dest)) File.Delete(dest);
             File.Move(tmp, dest);
+        }
+
+        private static bool TryWriteNewFileNoOverwrite(string destPath, string content)
+        {
+            string tmp = destPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            File.WriteAllText(tmp, content, new UTF8Encoding(false));
+            try
+            {
+                File.Move(tmp, destPath);
+                return true;
+            }
+            catch (IOException)
+            {
+                try { if (File.Exists(tmp)) File.Delete(tmp); } catch { }
+                if (File.Exists(destPath)) return false;
+                throw;
+            }
+        }
+
+        private struct LineSpan
+        {
+            public int Start;
+            public int End;
+            public int NewlineEnd;
+        }
+
+        private static List<LineSpan> SplitLineSpans(string text)
+        {
+            List<LineSpan> spans = new List<LineSpan>();
+            int i = 0;
+            while (i < text.Length)
+            {
+                int start = i;
+                while (i < text.Length && text[i] != '\r' && text[i] != '\n') i++;
+                int end = i;
+                if (i < text.Length && text[i] == '\r') i++;
+                if (i < text.Length && text[i] == '\n') i++;
+                LineSpan sp = new LineSpan();
+                sp.Start = start;
+                sp.End = end;
+                sp.NewlineEnd = i;
+                spans.Add(sp);
+            }
+            return spans;
+        }
+
+        private static string ReplaceLinePreservingEndings(string text, LineSpan span, string replacementLine)
+        {
+            return text.Substring(0, span.Start) + replacementLine + text.Substring(span.End);
+        }
+
+        private static Dictionary<string, string> ParseXaeroModuleFields(string line)
+        {
+            Dictionary<string, string> map = new Dictionary<string, string>(StringComparer.Ordinal);
+            string[] parts = line.Split(';');
+            for (int i = 1; i < parts.Length; i++)
+            {
+                string part = parts[i];
+                if (part.Length == 0) continue;
+                int eq = part.IndexOf('=');
+                if (eq > 0) map[part.Substring(0, eq)] = part.Substring(eq + 1);
+            }
+            return map;
+        }
+
+        private static string StripTomlComment(string line, out string trailingComment)
+        {
+            bool inQuote = false;
+            for (int i = 0; i < line.Length; i++)
+            {
+                char c = line[i];
+                if (c == '"' && (i == 0 || line[i - 1] != '\\')) inQuote = !inQuote;
+                else if (c == '#' && !inQuote)
+                {
+                    trailingComment = line.Substring(i);
+                    return line.Substring(0, i);
+                }
+            }
+            trailingComment = "";
+            return line;
+        }
+
+        private static void ConfigureDefaultHudLayout(string configDir, ref bool xaeroDone, ref bool simpleDone, Action<string> log)
+        {
+            const string defaultXaeroLine = "module;id=xaerominimap:minimap;x=0;y=0;centered=false;fromRight=true;fromBottom=false;flippedVer=false;flippedHor=false;";
+            try
+            {
+                Directory.CreateDirectory(configDir);
+            }
+            catch (Exception ex)
+            {
+                if (log != null) log("[경고] config 폴더 준비 실패: " + ex.Message);
+                return;
+            }
+
+            // A. Xaero's Minimap default position -> top-right (xaerohud.txt)
+            if (!xaeroDone)
+            {
+                try
+                {
+                    string xaeroHudPath = Path.Combine(configDir, "xaerohud.txt");
+                    bool wroteNew = false;
+                    if (!File.Exists(xaeroHudPath))
+                    {
+                        wroteNew = TryWriteNewFileNoOverwrite(xaeroHudPath, defaultXaeroLine + "\r\n");
+                        if (wroteNew && log != null) log("[HUD] Xaero 미니맵 기본 위치를 오른쪽 위로 설정했습니다.");
+                    }
+
+                    if (!wroteNew)
+                    {
+                        string rawXaero = File.ReadAllText(xaeroHudPath, Encoding.UTF8);
+                        List<LineSpan> spans = SplitLineSpans(rawXaero);
+                        int minimapIdx = -1;
+                        Dictionary<string, string> minimapFields = null;
+
+                        for (int i = 0; i < spans.Count; i++)
+                        {
+                            string ln = rawXaero.Substring(spans[i].Start, spans[i].End - spans[i].Start);
+                            if (!ln.StartsWith("module;", StringComparison.Ordinal)) continue;
+                            Dictionary<string, string> fields = ParseXaeroModuleFields(ln);
+                            string idVal;
+                            if (fields.TryGetValue("id", out idVal) && string.Equals(idVal, "xaerominimap:minimap", StringComparison.Ordinal))
+                            {
+                                minimapIdx = i;
+                                minimapFields = fields;
+                                break;
+                            }
+                        }
+
+                        string updatedXaero = null;
+                        if (minimapIdx < 0)
+                        {
+                            string nl = (!rawXaero.Contains("\r\n") && rawXaero.Contains("\n")) ? "\n" : "\r\n";
+                            string prefix = (rawXaero.Length == 0 || rawXaero.EndsWith("\n") || rawXaero.EndsWith("\r")) ? "" : nl;
+                            updatedXaero = rawXaero + prefix + defaultXaeroLine + nl;
+                            if (log != null) log("[HUD] Xaero 미니맵 기본 위치를 오른쪽 위로 설정했습니다.");
+                        }
+                        else
+                        {
+                            string xVal, yVal, cVal, frVal, fbVal;
+                            if (minimapFields.TryGetValue("x", out xVal) && xVal == "0" &&
+                                minimapFields.TryGetValue("y", out yVal) && yVal == "0" &&
+                                minimapFields.TryGetValue("centered", out cVal) && cVal == "false" &&
+                                minimapFields.TryGetValue("fromRight", out frVal) && frVal == "false" &&
+                                minimapFields.TryGetValue("fromBottom", out fbVal) && fbVal == "false")
+                            {
+                                string oldLine = rawXaero.Substring(spans[minimapIdx].Start, spans[minimapIdx].End - spans[minimapIdx].Start);
+                                string newLine = Regex.Replace(oldLine, ";fromRight=false(?=;|$)", ";fromRight=true");
+                                if (!string.Equals(newLine, oldLine, StringComparison.Ordinal))
+                                {
+                                    updatedXaero = ReplaceLinePreservingEndings(rawXaero, spans[minimapIdx], newLine);
+                                    if (log != null) log("[HUD] Xaero 미니맵 위치를 오른쪽 위로 자동 조정했습니다.");
+                                }
+                            }
+                        }
+
+                        if (updatedXaero != null)
+                        {
+                            string tmpXaero = xaeroHudPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+                            File.WriteAllText(tmpXaero, updatedXaero, new UTF8Encoding(false));
+                            ReplaceFileAtomically(tmpXaero, xaeroHudPath);
+                        }
+                    }
+
+                    xaeroDone = true;
+                }
+                catch (Exception ex)
+                {
+                    if (log != null) log("[경고] Xaero 미니맵 기본 위치 설정 건너뜀: " + ex.Message);
+                }
+            }
+
+            // B. Simple HUD Enhanced Paper Doll -> bottom-right (simplehudenhanced.toml)
+            if (!simpleDone)
+            {
+                try
+                {
+                    string simpleHudPath = Path.Combine(configDir, "simplehudenhanced.toml");
+                    bool wroteNew = false;
+                    if (!File.Exists(simpleHudPath))
+                    {
+                        string[] defToml = new string[]
+                        {
+                            "toggleEffectsStatus = true",
+                            "colorMode = \"Effect\"",
+                            "toggleMovementStatus = false",
+                            "toggleEquipmentStatus = false",
+                            "",
+                            "[uiConfig]",
+                            "toggleSimpleHUDEnhanced = true",
+                            "textColor = 16777215",
+                            "textBackground = false",
+                            "textScale = 100",
+                            "textAlignment = \"Left\"",
+                            "",
+                            "[statusElements]",
+                            "Xcords = 0",
+                            "Ycords = 0",
+                            "toggleLightLevel = false",
+                            "togglePlayerName = false",
+                            "togglePing = false",
+                            "toggleTPS = false",
+                            "toggleServerName = false",
+                            "toggleServerAddress = false",
+                            "",
+                            "[statusElements.coordinates]",
+                            "toggleCoordinates = true",
+                            "toggleDirection = true",
+                            "toggleOffset = true",
+                            "toggleNetherCoordinateConversion = false",
+                            "toggleChunkCoordinates = false",
+                            "toggleSubChunkCoordinates = false",
+                            "",
+                            "[statusElements.fps]",
+                            "toggleFPS = true",
+                            "toggleColourFPS = false",
+                            "",
+                            "[statusElements.playerSpeed]",
+                            "togglePlayerSpeed = true",
+                            "togglePlayerVerticalSpeed = false",
+                            "",
+                            "[statusElements.Biome]",
+                            "toggleBiome = true",
+                            "toggleBiomeLabel = false",
+                            "",
+                            "[statusElements.gameTime]",
+                            "toggleGameTime = true",
+                            "toggleGameTime24Hour = false",
+                            "toggleGameDayCounter = false",
+                            "",
+                            "[statusElements.systemTime]",
+                            "toggleSystemTime = true",
+                            "textScale = 100",
+                            "textBackground = false",
+                            "toggleSystemTime24Hour = false",
+                            "",
+                            "[statusElements.counters]",
+                            "toggleEntityCount = false",
+                            "toggleParticleCount = false",
+                            "",
+                            "[statusElements.counters.chunkCount]",
+                            "toggleChunkCount = false",
+                            "toggleTotal = true",
+                            "toggleLoaded = true",
+                            "",
+                            "[effectsStatus]",
+                            "backgroundColor = -2147483648",
+                            "beneficialForegroundColor = -2130706433",
+                            "harmfulForegroundColor = -2130706433",
+                            "neutralForegroundColor = -2130706433",
+                            "",
+                            "[movementStatus]",
+                            "toggleMovementStatus = false",
+                            "textScale = 100",
+                            "movementStatusLocationX = 0",
+                            "movementStatusLocationY = 90",
+                            "",
+                            "[movementStatus.movementTypes]",
+                            "toggleSprintStatus = true",
+                            "toggleSneakStatus = true",
+                            "toggleFlyingStatus = true",
+                            "toggleSwimmingStatus = true",
+                            "",
+                            "[paperDoll]",
+                            "togglePaperDoll = true",
+                            "togglePaperDollTimer = true",
+                            "paperDollTimeOut = 3000",
+                            "textScale = 100",
+                            "paperDollLocationX = 100",
+                            "paperDollLocationY = 100",
+                            "",
+                            "[equipmentStatus]",
+                            "showCount = true",
+                            "showNonTools = true",
+                            "textScale = 100",
+                            "equipmentOrientation = \"Vertical\"",
+                            "equipmentAlignment = \"Auto\"",
+                            "equipmentStatusLocationX = 0",
+                            "equipmentStatusLocationY = 60",
+                            "",
+                            "[equipmentStatus.Durability]",
+                            "showDurability = true",
+                            "showTotalCount = false",
+                            "showDurabilityAsPercentage = false",
+                            "showColour = true",
+                            "showDurabilityAsBar = true",
+                            "",
+                            "[equipmentStatus.Durability.slots]",
+                            "Head = true",
+                            "Body = true",
+                            "Legs = true",
+                            "Boots = true",
+                            "OffHand = true",
+                            "MainHand = true",
+                            "",
+                            "[equipmentStatus.slots]",
+                            "Head = true",
+                            "Body = true",
+                            "Legs = true",
+                            "Boots = true",
+                            "OffHand = true",
+                            "MainHand = true"
+                        };
+                        wroteNew = TryWriteNewFileNoOverwrite(simpleHudPath, string.Join("\r\n", defToml) + "\r\n");
+                        if (wroteNew && log != null) log("[HUD] Simple HUD 기본 배치를 설정했습니다 (좌상단 정보 / 우하단 미니 캐릭터).");
+                    }
+
+                    if (!wroteNew)
+                    {
+                        string rawToml = File.ReadAllText(simpleHudPath, Encoding.UTF8);
+                        List<LineSpan> spans = SplitLineSpans(rawToml);
+                        string curSection = "";
+                        bool sawPaperDollSection = false;
+                        bool sawX = false;
+                        bool sawY = false;
+                        bool hasDefaultX = false;
+                        int ySpanIdx = -1;
+                        string yLeading = "";
+                        string yComment = "";
+
+                        for (int i = 0; i < spans.Count; i++)
+                        {
+                            string ln = rawToml.Substring(spans[i].Start, spans[i].End - spans[i].Start);
+                            string commentPart;
+                            string codePart = StripTomlComment(ln, out commentPart);
+                            string trimmed = codePart.Trim();
+                            if (trimmed.Length == 0) continue;
+
+                            if (trimmed.StartsWith("[") && trimmed.EndsWith("]"))
+                            {
+                                curSection = trimmed.Substring(1, trimmed.Length - 2).Trim();
+                                if (string.Equals(curSection, "paperDoll", StringComparison.Ordinal))
+                                    sawPaperDollSection = true;
+                                continue;
+                            }
+                            if (!string.Equals(curSection, "paperDoll", StringComparison.Ordinal)) continue;
+
+                            int eq = codePart.IndexOf('=');
+                            if (eq <= 0) continue;
+                            string key = codePart.Substring(0, eq).Trim();
+                            string valClean = codePart.Substring(eq + 1).Trim();
+
+                            if (string.Equals(key, "paperDollLocationX", StringComparison.Ordinal))
+                            {
+                                sawX = true;
+                                if (valClean == "100") hasDefaultX = true;
+                            }
+                            else if (string.Equals(key, "paperDollLocationY", StringComparison.Ordinal))
+                            {
+                                sawY = true;
+                                if (valClean == "0")
+                                {
+                                    ySpanIdx = i;
+                                    int indentLen = 0;
+                                    while (indentLen < ln.Length && (ln[indentLen] == ' ' || ln[indentLen] == '\t')) indentLen++;
+                                    yLeading = ln.Substring(0, indentLen);
+                                    yComment = commentPart.Length > 0 ? (" " + commentPart) : "";
+                                }
+                            }
+                        }
+
+                        if (!sawPaperDollSection || !sawX || !sawY)
+                        {
+                            if (log != null) log("[경고] simplehudenhanced.toml에서 [paperDoll] 좌표 키를 찾지 못해 재시도 상태로 둡니다.");
+                            return;
+                        }
+
+                        if (hasDefaultX && ySpanIdx >= 0)
+                        {
+                            string newLine = yLeading + "paperDollLocationY = 100" + yComment;
+                            string updatedToml = ReplaceLinePreservingEndings(rawToml, spans[ySpanIdx], newLine);
+                            string tmpToml = simpleHudPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+                            File.WriteAllText(tmpToml, updatedToml, new UTF8Encoding(false));
+                            ReplaceFileAtomically(tmpToml, simpleHudPath);
+                            if (log != null) log("[HUD] Simple HUD 미니 캐릭터(Paper Doll) 위치를 오른쪽 아래로 이동했습니다.");
+                        }
+                    }
+
+                    simpleDone = true;
+                }
+                catch (Exception ex)
+                {
+                    if (log != null) log("[경고] Simple HUD 기본 배치 설정 건너뜀: " + ex.Message);
+                }
+            }
         }
 
         private static void RegisterOfficialProfile(string mcDir, string gameDir, PackManifest m, string versionId, int ramGb)

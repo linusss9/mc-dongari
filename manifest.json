@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.9.0",
+    "packVersion": "1.9.1",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,6 +10,15 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes": [
+        {
+            "version": "1.9.1",
+            "date": "2026-12-13",
+            "title": "미니맵·HUD 기본 위치 자동 정렬",
+            "items": [
+                "[HUD 배치] Xaero 미니맵 기본 위치를 오른쪽 위로, Simple HUD Enhanced 미니 캐릭터(Paper Doll)를 오른쪽 아래로 자동 정렬해 좌상단 FPS·좌표 HUD와 겹치지 않도록 개선",
+                "[사용자 설정 보존] 1회 기본 정렬 후에는 플레이어가 직접 드래그해 바꾼 위치를 유지"
+            ]
+        },
         {
             "version": "1.9.0",
             "date": "2026-12-13",
@@ -584,7 +593,7 @@
             ],
             "guide": [
                 "ESC → 설정 → 비디오 설정 → 추가(Extras)에서 'FPS 표시'를 켜면 화면 구석에 실시간 프레임이 표시됩니다.",
-                "왼쪽 위에 미니맵이 있으므로 오버레이 위치를 '오른쪽 위' 등으로 맞추면 겹치지 않습니다."
+                "좌상단은 Simple HUD, 우상단은 Xaero 미니맵, 우하단은 Paper Doll이 기본 사용하므로 기본 설정에서는 Simple HUD만으로도 프레임 확인이 가능하며, Sodium Extra 오버레이를 추가로 켤 경우 좌하단 등 비어 있는 모서리를 선택하세요."
             ]
         },
         {
