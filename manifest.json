@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.10.1",
+    "packVersion": "1.11.0",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,6 +10,16 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes": [
+        {
+            "version": "1.11.0",
+            "date": "2026-12-13",
+            "title": "주민 군단 AI·실제 자원 건축·블록 설치 모션 대개편",
+            "items": [
+                "[Brain/도열·대기열] 군단 합류 주민의 바닐라 랜덤 방황 Brain을 억제하고 1틱 반응 제어로 교체 — 앞쪽 2열 칼도열(지휘관 주시) 및 한 줄 상자 보관 대기열(상자 뚜껑 열림/닫힘 포함) 구현",
+                "[연속 채집·자위 반격] 나무꾼은 연결된 나무 통째 벌목+동일 묘목 재식재, 광부는 광석·돌 및 계단식 채굴장 굴착+균열/파편·드롭 아이템 줍기 연출, 근접 적대 몹 개별 자위 반격 적용",
+                "[실제 자원 건축·모션] 공짜 블록 설치 완전 차단 — 보유 원목·석재·철·양털을 실제로 차감하며 부족 시 상자 왕복 인출 또는 자동 채집 전환, 블록 직접 들고 이동·조준·팔 휘두르기·먼지 파티클·벽 질식 방지 적용"
+            ]
+        },
         {
             "version": "1.10.1",
             "date": "2026-12-13",
@@ -1384,9 +1394,9 @@
             "desc": "Effectual 구동을 위한 필수 핵심 라이브러리"
         },
         {
-            "file": "dongari-legion-1.0.1+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-legion-1.0.1%2B26.3.jar",
-            "size": 91936,
+            "file": "dongari-legion-1.1.0+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-legion-1.1.0%2B26.3.jar",
+            "size": 136393,
             "category": "기지방어 · 습격",
             "name": "동아리 주민 군단 (한옥편)",
             "desc": "마을 주민을 지휘해 채집·상자 보관·한옥 4종 건축·장비 착용·포털 동행을 수행하는 자체 제작 26.3 모드",
