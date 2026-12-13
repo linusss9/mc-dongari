@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.11.2",
+    "packVersion": "1.11.4",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,6 +10,17 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes": [
+        {
+            "version": "1.11.4",
+            "date": "2026-12-13",
+            "title": "주민 군단의 길 만들기와 방어구 표시",
+            "items": [
+                "‘나를 따르라’를 명령하고 앞으로 걸으면 공병 최대 2명이 전방 12칸을 살핍니다. 건너편에 안전한 발판이 있으면 흙으로 다리나 계단을 만듭니다.",
+                "따라오다 막힌 주민도 짧은 틈을 메웁니다. 명령 한 번에 군단 전체가 흙을 최대 48개까지 무료로 설치하며, 만든 길은 월드에 남습니다.",
+                "군단원이 실제로 착용한 투구·흉갑·각반·부츠가 보입니다. 장비를 벗으면 표시도 사라집니다.",
+                "일반 마을 주민을 경비병으로 잘못 판정해 집합 인원이 0명으로 나오는 오류를 수정했습니다."
+            ]
+        },
         {
             "version": "1.11.2",
             "date": "2026-12-13",
@@ -1412,9 +1423,9 @@
             "desc": "Effectual 구동을 위한 필수 핵심 라이브러리"
         },
         {
-            "file": "dongari-legion-1.1.2+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-legion-1.1.2%2B26.3.jar",
-            "size": 147911,
+            "file": "dongari-legion-1.1.4+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-legion-1.1.4%2B26.3.jar",
+            "size": 166434,
             "category": "기지방어 · 습격",
             "name": "동아리 주민 군단 (한옥편)",
             "desc": "마을 주민을 지휘해 채집·상자 보관·한옥 4종 건축·장비 착용·포털 동행을 수행하는 자체 제작 26.3 모드",
@@ -1454,7 +1465,7 @@
         {
             "file": "McDongari_Korean_v1.zip",
             "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-            "size": 209248
+            "size": 210420
         }
     ],
     "shaderLangPack": {
