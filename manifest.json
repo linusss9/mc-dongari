@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.10.0",
+    "packVersion": "1.10.1",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,6 +10,15 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes": [
+        {
+            "version": "1.10.1",
+            "date": "2026-12-13",
+            "title": "Iris + Hold My Items 크래시 자동 보정",
+            "items": [
+                "[호환성 패치] Iris 셰이더와 Hold My Items 3D 블록 렌더링(blocksAs3D) 충돌로 발생하던 terrain_cutout 크래시(Iris#3533)를 '동아리 주민 군단 (1.0.1+26.3)' 클라이언트가 실행 시 자동으로 blocksAs3D=false 보정하도록 수정",
+                "[자동 적용] 마크동아리.exe를 다시 받지 않아도 기존 런처 실행만으로 모드·설정이 자동 업데이트되어 셰이더와 손 모션 연출을 함께 사용 가능"
+            ]
+        },
         {
             "version": "1.10.0",
             "date": "2026-12-13",
@@ -1375,9 +1384,9 @@
             "desc": "Effectual 구동을 위한 필수 핵심 라이브러리"
         },
         {
-            "file": "dongari-legion-1.0.0+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-legion-1.0.0%2B26.3.jar",
-            "size": 86617,
+            "file": "dongari-legion-1.0.1+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-legion-1.0.1%2B26.3.jar",
+            "size": 91936,
             "category": "기지방어 · 습격",
             "name": "동아리 주민 군단 (한옥편)",
             "desc": "마을 주민을 지휘해 채집·상자 보관·한옥 4종 건축·장비 착용·포털 동행을 수행하는 자체 제작 26.3 모드",
