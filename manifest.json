@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.0",
+    "packVersion": "1.12.1",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,6 +10,17 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes": [
+        {
+            "version": "1.12.1",
+            "date": "2026-12-16",
+            "title": "통합 가이드 클릭 수정 · 안내 마을 기초 장비 지급 · 주민 군단 안내 제거",
+            "items": [
+                "[통합 가이드 클릭 수정] Minecraft 26.3 입력 코드(SDL3 좌클릭·키 삭제)를 교정해 도감의 모든 탭·카테고리·목록·검색·버튼 클릭이 정상 동작하도록 수정했습니다.",
+                "[안내 마을 기초 장비 지급] 안내 마을 입장 시 또는 광장 보급함 우클릭 시 1인 1회 가죽 갑옷 세트, 나무 도끼·곡괭이·검, 돌 롱소드(Paladins 양손 장검 기반)를 지급합니다.",
+                "[전체 계정 안내 마을 시작 & 기존 위치 복귀] v1.12.1 이후 접속하는 모든 계정이 안내 마을에서 시작하며, 기존 생존 유저는 야생 포털을 통과하면 원래 생존 좌표로 안전하게 복귀합니다.",
+                "[모험마을 주민 군단 안내 제거] 업데이트 중인 주민 군단 항목을 안내 마을 부스와 통합 도감에서 제거했습니다."
+            ]
+        },
         {
             "version": "1.12.0",
             "date": "2026-12-16",
@@ -1497,9 +1508,9 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.0+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.0%2B26.3.jar",
-            "size": 140547,
+            "file": "dongari-guide-1.0.1+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.1%2B26.3.jar",
+            "size": 148537,
             "category": "편의 · 최적화",
             "name": "동아리 통합 가이드 (안내 마을)",
             "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 설정 및 초보자 안내 마을·야생 포털 모드",
@@ -1511,7 +1522,7 @@
             "guide": [
                 "F8 키나 지급된 '마크동아리 통합 모험서'를 우클릭해 6개 카테고리 모드 가이드, 추천 초반·중반·후반 진행 방향, 실제 조합법·드롭 출처, 조작키 변경, 모드 설정창 바로가기를 이용할 수 있습니다.",
                 "처음 월드에 접속하는 친구는 보호되는 안내 마을에서 시작해 4개 모드 안내소와 체험 공간을 둘러본 뒤 북쪽 에메랄드 아치 야생 포털로 안전하게 출발합니다.",
-                "기존 플레이어의 생존 위치는 그대로 유지되며, 안내 마을을 구경하고 싶을 때는 채팅에 '/dongari_guide sanctuary'를 입력해 방문할 수 있습니다."
+                "안내 마을 입장 또는 보급함 우클릭 시 1인 1회 기초 장비(가죽 갑옷 세트·나무 도구 3종·돌 롱소드)가 지급되며, 기존 플레이어는 야생 포털 통과 시 원래 생존 좌표로 안전하게 복귀합니다."
             ]
         }
     ],
