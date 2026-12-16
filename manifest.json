@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.1",
+    "packVersion": "1.12.2",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,6 +10,14 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes": [
+        {
+            "version": "1.12.2",
+            "date": "2026-12-16",
+            "title": "안내 마을 접속·왕복 차원 이동 서버 크래시 긴급 수정",
+            "items": [
+                "[서버 안정성 긴급 수정] 접속 직후(placeNewPlayer 완료 전) 동기 차원 이동으로 안내 마을과 오버월드에 플레이어가 중복 등록되어 재방문·포털 통과 시 서버가 멈추던 문제를 2틱 지연 이동 처리로 완전히 해결했습니다."
+            ]
+        },
         {
             "version": "1.12.1",
             "date": "2026-12-16",
@@ -1508,9 +1516,9 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.1+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.1%2B26.3.jar",
-            "size": 148537,
+            "file": "dongari-guide-1.0.2+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.2%2B26.3.jar",
+            "size": 149259,
             "category": "편의 · 최적화",
             "name": "동아리 통합 가이드 (안내 마을)",
             "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 설정 및 초보자 안내 마을·야생 포털 모드",
