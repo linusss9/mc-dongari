@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.2",
+    "packVersion": "1.12.3",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,6 +10,16 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes": [
+        {
+            "version": "1.12.3",
+            "date": "2026-12-19",
+            "title": "주민 군단 Alpha 5 교체 · Villager Guards 제거 · 안정성 가드 이관",
+            "items": [
+                "[모드 교체] 기존 동아리 주민 군단(한옥편)을 원본 1:1 이식판 VillagerMod 26.3 Alpha 5(OP 전용 · R 홀드 휠 · 한글 채팅 명령 · 실이동 건축/입고/장비 지급 · 안내 마을 보호 · 비-OP 단축키 간섭 차단)로 교체했습니다.",
+                "[모드 정리] Villager Guards(마을 경비병) 모드를 모드팩에서 제거했습니다.",
+                "[안내 마을·안정성] dongari-guide 1.0.4+26.3에 Iris+Hold My Items 호환 가드와 기본 단축키 자동 정리를 이관하고, 안내 마을·통합 가이드에서 경비병 문구를 정리했습니다."
+            ]
+        },
         {
             "version": "1.12.2",
             "date": "2026-12-16",
@@ -1060,24 +1070,7 @@
             "guide": [
                 "5일마다 밤이 되면 대규모 연합 습격(좀비·스켈레톤·약탈자·얼음술사·파괴수)이 우리 동네로 몰려옵니다.",
                 "습격의 밤에는 침대로 잠을 자서 넘길 수 없으며, 호드 좀비는 서로 목마를 타고 벽을 기어오릅니다.",
-                "벽 위쪽에 턱(처마)을 만들고 경비병·친구들과 함께 동네를 방어해 보세요!"
-            ]
-        },
-        {
-            "file": "villager-guards-1.2.0.jar",
-            "url": "https://cdn.modrinth.com/data/SJq1tpNO/versions/51yjXquZ/villager-guards-1.2.0.jar",
-            "size": 6082435,
-            "category": "기지방어 · 습격",
-            "name": "Villager Guards",
-            "desc": "주민에게 검·창·활을 던져 경비병으로 고용해 동네를 함께 방어",
-            "keys": [
-                "Q (던지기)|주민 앞에 무기 던져 경비병 고용",
-                "/function villager_guards:config|경비병 설정 메뉴 (OP)"
-            ],
-            "guide": [
-                "무기 대장장이(숫돌) 앞에 철 검 → 검사 경비병 / 철 창 → 창병 경비병으로 전직합니다.",
-                "화살 제조인(화살 작업대) 앞에 활 → 궁수 경비병으로 전직합니다.",
-                "경비병 발밑에 좋은 갑옷이나 불사의 토템을 던져주면 직접 장착하며, 습격 좀비와 얼음술사를 함께 막아줍니다."
+                "벽 위쪽에 턱(처마)을 만들고 친구들과 함께 동네를 방어해 보세요!"
             ]
         },
         {
@@ -1160,7 +1153,7 @@
             ],
             "guide": [
                 "성기사(전투망치·방패·도발/보호막)와 사제(지팡이·광역 힐·버프) 역할을 맡을 수 있습니다.",
-                "친구들과 대규모 습격을 막을 때 힐러가 아군과 경비병을 치유해 주면 생존력이 대폭 올라갑니다!"
+                "친구들과 대규모 습격을 막을 때 힐러가 아군을 치유해 주면 생존력이 대폭 올라갑니다!"
             ]
         },
         {
@@ -1479,22 +1472,21 @@
             "desc": "Effectual 구동을 위한 필수 핵심 라이브러리"
         },
         {
-            "file": "dongari-legion-1.1.5+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-legion-1.1.5%2B26.3.jar",
-            "size": 171179,
+            "file": "VillagerMod-26.3-alpha5.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/VillagerMod-26.3-alpha5.jar",
+            "size": 131268,
             "category": "기지방어 · 습격",
-            "name": "동아리 주민 군단 (한옥편)",
-            "desc": "마을 주민을 지휘해 채집·상자 보관·한옥 4종 건축·장비 착용·포털 동행을 수행하는 자체 제작 26.3 모드",
+            "name": "주민 군단 (VillagerMod Alpha 5 · OP 전용)",
+            "desc": "원본 1.20.1 주민 군단의 26.3 이식판 — OP 전용 지휘 휠·한글 채팅 명령·실이동 채집/건축/원정",
             "keys": [
-                "V (길게 누르기)|주민 군단 명령 휠 열기 (한옥 4종 선택 포함)",
-                "J|주민 군단 현황 화면 (역할·가방·소환·해제)",
-                "/legion help|군단 슬래시 명령어 안내"
+                "R (길게 누르기)|주민 지휘 원형 휠 열기 (OP 전용 · 키 설정 '주민 군대'에서 변경 가능)",
+                "K / J / O|주민 관리(장비·가방·따라 보기) / 원정 진행 / 엔드 무장 설정 (OP 전용)",
+                "/army help / 한글 채팅|주민 집합·나를 따르라·기초 자원 케와·자원 가져와 등 원본 명령 지원 (OP 전용)"
             ],
             "guide": [
-                "V 키를 누른 채 마우스로 명령(주민 집합·나를 따르라·기초 자원 채집·자원 상자 보관·한옥 짓기·장비 나눠줘·정지·재개)을 골라 키를 떼면 즉시 실행됩니다.",
-                "채팅에 '주민 집합', '나를 따르라', '기초 자원 케와', '자원 가져와', '한옥 지어줘', '장비 나눠줘', '정지', '재개' 또는 '!집합'/'!따라와'/'!채집'/'!보관'/'!무장'/'!정지'/'!재개'를 입력해도 동작합니다.",
-                "한옥 4종(초가 사랑채 · 한옥 망루 · 2층 한옥 저택 · 한옥 병영)은 빈 터에서 착공하며 상자·침대 등 기존 보관 블록을 보호합니다. 고용한 Villager Guards 경비병은 군단에 편입되지 않고 안전하게 유지됩니다.",
-                "v1.11.6 최초 실행 시 팩 전체 단축키 충돌을 막기 위해 1회 기본 키 일괄 정리를 수행하며, 마커 기록 이후 실행부터는 플레이어가 변경한 키 설정을 덮어쓰지 않고 유지합니다."
+                "OP(관리자) 전용 모드입니다. 일반 플레이어는 R(허리띠 교체)·K(셰이더 토글) 단축키 간섭 없이 기존 키를 그대로 사용할 수 있습니다.",
+                "OP는 R 키를 길게 눌러 원형 명령 휠로 지휘하거나 '주민 집합', '기초 자원 케와', '자원 가져와', '깔@롱한 집 하나 지어줘', '장비 나눠줘' 같은 원본 한글 채팅 명령을 사용할 수 있습니다.",
+                "안내 마을(dongari_guide:sanctuary) 보호 구역에서는 오작동 방지를 위해 주민 군단 명령이 자동 차단됩니다."
             ]
         },
         {
@@ -1516,9 +1508,9 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.2+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.2%2B26.3.jar",
-            "size": 149259,
+            "file": "dongari-guide-1.0.4+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.4%2B26.3.jar",
+            "size": 158948,
             "category": "편의 · 최적화",
             "name": "동아리 통합 가이드 (안내 마을)",
             "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 설정 및 초보자 안내 마을·야생 포털 모드",
