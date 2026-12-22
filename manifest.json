@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.3",
+    "packVersion": "1.12.4",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,6 +10,17 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes": [
+        {
+            "version": "1.12.4",
+            "date": "2026-12-22",
+            "title": "인벤토리 자동 정리 · 원거리 지형(Distant Horizons) 추가 및 습격 주기 14일 완화",
+            "items": [
+                "[편의] Inventory Sorting(3.0.4+mc26.3) 추가 — 상자·인벤토리·통·셜커에 정렬 버튼 및 마우스 휠 클릭 자동 정리 지원",
+                "[그래픽] Distant Horizons(3.4.1-26.3) 추가 — 서버·클라이언트 연동 원거리 지형 LOD 렌더링 및 Iris 셰이더 호환 (서버 CPU·대역폭 최적화 적용)",
+                "[한국어 완역 · 가이드] 신규 모드 2종 및 내장 meza_core 누락·영문 항목 전수 번역(McDongari_Korean_v1.zip 69개 네임스페이스 · 5,764개 항목, 기존 포맷 지정자 버그 1건 교정) 및 통합 가이드(dongari-guide 1.0.5+26.3) 반영",
+                "[습격 밸런스] Undead Nights 습격 유예 및 반복 주기를 5일 → 14일로 완화했습니다."
+            ]
+        },
         {
             "version": "1.12.3",
             "date": "2026-12-19",
@@ -1061,14 +1072,14 @@
             "size": 1396317,
             "category": "기지방어 · 습격",
             "name": "Undead Nights",
-            "desc": "5일마다 밤에 대규모 연합 습격(좀비·스켈레톤·약탈자·얼음술사·파괴수)",
+            "desc": "14일마다 밤에 대규모 연합 습격(좀비·스켈레톤·약탈자·얼음술사·파괴수)",
             "keys": [
                 "/undeadnights status|다음 습격까지 남은 일수 확인",
                 "/undeadnights spawn_horde|즉시 습격 소환 (OP)",
                 "/undeadnights horde_mobs remove_all|습격 몹 정리 (OP)"
             ],
             "guide": [
-                "5일마다 밤이 되면 대규모 연합 습격(좀비·스켈레톤·약탈자·얼음술사·파괴수)이 우리 동네로 몰려옵니다.",
+                "14일마다 밤이 되면 대규모 연합 습격(좀비·스켈레톤·약탈자·얼음술사·파괴수)이 우리 동네로 몰려옵니다.",
                 "습격의 밤에는 침대로 잠을 자서 넘길 수 없으며, 호드 좀비는 서로 목마를 타고 벽을 기어오릅니다.",
                 "벽 위쪽에 턱(처마)을 만들고 친구들과 함께 동네를 방어해 보세요!"
             ]
@@ -1508,9 +1519,9 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.4+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.4%2B26.3.jar",
-            "size": 158948,
+            "file": "dongari-guide-1.0.5+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.5%2B26.3.jar",
+            "size": 159807,
             "category": "편의 · 최적화",
             "name": "동아리 통합 가이드 (안내 마을)",
             "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 설정 및 초보자 안내 마을·야생 포털 모드",
@@ -1523,6 +1534,39 @@
                 "F8 키나 지급된 '마크동아리 통합 모험서'를 우클릭해 6개 카테고리 모드 가이드, 추천 초반·중반·후반 진행 방향, 실제 조합법·드롭 출처, 조작키 변경, 모드 설정창 바로가기를 이용할 수 있습니다.",
                 "처음 월드에 접속하는 친구는 보호되는 안내 마을에서 시작해 4개 모드 안내소와 체험 공간을 둘러본 뒤 북쪽 에메랄드 아치 야생 포털로 안전하게 출발합니다.",
                 "안내 마을 입장 또는 보급함 우클릭 시 1인 1회 기초 장비(가죽 갑옷 세트·나무 도구 3종·돌 롱소드)가 지급되며, 기존 플레이어는 야생 포털 통과 시 원래 생존 좌표로 안전하게 복귀합니다."
+            ]
+        },
+        {
+            "file": "inventorysorter-fabric-3.0.4+mc26.3.jar",
+            "url": "https://cdn.modrinth.com/data/5ibSyLAz/versions/5xmlkxER/inventorysorter-fabric-3.0.4%2Bmc26.3.jar",
+            "size": 3806411,
+            "category": "편의 · 최적화",
+            "name": "Inventory Sorting (인벤토리·상자 자동 정리)",
+            "desc": "상자·인벤토리·통·셜커 상자를 정렬 버튼이나 마우스 휠 클릭 한 번으로 깔끔하게 정리",
+            "keys": [
+                "정렬 버튼 클릭|상자·인벤토리·통·셜커 즉시 정렬",
+                "마우스 휠 클릭|커서가 올라간 창 아이템 자동 정렬·합치기",
+                "더블 클릭|빈 슬롯 더블 클릭으로 빠른 정렬"
+            ],
+            "guide": [
+                "기존 Mouse Tweaks 드래그 정리와 함께 동작하며, 이름·카테고리·모드·ID 순으로 정렬 기준을 바꿀 수 있습니다.",
+                "기본 단축키 P는 소셜 화면과 겹칠 수 있으니, 인벤토리 안의 정렬 버튼이나 마우스 휠 클릭 사용을 추천합니다."
+            ]
+        },
+        {
+            "file": "DistantHorizons-3.4.1-26.3-fabric-neoforge.jar",
+            "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/IhoXrCRh/DistantHorizons-3.4.1-26.3-fabric-neoforge.jar",
+            "size": 29704393,
+            "category": "그래픽 · 연출",
+            "name": "Distant Horizons (원거리 지형 LOD)",
+            "desc": "서버 연동으로 먼 산맥·바다·지형을 저비용 원거리 지형(LOD)으로 그려 시야를 대폭 확장",
+            "keys": [
+                "모드 메뉴 → Distant Horizons|LOD 거리·품질·성능 세부 설정",
+                "I / K|Iris 셰이더 전환·끄기 (DH와 자동 연동)"
+            ],
+            "guide": [
+                "서버가 원거리 지형(LOD) 데이터를 전송하므로 가 보지 않은 먼 지형도 처음부터 자연스럽게 보입니다.",
+                "Complementary Reimagined 등 셰이더와 OpenGL 모드로 자동 연동되며, 저사양 PC에서는 설정에서 LOD 거리나 품질을 한 단계 낮추면 부드럽게 즐길 수 있습니다."
             ]
         }
     ],
@@ -1550,7 +1594,7 @@
         {
             "file": "McDongari_Korean_v1.zip",
             "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-            "size": 213347
+            "size": 234557
         }
     ],
     "shaderLangPack": {
