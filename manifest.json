@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.4",
+    "packVersion": "1.12.5",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,6 +10,16 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes": [
+        {
+            "version": "1.12.5",
+            "date": "2026-12-22",
+            "title": "바닐라 바이옴 디테일 강화(Geophilic) 추가 · Distant Horizons 연동",
+            "items": [
+                "[지형 · 탐험] Geophilic(v3.7) 추가 — 바닐라 지형 높낮이를 유지하면서 숲·쓰러진 통나무·이끼 바위·덤불 등 자연 바이옴 디테일을 강화해 Distant Horizons 원거리 시야와 자연스럽게 어우러집니다.",
+                "[기존 월드 호환] 이미 탐험한 지역은 그대로 보존되며, 새로 탐험하는 청크부터 Geophilic 자연 지형과 Distant Horizons LOD가 함께 적용됩니다.",
+                "[통합 가이드] dongari-guide 1.0.6+26.3에 Geophilic 가이드 항목을 추가했습니다."
+            ]
+        },
         {
             "version": "1.12.4",
             "date": "2026-12-22",
@@ -1519,9 +1529,9 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.5+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.5%2B26.3.jar",
-            "size": 159807,
+            "file": "dongari-guide-1.0.6+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.6%2B26.3.jar",
+            "size": 160249,
             "category": "편의 · 최적화",
             "name": "동아리 통합 가이드 (안내 마을)",
             "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 설정 및 초보자 안내 마을·야생 포털 모드",
@@ -1567,6 +1577,21 @@
             "guide": [
                 "서버가 원거리 지형(LOD) 데이터를 전송하므로 가 보지 않은 먼 지형도 처음부터 자연스럽게 보입니다.",
                 "Complementary Reimagined 등 셰이더와 OpenGL 모드로 자동 연동되며, 저사양 PC에서는 설정에서 LOD 거리나 품질을 한 단계 낮추면 부드럽게 즐길 수 있습니다."
+            ]
+        },
+        {
+            "file": "Geophilic v3.7.mod.jar",
+            "url": "https://cdn.modrinth.com/data/hl5OLM95/versions/5kFV8CEz/Geophilic%20v3.7.mod.jar",
+            "size": 1115993,
+            "category": "그래픽 · 연출",
+            "name": "Geophilic (바닐라 바이옴 디테일 강화)",
+            "desc": "바닐라 지형 높낮이를 유지하면서 숲·쓰러진 나무·이끼 바위·덤불 등 자연 바이옴 디테일 강화",
+            "keys": [
+                "자동 적용|별도 단축키 없이 신규 오버월드 청크에 자동 반영"
+            ],
+            "guide": [
+                "Distant Horizons 원거리 지형과 함께 사용하면 먼 산·숲의 실루엣과 근거리 디테일이 자연스럽게 이어집니다.",
+                "기존에 탐험한 지역은 그대로 남으며, 새로 탐험하는 구역부터 Geophilic 지형이 생성됩니다."
             ]
         }
     ],
