@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.7",
+    "packVersion": "1.12.8",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,6 +10,18 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes": [
+        {
+            "version": "1.12.8",
+            "date": "2026-12-28",
+            "title": "Distant Horizons 3.5.0 · 해양/실제동물 · 판타지 몬스터 & A+B 습격 개편",
+            "items": [
+                "[원거리 지형 · 팝업 제거] Distant Horizons 3.5.0-26.3 업그레이드(VRAM 절감·원경 나무/구조물/식생 표현 개선) 및 자동 업데이트 팝업 비활성화(동아리 가이드+런처 이중 보호)",
+                "[바다 · 실제 동물] Wild Creatures 2.2.0(범고래·상어·게·해파리·악어·사슴·곰 등 23종, 생물 탐지 키 ; 재배치), Animal Garden 해양 3종(일각고래·하프물범·매너티), 서버 전용 Boids 2.0.0(물고기 군집 유영) 추가",
+                "[판타지 몬스터 · 보스] The Graveyard 4.0.0(+VillagersTradingPlus 1.1.0), Mutant Monsters 26.3.4, Variants&Ventures 1.0.31 추가",
+                "[A+B 습격 개편] 서버 전용 Warband 1.5.6(5개 우민 진영·분대 전술·복수전·90초 자동 복구 공성, 크리퍼 파괴·가축 학살 OFF) + Undead Nights 14일차 웨이브를 판타지 언데드 군단(구울·레버넌트·악몽·타락한 우민·바이옴 변종·돌연변이)으로 개편(Graveyard 자체 호드 OFF로 중복 방지)",
+                "[한국어 완역 · 가이드] 신규·변경 11개 네임스페이스 전수 번역·검증(McDongari_Korean_v1.zip 81개 모드 · 7,975개 항목) 및 dongari-guide 1.0.8+26.3 갱신"
+            ]
+        },
         {
             "version": "1.12.7",
             "date": "2026-12-27",
@@ -1549,24 +1561,6 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.7+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.7%2B26.3.jar",
-            "size": 161130,
-            "category": "편의 · 최적화",
-            "name": "동아리 통합 가이드 (안내 마을)",
-            "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 설정 및 초보자 안내 마을·야생 포털 모드",
-            "keys": [
-                "F8|통합 인게임 가이드 열기 (어느 차원에서든 가능)",
-                "모험서 우클릭|인벤토리 내 마크동아리 통합 모험서로 열기",
-                "/dongari_guide sanctuary|안내 마을(보호 구역) 방문 / wild 야생 이동"
-            ],
-            "guide": [
-                "F8 키나 지급된 '마크동아리 통합 모험서'를 우클릭해 6개 카테고리 모드 가이드, 추천 초반·중반·후반 진행 방향, 실제 조합법·드롭 출처, 조작키 변경, 모드 설정창 바로가기를 이용할 수 있습니다.",
-                "처음 월드에 접속하는 친구는 보호되는 안내 마을에서 시작해 4개 모드 안내소와 체험 공간을 둘러본 뒤 북쪽 에메랄드 아치 야생 포털로 안전하게 출발합니다.",
-                "안내 마을 입장 또는 보급함 우클릭 시 1인 1회 기초 장비(가죽 갑옷 세트·나무 도구 3종·돌 롱소드)가 지급되며, 기존 플레이어는 야생 포털 통과 시 원래 생존 좌표로 안전하게 복귀합니다."
-            ]
-        },
-        {
             "file": "inventorysorter-fabric-3.0.4+mc26.3.jar",
             "url": "https://cdn.modrinth.com/data/5ibSyLAz/versions/5xmlkxER/inventorysorter-fabric-3.0.4%2Bmc26.3.jar",
             "size": 3806411,
@@ -1581,22 +1575,6 @@
             "guide": [
                 "기존 Mouse Tweaks 드래그 정리와 함께 동작하며, 이름·카테고리·모드·ID 순으로 정렬 기준을 바꿀 수 있습니다.",
                 "기본 단축키 P는 소셜 화면과 겹칠 수 있으니, 인벤토리 안의 정렬 버튼이나 마우스 휠 클릭 사용을 추천합니다."
-            ]
-        },
-        {
-            "file": "DistantHorizons-3.4.1-26.3-fabric-neoforge.jar",
-            "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/IhoXrCRh/DistantHorizons-3.4.1-26.3-fabric-neoforge.jar",
-            "size": 29704393,
-            "category": "그래픽 · 연출",
-            "name": "Distant Horizons (원거리 지형 LOD)",
-            "desc": "서버 연동으로 먼 산맥·바다·지형을 저비용 원거리 지형(LOD)으로 그려 시야를 대폭 확장",
-            "keys": [
-                "모드 메뉴 → Distant Horizons|LOD 거리·품질·성능 세부 설정",
-                "I / K|Iris 셰이더 전환·끄기 (DH와 자동 연동)"
-            ],
-            "guide": [
-                "서버가 원거리 지형(LOD) 데이터를 전송하므로 가 보지 않은 먼 지형도 처음부터 자연스럽게 보입니다.",
-                "Complementary Reimagined 등 셰이더와 OpenGL 모드로 자동 연동되며, 저사양 PC에서는 설정에서 LOD 거리나 품질을 한 단계 낮추면 부드럽게 즐길 수 있습니다."
             ]
         },
         {
@@ -1642,6 +1620,133 @@
                 "기존에 탐험한 청크는 보존되며, 새 지역부터 시냇물과 호수가 생성됩니다.",
                 "보트로 물살을 거슬러 오르거나 낮은 폭포를 오를 수 있으며, Distant Horizons 원경에서도 강줄기가 표시됩니다."
             ]
+        },
+        {
+            "file": "dongari-guide-1.0.8+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.8%2B26.3.jar",
+            "size": 171350,
+            "category": "편의 · 최적화",
+            "name": "동아리 통합 가이드 (안내 마을)",
+            "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 설정 및 초보자 안내 마을·야생 포털 모드 (DH 자동 업데이트 차단·Wild Creatures 키 충돌 정리 포함)",
+            "keys": [
+                "F8|통합 인게임 가이드 열기 (어느 차원에서든 가능)"
+            ],
+            "guide": [
+                "신규 해양/야생동물, 판타지 몬스터, Warband·Undead Nights 개편 가이드가 추가되었습니다."
+            ]
+        },
+        {
+            "file": "DistantHorizons-3.5.0-26.3-fabric-neoforge.jar",
+            "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/XaC1n3Jz/DistantHorizons-3.5.0-26.3-fabric-neoforge.jar",
+            "size": 29802341,
+            "category": "그래픽 · 연출",
+            "name": "Distant Horizons (원거리 지형 LOD)",
+            "desc": "3.5.0 — VRAM 절감·원경 나무/구조물/식생 표현 개선 및 서버 연동 원거리 지형 LOD (자동 업데이트 팝업 비활성화)",
+            "keys": [
+                "모드 메뉴 → Distant Horizons|LOD 거리·품질·성능 세부 설정",
+                "I / K|Iris 셰이더 전환·끄기 (DH와 자동 연동)"
+            ],
+            "guide": [
+                "런처가 관리하는 버전과 어긋나지 않도록 자체 업데이트 알림은 자동으로 꺼집니다."
+            ]
+        },
+        {
+            "file": "wildcreatures-fabric-26.3-2.2.0.jar",
+            "url": "https://mediafilez.forgecdn.net/files/10196/833/wildcreatures-fabric-26.3-2.2.0.jar",
+            "size": 936517,
+            "category": "야생동물 · 교감 · 목축",
+            "name": "Wild Creatures (범고래·상어·야생동물)",
+            "desc": "범고래·상어·게·해파리·홍합·악어·수달·사슴·곰·고릴라 등 23종 야생동물 및 전리품 장비 추가",
+            "keys": [
+                "; (세미콜론)|반경 64칸 내 생물 탐지 (기존 K 키 충돌 방지 재배치)"
+            ],
+            "guide": [
+                "바다에서 범고래·상어·해파리를 만나고 상어 이빨 화살·악어 비늘 갑옷 등을 제작할 수 있습니다."
+            ]
+        },
+        {
+            "file": "animalgarden-narwhal-1.0.1-fabric-26.3-0.161.0.jar",
+            "url": "https://cdn.modrinth.com/data/L6u2gHW6/versions/jWrbAR3n/animalgarden-narwhal-1.0.1-fabric-26.3-0.161.0.jar",
+            "size": 365705,
+            "category": "야생동물 · 교감 · 목축",
+            "name": "Animal Garden: 일각고래",
+            "desc": "얼어붙은 바다 바이옴에 일각고래(Narwhal) 추가",
+            "keys": [],
+            "guide": [
+                "얼어붙은 바다를 탐험하면 일각고래를 만날 수 있습니다."
+            ]
+        },
+        {
+            "file": "animalgarden-harpseal-1.0.1-fabric-26.3-0.161.0.jar",
+            "url": "https://cdn.modrinth.com/data/NvaiT3Fr/versions/O0BqksfF/animalgarden-harpseal-1.0.1-fabric-26.3-0.161.0.jar",
+            "size": 625338,
+            "category": "야생동물 · 교감 · 목축",
+            "name": "Animal Garden: 하프물범",
+            "desc": "얼어붙은 바다 바이옴에 길들일 수 있는 하프물범 추가",
+            "keys": [],
+            "guide": [
+                "얼어붙은 바다에서 하프물범을 만나고 교감할 수 있습니다."
+            ]
+        },
+        {
+            "file": "animalgarden-manatee-1.0.2-fabric-26.3-0.161.0.jar",
+            "url": "https://cdn.modrinth.com/data/XzTcXQrj/versions/N0r9Xbgz/animalgarden-manatee-1.0.2-fabric-26.3-0.161.0.jar",
+            "size": 98530,
+            "category": "야생동물 · 교감 · 목축",
+            "name": "Animal Garden: 매너티",
+            "desc": "온난한 연안 바다에 온순한 매너티(바다소) 추가",
+            "keys": [],
+            "guide": [
+                "따뜻한 바다 연안에서 매너티를 관찰할 수 있습니다."
+            ]
+        },
+        {
+            "file": "villagertradingplus-fabric-mc26.3-1.1.0.jar",
+            "url": "https://cdn.modrinth.com/data/DhOXUfnP/versions/uut3GStm/villagertradingplus-fabric-mc26.3-1.1.0.jar",
+            "size": 266767,
+            "category": "라이브러리",
+            "name": "VillagersTradingPlus",
+            "desc": "The Graveyard 필수 거래 확장 라이브러리",
+            "keys": [],
+            "guide": [
+                "The Graveyard 모드의 필수 의존 라이브러리입니다."
+            ]
+        },
+        {
+            "file": "graveyard-FABRIC-4.0.0+mc26.3.jar",
+            "url": "https://cdn.modrinth.com/data/QivVPB8W/versions/yeFv1Dnk/graveyard-FABRIC-4.0.0%2Bmc26.3.jar",
+            "size": 11132850,
+            "category": "전투 · RPG · 습격",
+            "name": "The Graveyard (다크 판타지 언데드·보스)",
+            "desc": "구울·레버넌트·악몽·타락한 우민·지하 묘지·폐허 마을 및 리치/타락한 챔피언 보스전 추가",
+            "keys": [],
+            "guide": [
+                "자체 야간 호드는 꺼져 있으며 Undead Nights 14일차 대침공 웨이브에 합류합니다."
+            ]
+        },
+        {
+            "file": "mutantmonsters-v26.3.4-mc26.3.x+fabric.jar",
+            "url": "https://cdn.modrinth.com/data/derP0ten/versions/rSpVjOg8/mutantmonsters-v26.3.4-mc26.3.x%2Bfabric.jar",
+            "size": 1369782,
+            "category": "전투 · RPG · 습격",
+            "name": "Mutant Monsters (돌연변이 중간보스)",
+            "desc": "돌연변이 좀비·스켈레톤·크리퍼·엔더맨 및 전용 전리품 장비 추가",
+            "keys": [],
+            "guide": [
+                "돌연변이 좀비는 불로 마무리하지 않으면 부활할 수 있습니다."
+            ]
+        },
+        {
+            "file": "variantsandventures-fabric-1.0.31+mc26.3.jar",
+            "url": "https://cdn.modrinth.com/data/lNDRiXkY/versions/jkUCWYyv/variantsandventures-fabric-1.0.31%2Bmc26.3.jar",
+            "size": 1140859,
+            "category": "전투 · RPG · 습격",
+            "name": "Variants&Ventures (바이옴별 언데드 변종)",
+            "desc": "설원 젤리드·따뜻한 바다 머크·정글 시켓/버던트 등 바이옴 맞춤형 언데드 변종 추가",
+            "keys": [],
+            "guide": [
+                "Undead Nights 14일차 대침공 웨이브에도 바이옴 변종이 함께 등장합니다."
+            ]
         }
     ],
     "resourcePacks": [
@@ -1668,7 +1773,7 @@
         {
             "file": "McDongari_Korean_v1.zip",
             "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-            "size": 266898
+            "size": 287701
         }
     ],
     "shaderLangPack": {
