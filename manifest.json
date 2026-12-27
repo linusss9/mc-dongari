@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.6",
+    "packVersion": "1.12.7",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,6 +10,16 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "patchNotes": [
+        {
+            "version": "1.12.7",
+            "date": "2026-12-27",
+            "title": "날씨 유리(Weather Glass) · 흐르는 시냇물(Streams Reflowing) 추가",
+            "items": [
+                "[그래픽 · 연출] Weather Glass(0.6.2-26.3-fabric, 클라이언트 전용) 추가 — 비·눈·모래폭풍에 따라 유리창에 흐르는 빗방울·서리·모래·입김 효과를 표시합니다.",
+                "[지형 · 탐험] Streams Reflowing(3.0.0-pre218, 26.3 Fabric) 추가 — 지형 등고선을 따라 흐르는 시냇물·고도별 호수·바다로 이어지는 강을 생성하며 Geophilic·Distant Horizons 원경과 연동됩니다(신규 청크부터 생성, 기존 청크 보존).",
+                "[한국어 완역 · 가이드] 신규 모드 2종 1,113개 키 전체 한국어 번역 반영(McDongari_Korean_v1.zip 71개 네임스페이스 · 6,877개 항목) 및 통합 가이드(dongari-guide 1.0.7+26.3) 갱신"
+            ]
+        },
         {
             "version": "1.12.6",
             "date": "2026-12-22",
@@ -1539,9 +1549,9 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.6+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.6%2B26.3.jar",
-            "size": 160249,
+            "file": "dongari-guide-1.0.7+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.7%2B26.3.jar",
+            "size": 161130,
             "category": "편의 · 최적화",
             "name": "동아리 통합 가이드 (안내 마을)",
             "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 설정 및 초보자 안내 마을·야생 포털 모드",
@@ -1603,6 +1613,35 @@
                 "Distant Horizons 원거리 지형과 함께 사용하면 먼 산·숲의 실루엣과 근거리 디테일이 자연스럽게 이어집니다.",
                 "기존에 탐험한 지역은 그대로 남으며, 새로 탐험하는 구역부터 Geophilic 지형이 생성됩니다."
             ]
+        },
+        {
+            "file": "weatherglass-0.6.2-26.3-fabric.jar",
+            "url": "https://mediafilez.forgecdn.net/files/9613/436/weatherglass-0.6.2-26.3-fabric.jar",
+            "size": 640601,
+            "category": "그래픽 · 연출",
+            "name": "Weather Glass (날씨 유리 효과)",
+            "desc": "비·눈·모래폭풍에 따라 유리창에 흐르는 빗방울·서리·눈송이·모래·입김 효과 표시 (클라이언트 전용)",
+            "keys": [
+                "자동 적용|별도 단축키 없이 유리 블록·유리판·색유리·차광 유리에 자동 반영"
+            ],
+            "guide": [
+                "Mod Menu 또는 F8(통합 가이드) → 모드 설정에서 효과 양·스타일·서리/입김 강도를 조절할 수 있습니다."
+            ]
+        },
+        {
+            "file": "StreamsReflowing-26.3-fabric-3.0.0-pre218.jar",
+            "url": "https://cdn.modrinth.com/data/oLS8HdJ1/versions/C2EcY1bO/StreamsReflowing-26.3-fabric-3.0.0-pre218.jar",
+            "size": 12970862,
+            "category": "그래픽 · 연출",
+            "name": "Streams Reflowing (흐르는 시냇물·강)",
+            "desc": "지형 등고선을 따라 흐르는 시냇물·고도별 호수·바다로 이어지는 강 생성 (Geophilic·Distant Horizons 호환)",
+            "keys": [
+                "자동 적용|신규 생성 오버월드 청크부터 지형을 따라 흐르는 시냇물과 호수 생성"
+            ],
+            "guide": [
+                "기존에 탐험한 청크는 보존되며, 새 지역부터 시냇물과 호수가 생성됩니다.",
+                "보트로 물살을 거슬러 오르거나 낮은 폭포를 오를 수 있으며, Distant Horizons 원경에서도 강줄기가 표시됩니다."
+            ]
         }
     ],
     "resourcePacks": [
@@ -1629,7 +1668,7 @@
         {
             "file": "McDongari_Korean_v1.zip",
             "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-            "size": 234557
+            "size": 266898
         }
     ],
     "shaderLangPack": {
