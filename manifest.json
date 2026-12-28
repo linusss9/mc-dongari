@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.10",
+    "packVersion": "1.12.11",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,13 +10,24 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "launcherUpdate": {
-        "version": "1.2.1",
+        "version": "1.2.2",
         "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/bin/McDongariLauncher.exe",
-        "size": 406016,
-        "sha256": "56635b71c1081f6653e148c4bdb35746e84a68db2b5f430c395a2492bde4592a",
-        "notes": "4단계 사양 프리셋(KJ Foliage · FWA · Rustling Leaves 자동 연동) 및 판타지 월드 조합 2 지원"
+        "size": 413184,
+        "sha256": "d380b97d13f879fd74bd5c43ef0ffedfe4d638bfac105a9f79918f5047d937e4",
+        "notes": "Iris 그림자 거리(8/8/12/16) · Wavify(보트 물살 중복 제거) · Wakes 4단계 프리셋 연동 및 풀 최적화 지원"
     },
     "patchNotes": [
+        {
+            "version": "1.12.11",
+            "date": "2026-12-28",
+            "title": "클라이언트·서버 풀 최적화 패키지 (C) 적용 및 런처 v1.2.2 프리셋 확장",
+            "items": [
+                "[클라이언트 최적화] ScalableLux(병렬 광원) · Particle Core(입자 컬링·비동기 틱) · Ixeris(입력 스터터 완화) 추가 및 ImmediatelyFast 1.17.2 업데이트",
+                "[런처 v1.2.2 프리셋 고도화] Iris 그림자 거리(8/8/12/16) · Wavify 품질 및 보트 물살 자동 OFF(Wakes 중복 방지) · Wakes 해상도/입자 4단계 자동 연동",
+                "[서버 최적화] VMP · Alternate Current 추가, Distant Horizons 서버 스레드 상향(2→4·75%·적응형 전송), OpenJDK 25 세대형 ZGC 적용",
+                "[한국어 완역 · 가이드] McDongari_Korean_v1.zip 101개 네임스페이스 · 11,223개 항목 완역 및 dongari-guide 1.0.12+26.3 갱신"
+            ]
+        },
         {
             "version": "1.12.10",
             "date": "2026-12-28",
@@ -605,9 +616,9 @@
             ]
         },
         {
-            "file": "ImmediatelyFast-Fabric-1.17.1+26.3.jar",
-            "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/3MP9UR23/ImmediatelyFast-Fabric-1.17.1%2B26.3.jar",
-            "size": 99586,
+            "file": "ImmediatelyFast-Fabric-1.17.2+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/T5V2fmpY/ImmediatelyFast-Fabric-1.17.2%2B26.3.jar",
+            "size": 107560,
             "category": "편의 · 최적화",
             "name": "ImmediatelyFast",
             "desc": "몹·표지판·상자·HUD 등 즉시 렌더링 성능 가속",
@@ -1766,9 +1777,9 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.11+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.11+26.3.jar",
-            "size": 177468,
+            "file": "dongari-guide-1.0.12+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.12+26.3.jar",
+            "size": 177558,
             "category": "편의 · 최적화",
             "name": "동아리 통합 가이드 (안내 마을)",
             "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 충돌 정리(v3: KJ Foliage [ 키) 및 안내 마을 모드",
@@ -1944,6 +1955,42 @@
             "guide": [
                 "셰이더 사용 시 물살이 가려지면 Mod Menu → Wakes에서 '셰이더 수면 높이 오프셋'을 조절하세요."
             ]
+        },
+        {
+            "file": "ScalableLux-fabric-mc26.3-0.3.0-alpha.0.7-all.jar",
+            "url": "https://cdn.modrinth.com/data/Ps1zyz6x/versions/Rk0njkTn/ScalableLux-fabric-mc26.3-0.3.0-alpha.0.7-all.jar",
+            "size": 192490,
+            "category": "성능 · 최적화",
+            "name": "ScalableLux (병렬 광원 최적화)",
+            "desc": "청크 광원 계산을 병렬화해 빠른 이동·건축 시 광원 갱신 렉을 크게 줄입니다.",
+            "keys": [],
+            "guide": [
+                "자동으로 동작하는 최적화 모드입니다."
+            ]
+        },
+        {
+            "file": "particle_core-0.3.3+fix1+26.2.jar",
+            "url": "https://cdn.modrinth.com/data/RSeLon5O/versions/NPLw1nMG/particle_core-0.3.3%2Bfix1%2B26.2.jar",
+            "size": 141191,
+            "category": "성능 · 최적화",
+            "name": "Particle Core (입자 컬링·최적화)",
+            "desc": "화면 밖 입자 컬링·비동기 입자 틱으로 비/낙엽/물보라 입자 FPS 저하를 완화합니다.",
+            "keys": [],
+            "guide": [
+                "Mod Menu → Particle Core에서 컬링 방식과 종류별 입자 비율을 조절할 수 있습니다."
+            ]
+        },
+        {
+            "file": "Ixeris-4.7.1+26.3-fabric.jar",
+            "url": "https://cdn.modrinth.com/data/p8RJPJIC/versions/YamXTvZD/Ixeris-4.7.1%2B26.3-fabric.jar",
+            "size": 768962,
+            "category": "성능 · 최적화",
+            "name": "Ixeris (입력·프레임 스터터 완화)",
+            "desc": "마우스/창 입력 이벤트 폴링을 별도 스레드로 분리해 미세 끊김(스터터)을 줄입니다.",
+            "keys": [],
+            "guide": [
+                "자동으로 동작하는 최적화 모드입니다."
+            ]
         }
     ],
     "resourcePacks": [
@@ -1970,7 +2017,7 @@
         {
             "file": "McDongari_Korean_v1.zip",
             "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-            "size": 348548
+            "size": 350265
         }
     ],
     "shaderLangPack": {
