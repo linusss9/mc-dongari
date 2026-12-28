@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.11",
+    "packVersion": "1.12.12",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,13 +10,24 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "launcherUpdate": {
-        "version": "1.2.2",
+        "version": "1.2.3",
         "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/bin/McDongariLauncher.exe",
-        "size": 413184,
-        "sha256": "d380b97d13f879fd74bd5c43ef0ffedfe4d638bfac105a9f79918f5047d937e4",
-        "notes": "Iris 그림자 거리(8/8/12/16) · Wavify(보트 물살 중복 제거) · Wakes 4단계 프리셋 연동 및 풀 최적화 지원"
+        "size": 414720,
+        "sha256": "88a887c8eede438b54a3c860d32590ba0da053e0c5ac3aab8aa1d7af2a4ce049",
+        "notes": "모드 유지형 FPS 복구: DH 3.5.0 텍스처/모델/중복 SSAO·AA OFF · KJ Foliage 거리 최적화 · 클라이언트 Java 25 ZGC 전환"
     },
     "patchNotes": [
+        {
+            "version": "1.12.12",
+            "date": "2026-12-29",
+            "title": "모드 유지형 FPS 복구 및 런처 v1.2.3 (DH 3.5.0 · KJ Foliage · ZGC)",
+            "items": [
+                "[원거리 지형(DH 3.5.0) 최적화] 모든 모드를 켠 채로 과부하 옵션(텍스처 LOD · 3D 블록 모델 · 중복 SSAO/AA)만 OFF하고 SINGLE_PASS 전환",
+                "[식생 · 사양 프리셋 리밸런싱] KJ Foliage(3~4청크) · 낙엽 그림자 OFF · 바이옴 혼합(2~3) · 그림자 거리(8/8/10/12) · Wakes(최고 SIXTEEN) 조정",
+                "[클라이언트 · 서버 CPU/GC 개선] 클라이언트 Java 25 ZGC 전환(-XX:+UseZGC)으로 G1GC 스터터 제거 및 서버 DH 스레드 절제(4→2 · 50%)",
+                "[단축키 버그 수정] dongari-guide 1.0.13+26.3 — KJ Foliage 설정 키(G→[) v4 재마이그레이션 적용"
+            ]
+        },
         {
             "version": "1.12.11",
             "date": "2026-12-28",
@@ -1777,12 +1788,12 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.12+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.12+26.3.jar",
-            "size": 177558,
+            "file": "dongari-guide-1.0.13+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.13+26.3.jar",
+            "size": 178034,
             "category": "편의 · 최적화",
             "name": "동아리 통합 가이드 (안내 마을)",
-            "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 충돌 정리(v3: KJ Foliage [ 키) 및 안내 마을 모드",
+            "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 충돌 정리(v4: KJ Foliage [ 키) 및 안내 마을 모드",
             "keys": [
                 "F8|통합 인게임 가이드 열기 (어느 차원에서든 가능)"
             ],
