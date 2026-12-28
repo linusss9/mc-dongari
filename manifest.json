@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.8",
+    "packVersion": "1.12.9",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,13 +10,26 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "launcherUpdate": {
-        "version": "1.2.0",
+        "version": "1.2.1",
         "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/bin/McDongariLauncher.exe",
-        "size": 395264,
-        "sha256": "1796864e0122726a550572d86008a01617c609a3e617dc6bd11dd21f78461969",
-        "notes": "런처 자체 자동 업데이트(셀프 업데이트) · 4단계 사양 프리셋 · 10GB 지원"
+        "size": 406016,
+        "sha256": "56635b71c1081f6653e148c4bdb35746e84a68db2b5f430c395a2492bde4592a",
+        "notes": "4단계 사양 프리셋(KJ Foliage · FWA · Rustling Leaves 자동 연동) 및 판타지 월드 조합 2 지원"
     },
     "patchNotes": [
+        {
+            "version": "1.12.9",
+            "date": "2026-12-28",
+            "title": "동화·마법 숲 하이판타지 월드 개편(조합 2) + KJ Foliage · FWA · Rustling Leaves",
+            "items": [
+                "[판타지 대륙 · 바이옴] Terralith 2.6.5 · Tectonic 3.0.32 · Biomes O' Plenty 26.3.0.0.22 추가 — 초대형 산맥·협곡·100+개 절경 바이옴·마법의 숲·라벤더 들판 (Serene Seasons 연동)",
+                "[판타지 구조물 · 하늘 부유섬] Dungeons and Taverns 6.2.0 · Towns and Towers 1.13.13 · MSS 2.3.1(하늘 부유섬) · Structory 1.3.18 추가",
+                "[네더 · 엔드 개편] Incendium Legacy 5.5.4(네더) · Stellarity 6.0.2(엔드) — 전 차원 판타지 바이옴·신전·전리품 대개편",
+                "[탐험 · 이동 편의] Waystones 26.3.0.4(순간이동 비석·공유 비석) · Nature's Compass 2.5.1(바이옴 찾기 나침반) 추가",
+                "[식생 · 월드 연출] KJ Foliage 2.0.0(3D 입체 풀, G→[ 재배치) · Fancy World Animations 1.3.15 · Rustling Leaves 2.9.4(물리 낙엽·계절 연동) + 4단계 프리셋 연동(런처 v1.2.1)",
+                "[한국어 완역 · 가이드] McDongari_Korean_v1.zip 98개 네임스페이스 · 11,045개 항목 완역 및 dongari-guide 1.0.10+26.3 갱신"
+            ]
+        },
         {
             "version": "1.12.8",
             "date": "2026-12-28",
@@ -1629,20 +1642,6 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.8+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.8%2B26.3.jar",
-            "size": 171350,
-            "category": "편의 · 최적화",
-            "name": "동아리 통합 가이드 (안내 마을)",
-            "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 설정 및 초보자 안내 마을·야생 포털 모드 (DH 자동 업데이트 차단·Wild Creatures 키 충돌 정리 포함)",
-            "keys": [
-                "F8|통합 인게임 가이드 열기 (어느 차원에서든 가능)"
-            ],
-            "guide": [
-                "신규 해양/야생동물, 판타지 몬스터, Warband·Undead Nights 개편 가이드가 추가되었습니다."
-            ]
-        },
-        {
             "file": "DistantHorizons-3.5.0-26.3-fabric-neoforge.jar",
             "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/XaC1n3Jz/DistantHorizons-3.5.0-26.3-fabric-neoforge.jar",
             "size": 29802341,
@@ -1754,6 +1753,162 @@
             "guide": [
                 "Undead Nights 14일차 대침공 웨이브에도 바이옴 변종이 함께 등장합니다."
             ]
+        },
+        {
+            "file": "dongari-guide-1.0.10+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.10+26.3.jar",
+            "size": 176697,
+            "category": "편의 · 최적화",
+            "name": "동아리 통합 가이드 (안내 마을)",
+            "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 충돌 정리(v3: KJ Foliage [ 키) 및 안내 마을 모드",
+            "keys": [
+                "F8|통합 인게임 가이드 열기 (어느 차원에서든 가능)"
+            ],
+            "guide": [
+                "KJ Foliage · Fancy World Animations · Rustling Leaves 가이드 및 키 충돌 정리가 추가되었습니다."
+            ]
+        },
+        {
+            "file": "kj-foliage-fabric-26.3-2.0.0.jar",
+            "url": "https://mediafilez.forgecdn.net/files/10000/379/kj-foliage-fabric-26.3-2.0.0.jar",
+            "size": 2039176,
+            "category": "그래픽 · 연출",
+            "name": "KJ Foliage (3D 입체 풀·식생)",
+            "desc": "바람에 흔들리고 밟으면 휘어지는 3D 입체 풀·식생 오버홀 (클라이언트 전용 · 사양 프리셋 자동 연동)",
+            "keys": [
+                "[ (왼쪽 대괄호)|KJ Foliage 설정 창 열기 (기존 G 키 충돌 방지 재배치)"
+            ],
+            "guide": [
+                "저사양 프리셋에서는 자동으로 꺼지며, 중/고/최고품질 프리셋에 맞춰 밀도·거리가 자동 조절됩니다."
+            ]
+        },
+        {
+            "file": "fwa+26.3-1.3.15.jar",
+            "url": "https://cdn.modrinth.com/data/IAzUFvS6/versions/LkxiwjWg/fwa%2B26.3-1.3.15.jar",
+            "size": 227633,
+            "category": "그래픽 · 연출",
+            "name": "Fancy World Animations (블록 애니메이션)",
+            "desc": "문·다락문·울타리 문·레버·버튼·주크박스·조각된 책장·상자·랜턴 부드러운 애니메이션 (클라이언트 전용)",
+            "keys": [
+                "자동 적용|Mod Menu → FWA 또는 런처 프리셋으로 거리 조절"
+            ],
+            "guide": [
+                "4단계 사양 프리셋에 따라 작동/상시 애니메이션 표시 거리 및 그림자 배율이 자동 설정됩니다."
+            ]
+        },
+        {
+            "file": "rustling_leaves-fabric-26.3-2.9.4.jar",
+            "url": "https://cdn.modrinth.com/data/Iawrz1d2/versions/o2QXPDdW/rustling_leaves-fabric-26.3-2.9.4.jar",
+            "size": 692054,
+            "category": "그래픽 · 연출",
+            "name": "Rustling Leaves (물리 낙엽·계절 연동)",
+            "desc": "물리 낙엽·밟아 헤치는 낙엽 더미·갈퀴질·돌풍·물 위 낙엽 및 Serene Seasons 계절 자동 연동",
+            "keys": [
+                "괭이/삽 우클릭|바닥 낙엽 더미 갈퀴질"
+            ],
+            "guide": [
+                "4단계 사양 프리셋에 맞춰 최대 낙엽 수(600 / 2000 / 5000 / 12000)와 반경이 자동 조절됩니다."
+            ]
+        },
+        {
+            "file": "BiomesOPlenty-fabric-26.3-26.3.0.0.22.jar",
+            "url": "https://cdn.modrinth.com/data/HXF82T3G/versions/YdMRZFee/BiomesOPlenty-fabric-26.3-26.3.0.0.22.jar",
+            "size": 23207891,
+            "category": "판타지 월드 · 바이옴",
+            "name": "Biomes O' Plenty (마법의 숲·신규 바이옴)",
+            "desc": "마법의 숲·라벤더 들판·수정 협곡 등 신규 나무·꽃·블록을 포함한 50+개 판타지 바이옴 추가 (Serene Seasons 계절 연동)",
+            "keys": [],
+            "guide": [
+                "자연의 나침반(Nature's Compass)으로 원하는 판타지 바이옴 방향을 바로 검색할 수 있습니다."
+            ]
+        },
+        {
+            "file": "TerraBlender-fabric-26.3-26.3.0.0.9.jar",
+            "url": "https://cdn.modrinth.com/data/kkmrDlKT/versions/xirJYe1V/TerraBlender-fabric-26.3-26.3.0.0.9.jar",
+            "size": 358202,
+            "category": "선행 라이브러리",
+            "name": "TerraBlender",
+            "desc": "Biomes O' Plenty 바이옴 호환 필수 라이브러리",
+            "keys": [],
+            "guide": [
+                "자동으로 동작하는 바이옴 등록 라이브러리입니다."
+            ]
+        },
+        {
+            "file": "waystones-fabric-26.3-26.3.0.4.jar",
+            "url": "https://cdn.modrinth.com/data/LOpKHB2A/versions/ErVJRuWP/waystones-fabric-26.3-26.3.0.4.jar",
+            "size": 1262628,
+            "category": "탐험 · 이동",
+            "name": "Waystones (순간이동 비석)",
+            "desc": "활성화한 비석 사이를 워프 스톤과 두루마리로 오가는 순간이동 네트워크 및 팀 공유 비석 지원",
+            "keys": [
+                "비석/워프 스톤 우클릭|목적지 순간이동 메뉴"
+            ],
+            "guide": [
+                "조합법은 인벤토리에서 JEI(R)로 확인하세요."
+            ]
+        },
+        {
+            "file": "balm-fabric-26.3-26.3.0.4.jar",
+            "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/Y4W5Ikou/balm-fabric-26.3-26.3.0.4.jar",
+            "size": 1216682,
+            "category": "선행 라이브러리",
+            "name": "Balm",
+            "desc": "Waystones 필수 크로스 플랫폼 라이브러리",
+            "keys": [],
+            "guide": [
+                "자동으로 동작하는 선행 라이브러리입니다."
+            ]
+        },
+        {
+            "file": "shogi-fabric-26.3-26.3.0.3.jar",
+            "url": "https://cdn.modrinth.com/data/bi4iCmsw/versions/9gkJoFhj/shogi-fabric-26.3-26.3.0.3.jar",
+            "size": 466899,
+            "category": "선행 라이브러리",
+            "name": "Shogi",
+            "desc": "Waystones 필수 라이브러리",
+            "keys": [],
+            "guide": [
+                "자동으로 동작하는 선행 라이브러리입니다."
+            ]
+        },
+        {
+            "file": "NaturesCompass-26.3-2.5.1-fabric.jar",
+            "url": "https://cdn.modrinth.com/data/fPetb5Kh/versions/pHan4UQ9/NaturesCompass-26.3-2.5.1-fabric.jar",
+            "size": 232647,
+            "category": "탐험 · 이동",
+            "name": "Nature's Compass (자연의 나침반)",
+            "desc": "Terralith · Biomes O' Plenty 등 원하는 바이옴의 방향과 거리를 검색해 안내하는 나침반",
+            "keys": [
+                "나침반 우클릭|바이옴 검색 및 추적"
+            ],
+            "guide": [
+                "조합법은 인벤토리에서 JEI(R)로 확인하세요."
+            ]
+        },
+        {
+            "file": "Stellarity-6.0.2.jar",
+            "url": "https://cdn.modrinth.com/data/bZgeDzN8/versions/XEEGudfy/Stellarity-6.0.2.jar",
+            "size": 12334234,
+            "category": "판타지 월드 · 차원",
+            "name": "Stellarity (엔드 판타지 대개편)",
+            "desc": "엔드 차원을 신비로운 판타지 바이옴·신전·전용 유물·장비·효과음으로 대개편",
+            "keys": [],
+            "guide": [
+                "엔드 포털 너머에서 완전히 달라진 판타지 신세계를 탐험할 수 있습니다."
+            ]
+        },
+        {
+            "file": "dungeons-and-taverns-6.2.0.jar",
+            "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/SeFWyzVX/dungeons-and-taverns-6.2.0.jar",
+            "size": 42569145,
+            "category": "판타지 월드 · 구조물",
+            "name": "Dungeons and Taverns (여관·던전·열쇠)",
+            "desc": "모험가 여관·성채·판타지 던전과 전용 열쇠·탐험가 지도를 월드 전역에 배치",
+            "keys": [],
+            "guide": [
+                "탐험 중 만나는 여관과 던전에서 전용 열쇠·전리품을 획득하세요."
+            ]
         }
     ],
     "resourcePacks": [
@@ -1780,7 +1935,7 @@
         {
             "file": "McDongari_Korean_v1.zip",
             "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-            "size": 287701
+            "size": 343983
         }
     ],
     "shaderLangPack": {
