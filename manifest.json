@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.9",
+    "packVersion": "1.12.10",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -17,6 +17,17 @@
         "notes": "4단계 사양 프리셋(KJ Foliage · FWA · Rustling Leaves 자동 연동) 및 판타지 월드 조합 2 지원"
     },
     "patchNotes": [
+        {
+            "version": "1.12.10",
+            "date": "2026-12-28",
+            "title": "파도·물살 연출(Wavify · Wakes) 추가 및 서버 청크 로딩 대폭 가속",
+            "items": [
+                "[바다 · 강 파도] Wavify 1.5.0(클라이언트 전용) 추가 — 해안선·바다·강 파도, 젖은 모래 효과, 파도 소리 및 주요 셰이더 자동 오프셋",
+                "[보트 · 수영 물살] Wakes 0.7.3+26.3(클라이언트 전용) 추가 — 보트·플레이어·몹 이동 시 자연스러운 물살(항적) 및 물보라",
+                "[서버 청크 로딩 가속] C2ME + ScalableLux + Noisiumed + Chunky + sync-chunk-writes=false 적용 준비 — 실전 테스트 1,521청크 13초 (최대 180.7 cps), Distant Horizons 3.5.0 자동 연동",
+                "[한국어 완역 · 가이드] McDongari_Korean_v1.zip 100개 네임스페이스 · 11,186개 항목 완역 및 dongari-guide 1.0.11+26.3 갱신"
+            ]
+        },
         {
             "version": "1.12.9",
             "date": "2026-12-28",
@@ -1755,9 +1766,9 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.10+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.10+26.3.jar",
-            "size": 176697,
+            "file": "dongari-guide-1.0.11+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.11+26.3.jar",
+            "size": 177468,
             "category": "편의 · 최적화",
             "name": "동아리 통합 가이드 (안내 마을)",
             "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 충돌 정리(v3: KJ Foliage [ 키) 및 안내 마을 모드",
@@ -1909,6 +1920,30 @@
             "guide": [
                 "탐험 중 만나는 여관과 던전에서 전용 열쇠·전리품을 획득하세요."
             ]
+        },
+        {
+            "file": "wavify-1.5.0-26.3-fab.jar",
+            "url": "https://cdn.modrinth.com/data/yTjEgNSm/versions/HSmR8XbP/wavify-1.5.0-26.3-fab.jar",
+            "size": 1927117,
+            "category": "그래픽 · 연출",
+            "name": "Wavify (해변·바다·강 파도)",
+            "desc": "바다·해변 파도, 젖은 모래, 강물 파도, 폭포 물안개·파도 소리 추가 (클라이언트 전용, 주요 셰이더 자동 오프셋)",
+            "keys": [],
+            "guide": [
+                "Mod Menu → Wavify 설정에서 품질·파도 소리·자동 성능 조절을 설정할 수 있습니다."
+            ]
+        },
+        {
+            "file": "wakes-0.7.3+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/dlNu0RQY/versions/8kcYA6A0/wakes-0.7.3%2B26.3.jar",
+            "size": 292134,
+            "category": "그래픽 · 연출",
+            "name": "Wakes (보트·수영 물살·물보라)",
+            "desc": "보트·플레이어·몹·아이템이 물 위를 지날 때 자연스러운 물살(항적)과 물보라 평면 표시 (클라이언트 전용)",
+            "keys": [],
+            "guide": [
+                "셰이더 사용 시 물살이 가려지면 Mod Menu → Wakes에서 '셰이더 수면 높이 오프셋'을 조절하세요."
+            ]
         }
     ],
     "resourcePacks": [
@@ -1935,7 +1970,7 @@
         {
             "file": "McDongari_Korean_v1.zip",
             "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-            "size": 343983
+            "size": 348548
         }
     ],
     "shaderLangPack": {
