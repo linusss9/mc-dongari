@@ -9,6 +9,13 @@
     "serverName": "마크동아리 서버",
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
+    "launcherUpdate": {
+        "version": "1.2.0",
+        "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/bin/McDongariLauncher.exe",
+        "size": 395264,
+        "sha256": "1796864e0122726a550572d86008a01617c609a3e617dc6bd11dd21f78461969",
+        "notes": "런처 자체 자동 업데이트(셀프 업데이트) · 4단계 사양 프리셋 · 10GB 지원"
+    },
     "patchNotes": [
         {
             "version": "1.12.8",
