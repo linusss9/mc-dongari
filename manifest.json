@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.12",
+    "packVersion": "1.12.13",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,13 +10,24 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "launcherUpdate": {
-        "version": "1.2.3",
+        "version": "1.2.4",
         "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/bin/McDongariLauncher.exe",
-        "size": 414720,
-        "sha256": "88a887c8eede438b54a3c860d32590ba0da053e0c5ac3aab8aa1d7af2a4ce049",
-        "notes": "모드 유지형 FPS 복구: DH 3.5.0 텍스처/모델/중복 SSAO·AA OFF · KJ Foliage 거리 최적화 · 클라이언트 Java 25 ZGC 전환"
+        "size": 428544,
+        "sha256": "fcf453e928a3a91f8f5dbd3c31cf15a87d76a80065103f620e8ce6af7fd5f6f5",
+        "notes": "DH 원거리 시야 복원(96/160/256/384청크) · Sodium/Particle Core/Particle Rain/Subtle Effects/Entity Culling 5종 연동 · 내 PC 사양 자동 추천 배지"
     },
     "patchNotes": [
+        {
+            "version": "1.12.13",
+            "date": "2026-12-29",
+            "title": "Distant Horizons 원거리 복원 + 전 사양 5종 최적화 연동 · PC 자동 추천(런처 v1.2.4)",
+            "items": [
+                "[원거리 지형(DH) 복원] 저사양 96 · 중사양 160 · 고사양 256(4.1km) · 최고품질 384청크(6.1km) 복원, 고사양/최고품질 근거리 텍스처 LOD·SSAO·AA 재활성화(무거운 3D 블록 모델·DOUBLE_PASS만 OFF 유지)",
+                "[전 사양 5종 최적화 추가 연동] Sodium 청크 빌더 스레드(CPU 비례) · Particle Core · Particle Rain · Subtle Effects · Entity Culling을 4단계 사양별로 자동 튜닝",
+                "[내 PC 사양 자동 감지 · 추천] GPU/VRAM/RAM/CPU를 자동 판별해 알맞은 프리셋 버튼에 '추천' 배지 표시 및 시스템 RAM 기반 안전 상한 적용(저사양 PC 과다 할당 방지)",
+                "[셰이더 선택 존중] 최고품질 클릭 시 Rethinking Voxels 강제 전환 대신 기존 선택 셰이더 유지(미선택 시 쾌적한 Reimagined 기본 적용)"
+            ]
+        },
         {
             "version": "1.12.12",
             "date": "2026-12-29",
