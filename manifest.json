@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.13",
+    "packVersion": "1.12.14",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,13 +10,23 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "launcherUpdate": {
-        "version": "1.2.4",
+        "version": "1.2.5",
         "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/bin/McDongariLauncher.exe",
-        "size": 428544,
-        "sha256": "fcf453e928a3a91f8f5dbd3c31cf15a87d76a80065103f620e8ce6af7fd5f6f5",
-        "notes": "DH 원거리 시야 복원(96/160/256/384청크) · Sodium/Particle Core/Particle Rain/Subtle Effects/Entity Culling 5종 연동 · 내 PC 사양 자동 추천 배지"
+        "size": 425472,
+        "sha256": "45b15edbec19a2960493b15c93137891eb198ff8f23afaefb12d8d88c12b05d3",
+        "notes": "Distant Horizons 제거로 전 사양 프레임 대폭 개선 (Tectonic · Terralith · Streams Reflowing 유지, 시야 8/10/12/16)"
     },
     "patchNotes": [
+        {
+            "version": "1.12.14",
+            "date": "2026-12-29",
+            "title": "Distant Horizons 제거 · 전 사양 쾌적화 (런처 v1.2.5)",
+            "items": [
+                "[원거리 모드 제거] 프레임 저하 및 CPU 경합의 주원인이던 Distant Horizons 3.5.0을 서버·클라이언트에서 완전히 제거했습니다.",
+                "[지형 모드 유지 확인] Tectonic 3.0.32 · Terralith 2.6.5 · Streams Reflowing 3.0.0-pre218 3종은 이미 서버 월드에 정상 적용되어 그대로 유지됩니다.",
+                "[시야 · 런처 v1.2.5] 서버 기본 시야를 10 → 12로 상향(시뮬레이션 거리 10 유지)하고, 런처 4단계 프리셋(시야 8/10/12/16, 저사양 구름 fast) 및 dongari-guide 1.0.14+26.3을 갱신했습니다."
+            ]
+        },
         {
             "version": "1.12.13",
             "date": "2026-12-29",
@@ -1652,7 +1662,7 @@
                 "자동 적용|별도 단축키 없이 신규 오버월드 청크에 자동 반영"
             ],
             "guide": [
-                "Distant Horizons 원거리 지형과 함께 사용하면 먼 산·숲의 실루엣과 근거리 디테일이 자연스럽게 이어집니다.",
+                "Tectonic·Terralith 지형과 어우러져 산맥·숲의 실루엣과 근거리 디테일이 자연스럽게 이어집니다.",
                 "기존에 탐험한 지역은 그대로 남으며, 새로 탐험하는 구역부터 Geophilic 지형이 생성됩니다."
             ]
         },
@@ -1676,28 +1686,13 @@
             "size": 12970862,
             "category": "그래픽 · 연출",
             "name": "Streams Reflowing (흐르는 시냇물·강)",
-            "desc": "지형 등고선을 따라 흐르는 시냇물·고도별 호수·바다로 이어지는 강 생성 (Geophilic·Distant Horizons 호환)",
+            "desc": "지형 등고선을 따라 흐르는 시냇물·고도별 호수·바다로 이어지는 강 생성 (Tectonic·Terralith·Geophilic 호환)",
             "keys": [
                 "자동 적용|신규 생성 오버월드 청크부터 지형을 따라 흐르는 시냇물과 호수 생성"
             ],
             "guide": [
                 "기존에 탐험한 청크는 보존되며, 새 지역부터 시냇물과 호수가 생성됩니다.",
-                "보트로 물살을 거슬러 오르거나 낮은 폭포를 오를 수 있으며, Distant Horizons 원경에서도 강줄기가 표시됩니다."
-            ]
-        },
-        {
-            "file": "DistantHorizons-3.5.0-26.3-fabric-neoforge.jar",
-            "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/XaC1n3Jz/DistantHorizons-3.5.0-26.3-fabric-neoforge.jar",
-            "size": 29802341,
-            "category": "그래픽 · 연출",
-            "name": "Distant Horizons (원거리 지형 LOD)",
-            "desc": "3.5.0 — VRAM 절감·원경 나무/구조물/식생 표현 개선 및 서버 연동 원거리 지형 LOD (자동 업데이트 팝업 비활성화)",
-            "keys": [
-                "모드 메뉴 → Distant Horizons|LOD 거리·품질·성능 세부 설정",
-                "I / K|Iris 셰이더 전환·끄기 (DH와 자동 연동)"
-            ],
-            "guide": [
-                "런처가 관리하는 버전과 어긋나지 않도록 자체 업데이트 알림은 자동으로 꺼집니다."
+                "보트로 물살을 거슬러 오르거나 낮은 폭포를 오를 수 있으며, Tectonic·Terralith·Geophilic 지형과 함께 작동합니다."
             ]
         },
         {
@@ -1799,9 +1794,9 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.13+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.13+26.3.jar",
-            "size": 178034,
+            "file": "dongari-guide-1.0.14+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.14+26.3.jar",
+            "size": 177561,
             "category": "편의 · 최적화",
             "name": "동아리 통합 가이드 (안내 마을)",
             "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 충돌 정리(v4: KJ Foliage [ 키) 및 안내 마을 모드",
