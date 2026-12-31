@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.15",
+    "packVersion": "1.12.16",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,13 +10,23 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "launcherUpdate": {
-        "version": "1.2.6",
+        "version": "1.2.7",
         "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/bin/McDongariLauncher.exe",
-        "size": 425984,
-        "sha256": "1c8cf3d614b1b38eb073866482700c603b754aa1acf33c54bc52aaab7a1cc39d",
-        "notes": "Wavify 바다 전용 파도(강 파도 OFF) 및 파도·거품 불투명도 자연화(0.78 / 0.72) 전 프리셋 반영"
+        "size": 428032,
+        "sha256": "0907e3b33f44910f82b2614032af3f0980c5cbf60a8684d377efb5f88b9cb25a",
+        "notes": "Continuity 3.0.1+26.3 (연결된 유리·유리판·책장·사암) 추가 및 내장 연결 텍스처 팩 자동 활성화"
     },
     "patchNotes": [
+        {
+            "version": "1.12.16",
+            "date": "2027-01-01",
+            "title": "Continuity 3.0.1+26.3 연결된 유리 추가 및 자동 활성화 (런처 v1.2.7)",
+            "items": [
+                "[연결된 유리 · 텍스처] 클라이언트 전용 Continuity 3.0.1+26.3 추가 — 기본 유리·유리판·색유리·책장·사암을 붙이면 경계선 없이 한 장처럼 이어집니다.",
+                "[자동 리소스팩 연동] 런처 v1.2.7이 내장 리소스팩(continuity:default · continuity:glass_pane_culling_fix)을 자동으로 활성화합니다.",
+                "[한국어 완역 · 가이드] McDongari_Korean_v1.zip(102개 네임스페이스 · 11,234개 항목) 및 dongari-guide 1.0.15+26.3 갱신"
+            ]
+        },
         {
             "version": "1.12.15",
             "date": "2027-01-01",
@@ -1803,9 +1813,9 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.14+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.14+26.3.jar",
-            "size": 177561,
+            "file": "dongari-guide-1.0.15+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.15+26.3.jar",
+            "size": 177977,
             "category": "편의 · 최적화",
             "name": "동아리 통합 가이드 (안내 마을)",
             "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 충돌 정리(v4: KJ Foliage [ 키) 및 안내 마을 모드",
@@ -2017,6 +2027,21 @@
             "guide": [
                 "자동으로 동작하는 최적화 모드입니다."
             ]
+        },
+        {
+            "file": "continuity-3.0.1+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/1IjD5062/versions/Jt2sCWTQ/continuity-3.0.1%2B26.3.jar",
+            "size": 1002033,
+            "category": "그래픽 · 연출",
+            "name": "Continuity (연결된 유리·텍스처)",
+            "desc": "기본 유리·유리판·색유리·책장·사암을 붙이면 경계선 없이 한 장처럼 이어지는 연결 텍스처 모드 (클라이언트 전용)",
+            "keys": [
+                "자동 적용|런처가 내장 연결 텍스처 팩을 자동으로 활성화합니다"
+            ],
+            "guide": [
+                "별도 블록 제작 없이 이미 지어둔 바닐라 유리·책장에도 즉시 적용됩니다.",
+                "Sodium 설정 또는 Mod Menu → Continuity에서 연결/발광 텍스처를 세부 조절할 수 있습니다."
+            ]
         }
     ],
     "resourcePacks": [
@@ -2043,7 +2068,7 @@
         {
             "file": "McDongari_Korean_v1.zip",
             "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-            "size": 350265
+            "size": 350794
         }
     ],
     "shaderLangPack": {
