@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.14",
+    "packVersion": "1.12.15",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,13 +10,22 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "launcherUpdate": {
-        "version": "1.2.5",
+        "version": "1.2.6",
         "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/bin/McDongariLauncher.exe",
-        "size": 425472,
-        "sha256": "45b15edbec19a2960493b15c93137891eb198ff8f23afaefb12d8d88c12b05d3",
-        "notes": "Distant Horizons 제거로 전 사양 프레임 대폭 개선 (Tectonic · Terralith · Streams Reflowing 유지, 시야 8/10/12/16)"
+        "size": 425984,
+        "sha256": "1c8cf3d614b1b38eb073866482700c603b754aa1acf33c54bc52aaab7a1cc39d",
+        "notes": "Wavify 바다 전용 파도(강 파도 OFF) 및 파도·거품 불투명도 자연화(0.78 / 0.72) 전 프리셋 반영"
     },
     "patchNotes": [
+        {
+            "version": "1.12.15",
+            "date": "2027-01-01",
+            "title": "Wavify 바다 전용 파도 · 자연스러운 불투명도 적용 (런처 v1.2.6)",
+            "items": [
+                "[바다 전용 파도] 좁은 강·시냇물에 과도한 흰 파도가 생기던 문제를 해결해 전 프리셋에서 강 파도(enableRiverWaves)를 OFF하고 바다·해변 파도만 활성화했습니다.",
+                "[자연스러운 불투명도] 전 프리셋 공통으로 파도 불투명도 0.78 · 거품 불투명도 0.72로 조정해 물결과 거품이 한결 자연스럽게 어우러집니다."
+            ]
+        },
         {
             "version": "1.12.14",
             "date": "2026-12-29",
