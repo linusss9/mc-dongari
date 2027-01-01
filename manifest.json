@@ -1,6 +1,6 @@
 {
     "appName":  "마크동아리",
-    "packVersion":  "1.12.26",
+    "packVersion":  "1.12.27",
     "minecraftVersion":  "26.3",
     "fabricLoader":  "0.20.1",
     "profileId":  "mc-dongari-26-3",
@@ -17,6 +17,17 @@
                            "notes":  "KJ Foliage 2.1.0 업그레이드 및 리소스팩 잔디(packGrass) 기본 활성화"
                        },
     "patchNotes":  [
+                       {
+                           "version":  "1.12.27",
+                           "date":  "2027-01-02",
+                           "title":  "우민 공성 확장 · 통나무 벌목 · 실감 사운드 3종 · 중세 무구 · 시네마틱 추가",
+                           "items":  [
+                                         "[우민 공성 확장 · 중세 무구 (서버+클라)] It Takes a Pillage Continuation 1.0.13(궁수·척후병·군단병·요새·점토 골렘) · Epic Knights 10.19(중세 갑옷·방패·장병기, Architectury 서버 추가)",
+                                         "[통나무 벌목 (서버+클라)] Profet\u0027s Timber 2.4.36 — 자연 나무 밑둥을 캐면 쓰러지는 애니메이션으로 통째 벌목(건축 목재 자동 보호)",
+                                         "[실감 사운드 3종 · 시네마틱 2종 (클라 전용)] Sound Physics Remastered 1.5.5 · Presence Footsteps 1.15.0 · Sounds 2.6.0(+MRU) · AFK Cinematics 2.11.26 · Cinematic Respawn 1.5.0 (※ Punchy! Moves는 기존 모션/카메라 중복으로 제외)",
+                                         "[한국어 완역 · 가이드] McDongari_Korean_v1.zip(124개 네임스페이스 · 14,112개 항목 — 신규 1,465키 완역) 및 dongari-guide 1.0.23+26.3(56개 항목)"
+                                     ]
+                       },
                        {
                            "version":  "1.12.26",
                            "date":  "2027-01-02",
@@ -1877,9 +1888,9 @@
                                ]
                  },
                  {
-                     "file":  "dongari-guide-1.0.22+26.3.jar",
-                     "url":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.22%2B26.3.jar",
-                     "size":  188973,
+                     "file":  "dongari-guide-1.0.23+26.3.jar",
+                     "url":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.23%2B26.3.jar",
+                     "size":  190958,
                      "category":  "편의 · 최적화",
                      "name":  "동아리 통합 가이드 (안내 마을)",
                      "desc":  "F8/모험서로 여는 초보자 중심 한국어 통합 가이드(핵심 7가지 · 초반→중반→후반→자동 정렬), 키 충돌 정리(v6: Punchy!/Immersive Eating) 및 안내 마을 모드",
@@ -2359,6 +2370,126 @@
                      "guide":  [
 
                                ]
+                 },
+                 {
+                     "file":  "takesapillage-fabric-1.0.13+mc26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/QOJOg1gE/versions/MaIwx5IZ/takesapillage-fabric-1.0.13%2Bmc26.3.jar",
+                     "size":  2796027,
+                     "category":  "전투 · RPG · 습격",
+                     "name":  "It Takes a Pillage Continuation (우민 병종 · 요새)",
+                     "desc":  "약탈자 궁수·척후병·군단병과 야영지·바스티유 요새, 아군 점토 골렘을 추가해 Warband 우민 공성전을 확장합니다.",
+                     "keys":  {
+
+                              },
+                     "guide":  [
+
+                               ]
+                 },
+                 {
+                     "file":  "epic-knights-26.3-fabric-10.19.jar",
+                     "url":  "https://cdn.modrinth.com/data/L6jvzao4/versions/Z7zQJhDS/epic-knights-26.3-fabric-10.19.jar",
+                     "size":  3064366,
+                     "category":  "전투 · RPG · 습격",
+                     "name":  "Epic Knights (중세 갑옷 · 방패 · 무기)",
+                     "desc":  "고증 중세 기사 갑옷·투구·방패·장병기와 문장 장식을 대량 추가합니다.",
+                     "keys":  {
+
+                              },
+                     "guide":  [
+
+                               ]
+                 },
+                 {
+                     "file":  "sound-physics-remastered-fabric-1.5.5+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/qyVF9oeo/versions/JETFdFk8/sound-physics-remastered-fabric-1.5.5%2B26.3.jar",
+                     "size":  205634,
+                     "category":  "그래픽 · 연출",
+                     "name":  "Sound Physics Remastered (물리 음향 · 에코)",
+                     "desc":  "동굴·실내 에코와 벽 소리 차폐 등 현실적인 물리 음향을 구현합니다. (클라이언트 전용)",
+                     "keys":  {
+
+                              },
+                     "guide":  [
+
+                               ]
+                 },
+                 {
+                     "file":  "PresenceFootsteps-1.15.0+26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/rcTfTZr3/versions/dadB31Pe/PresenceFootsteps-1.15.0%2B26.3.jar",
+                     "size":  5770377,
+                     "category":  "그래픽 · 연출",
+                     "name":  "Presence Footsteps (재질별 발소리)",
+                     "desc":  "풀·돌·나무·모래·물 등 밟는 재질에 따라 생동감 있는 발소리를 재생합니다. (클라이언트 전용)",
+                     "keys":  "조작키 설정에서 설정/토글 지정|Presence Footsteps 설정 열기·켜기/끄기",
+                     "guide":  [
+
+                               ]
+                 },
+                 {
+                     "file":  "sounds-2.6.0+26.3-fabric.jar",
+                     "url":  "https://cdn.modrinth.com/data/ZouiUX7t/versions/QCFPBvDa/sounds-2.6.0%2B26.3-fabric.jar",
+                     "size":  8143246,
+                     "category":  "그래픽 · 연출",
+                     "name":  "Sounds (UI · 도구 효과음)",
+                     "desc":  "인벤토리·UI·도구·블록 상호작용 효과음을 풍부하게 개선합니다. (클라이언트 전용)",
+                     "keys":  {
+
+                              },
+                     "guide":  [
+
+                               ]
+                 },
+                 {
+                     "file":  "mru-1.0.45+26.3-fabric.jar",
+                     "url":  "https://cdn.modrinth.com/data/SNVQ2c0g/versions/22Tvjurn/mru-1.0.45%2B26.3-fabric.jar",
+                     "size":  169134,
+                     "category":  "필수 라이브러리 · 성능",
+                     "name":  "MRU (Sounds 라이브러리)",
+                     "desc":  "Sounds 2.6.0 구동을 위한 클라이언트 필수 라이브러리입니다.",
+                     "keys":  {
+
+                              },
+                     "guide":  [
+
+                               ]
+                 },
+                 {
+                     "file":  "afk-cinematics-2.11.26+mc26.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/MjVuY1gY/versions/go7q6Jf8/afk-cinematics-2.11.26%2Bmc26.3.jar",
+                     "size":  85370,
+                     "category":  "그래픽 · 연출",
+                     "name":  "AFK Cinematics (잠수 카메라 연출)",
+                     "desc":  "잠수(AFK) 시 주변 풍경을 부드럽게 회전하며 비춰 주는 시네마틱 카메라입니다. (클라이언트 전용)",
+                     "keys":  "조작키 설정에서 지정|AFK Cinematics 설정/토글",
+                     "guide":  [
+
+                               ]
+                 },
+                 {
+                     "file":  "cinematic_respawn-26.3-fabric-1.5.0.jar",
+                     "url":  "https://cdn.modrinth.com/data/CFJWaa89/versions/hPF4yHQE/cinematic_respawn-26.3-fabric-1.5.0.jar",
+                     "size":  173696,
+                     "category":  "그래픽 · 연출",
+                     "name":  "Cinematic Respawn (부활 카메라 연출)",
+                     "desc":  "부활할 때 카메라가 하늘에서 시선으로 내려오는 시네마틱 연출을 제공합니다. (클라이언트 전용)",
+                     "keys":  "조작키 설정에서 지정|부활 시네마틱 건너뛰기",
+                     "guide":  [
+
+                               ]
+                 },
+                 {
+                     "file":  "vanilla_timber-2.4.36-26.3-fabric.jar",
+                     "url":  "https://mediafilez.forgecdn.net/files/10109/391/vanilla_timber-2.4.36-26.3-fabric.jar",
+                     "size":  1287348,
+                     "category":  "탐험 · 편의",
+                     "name":  "Profet\u0027s Timber (통나무 쓰러짐 벌목)",
+                     "desc":  "자연 나무 밑둥을 도끼로 캐면 나무 전체가 쓰러지는 연출로 벌목되며, 직접 지은 목재 건축물은 보호됩니다.",
+                     "keys":  {
+
+                              },
+                     "guide":  [
+
+                               ]
                  }
              ],
     "resourcePacks":  [
@@ -2390,7 +2521,7 @@
                           {
                               "file":  "McDongari_Korean_v1.zip",
                               "url":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-                              "size":  397310
+                              "size":  419320
                           }
                       ],
     "shaderLangPack":  {
