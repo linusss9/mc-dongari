@@ -1,6 +1,6 @@
 {
     "appName":  "마크동아리",
-    "packVersion":  "1.12.23",
+    "packVersion":  "1.12.24",
     "minecraftVersion":  "26.3",
     "fabricLoader":  "0.20.1",
     "profileId":  "mc-dongari-26-3",
@@ -10,13 +10,23 @@
     "serverAddress":  "lr-regardless.tun.ply.gg",
     "remoteManifestUrl":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "launcherUpdate":  {
-                           "version":  "1.2.10",
+                           "version":  "1.2.11",
                            "url":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/bin/McDongariLauncher.exe",
-                           "size":  484352,
-                           "sha256":  "9664c1958336868da35008ae453b38c6366b9291a2ddd7782fc54ea96100c1e7",
-                           "notes":  "Ashen 16x 기본/저사양 적용 · Dramatic Skys · Patrix 32x 선택 · Kaleidoscope · Punchy! 3.2c"
+                           "size":  486400,
+                           "sha256":  "8bb906c279995e4d63a089c86c0e732b979b284794338d331063bf76263cbf56",
+                           "notes":  "KJ Foliage 2.1.0 업그레이드 및 리소스팩 잔디(packGrass) 기본 활성화"
                        },
     "patchNotes":  [
+                       {
+                           "version":  "1.12.24",
+                           "date":  "2027-01-02",
+                           "title":  "KJ Foliage 2.1.0 업그레이드 및 리소스팩 잔디 기본 적용 (런처 v1.2.11)",
+                           "items":  [
+                                         "[KJ Foliage 2.0.0 → 2.1.0] 키 큰 잔디 정식 지원, 고성능 모드, 새 손그림 잔디·이끼·클로버, 3D 사탕수수, 더 부드러운 바람이 추가되었습니다. (클라이언트 전용 · 서버 무변경)",
+                                         "[리소스팩 잔디 기본 활성화] 모든 사용자 기본 설정으로 Resource pack grass(packGrass: true)가 1회 자동 적용되며, 4종 사양 프리셋에서도 기본 켜짐으로 유지됩니다. (이후 게임 내에서 수동 토글 시 유지)",
+                                         "[한국어 완역 유지] McDongari_Korean_v1.zip(112개 네임스페이스 · 12,225개 항목)에 KJ Foliage 3키 한국어 번역이 이미 포함되어 있어 그대로 유지됩니다."
+                                     ]
+                       },
                        {
                            "version":  "1.12.23",
                            "date":  "2027-01-01",
@@ -1880,17 +1890,18 @@
                                ]
                  },
                  {
-                     "file":  "kj-foliage-fabric-26.3-2.0.0.jar",
-                     "url":  "https://mediafilez.forgecdn.net/files/10000/379/kj-foliage-fabric-26.3-2.0.0.jar",
-                     "size":  2039176,
+                     "file":  "kj-foliage-fabric-26.3-2.1.0.jar",
+                     "url":  "https://cdn.modrinth.com/data/ZvZAGAIT/versions/Wu2VWtN7/kj-foliage-fabric-26.3-2.1.0.jar",
+                     "size":  3234517,
                      "category":  "그래픽 · 연출",
                      "name":  "KJ Foliage (3D 입체 풀·식생)",
-                     "desc":  "바람에 흔들리고 밟으면 휘어지는 3D 입체 풀·식생 오버홀 (클라이언트 전용 · 사양 프리셋 자동 연동)",
+                     "desc":  "바람에 흔들리고 밟으면 휘어지는 3D 입체 풀·식생 오버홀 (2.1.0 · 키 큰 잔디 · 고성능 모드 추가 · 클라이언트 전용)",
                      "keys":  [
                                   "[ (왼쪽 대괄호)|KJ Foliage 설정 창 열기 (기존 G 키 충돌 방지 재배치)"
                               ],
                      "guide":  [
-                                   "저사양 프리셋에서는 자동으로 꺼지며, 중/고/최고품질 프리셋에 맞춰 밀도·거리가 자동 조절됩니다."
+                                   "저사양 프리셋에서는 자동으로 꺼지며, 중/고/최고품질 프리셋에 맞춰 밀도·거리가 자동 조절됩니다.",
+                                   "모든 사용자 기본 설정으로 Resource pack grass(packGrass)가 켜져 리소스팩 잔디 질감이 함께 반영됩니다."
                                ]
                  },
                  {
