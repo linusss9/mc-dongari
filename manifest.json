@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.16",
+    "packVersion": "1.12.17",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,13 +10,24 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "launcherUpdate": {
-        "version": "1.2.7",
+        "version": "1.2.8",
         "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/bin/McDongariLauncher.exe",
-        "size": 428032,
-        "sha256": "0907e3b33f44910f82b2614032af3f0980c5cbf60a8684d377efb5f88b9cb25a",
-        "notes": "Continuity 3.0.1+26.3 (연결된 유리·유리판·책장·사암) 추가 및 내장 연결 텍스처 팩 자동 활성화"
+        "size": 431616,
+        "sha256": "fc68e9093911f2216ba70f92a9c7856a4e331e1eb0aa481244d76c18378a7a02",
+        "notes": "Iris Extra 1.0.0+26.3(그림자 컬링·캐싱) · Faster Shadow Mapper 1.0.2 추가 및 4단계 프리셋 연동"
     },
     "patchNotes": [
+        {
+            "version": "1.12.17",
+            "date": "2027-01-01",
+            "title": "Iris Extra · Faster Shadow Mapper 셰이더 그림자 최적화 (런처 v1.2.8)",
+            "items": [
+                "[셰이더 그림자 컬링 · 캐싱] 클라이언트 전용 Iris Extra 1.0.0+26.3 추가 — 그림자 뒷면 컬링과 그림자 캐싱 프레임을 추가하고, 비디오 설정·Mod Menu → Iris Extra에서 세부 조절 가능합니다.",
+                "[현수막 · 방패 그림자 최적화] 클라이언트 전용 Faster Shadow Mapper 1.0.2 추가 — Iris 1.12.3에 이미 통합된 표지판·지도·반짝임 생략에 더해 현수막·방패 다중 무늬 그림자 패스 연산을 추가로 건너뜁니다.",
+                "[4단계 사양 프리셋 연동] 런처 v1.2.8이 irisextra.json을 자동 조정합니다(저사양 전체 지형·캐싱 3 / 중사양 투명 지형·캐싱 2 / 고사양 투명 지형·캐싱 1 / 최고품질 투명 지형·캐싱 0).",
+                "[한국어 완역 · 가이드] McDongari_Korean_v1.zip(103개 네임스페이스 · 11,248개 항목, 툴팁 3종 포함) 및 dongari-guide 1.0.16+26.3 갱신"
+            ]
+        },
         {
             "version": "1.12.16",
             "date": "2027-01-01",
@@ -1813,9 +1824,9 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.15+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.15+26.3.jar",
-            "size": 177977,
+            "file": "dongari-guide-1.0.16+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.16+26.3.jar",
+            "size": 178528,
             "category": "편의 · 최적화",
             "name": "동아리 통합 가이드 (안내 마을)",
             "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 충돌 정리(v4: KJ Foliage [ 키) 및 안내 마을 모드",
@@ -2042,6 +2053,32 @@
                 "별도 블록 제작 없이 이미 지어둔 바닐라 유리·책장에도 즉시 적용됩니다.",
                 "Sodium 설정 또는 Mod Menu → Continuity에서 연결/발광 텍스처를 세부 조절할 수 있습니다."
             ]
+        },
+        {
+            "file": "irisextra-fabric-1.0.0+26.3.jar",
+            "url": "https://cdn.modrinth.com/data/dcTxz7he/versions/eUolPv1R/irisextra-fabric-1.0.0%2B26.3.jar",
+            "size": 250037,
+            "category": "성능 · 최적화",
+            "name": "Iris Extra (셰이더 그림자 컬링·캐싱)",
+            "desc": "셰이더 그림자 뒷면 컬링과 그림자 캐싱 프레임을 추가해 셰이더 사용 시 FPS를 높이는 클라이언트 전용 모드입니다.",
+            "keys": [
+                "자동 적용|런처 사양 프리셋이 그림자 컬링·캐싱을 자동 설정합니다"
+            ],
+            "guide": [
+                "비디오 설정 → Iris Extra 또는 Mod Menu → Iris Extra에서 뒷면 컬링 범위와 캐싱 프레임(0~8)을 조절할 수 있습니다."
+            ]
+        },
+        {
+            "file": "fastershadowmapper+26.3-1.0.2.jar",
+            "url": "https://cdn.modrinth.com/data/OsnvQwPM/versions/6anHEsuT/fastershadowmapper%2B26.3-1.0.2.jar",
+            "size": 22476,
+            "category": "성능 · 최적화",
+            "name": "Faster Shadow Mapper (현수막·방패 그림자 최적화)",
+            "desc": "셰이더 그림자 패스에서 현수막·방패의 다중 무늬 레이어 렌더링을 생략해 FPS를 높이는 클라이언트 전용 모드입니다.",
+            "keys": [],
+            "guide": [
+                "별도 설정 없이 자동으로 동작합니다. (Iris 1.12.3에 포함된 표지판·지도·반짝임 생략에 더해 현수막·방패 무늬를 추가로 최적화합니다.)"
+            ]
         }
     ],
     "resourcePacks": [
@@ -2068,7 +2105,7 @@
         {
             "file": "McDongari_Korean_v1.zip",
             "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-            "size": 350794
+            "size": 351520
         }
     ],
     "shaderLangPack": {
