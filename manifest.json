@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.17",
+    "packVersion": "1.12.18",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -17,6 +17,16 @@
         "notes": "Iris Extra 1.0.0+26.3(그림자 컬링·캐싱) · Faster Shadow Mapper 1.0.2 추가 및 4단계 프리셋 연동"
     },
     "patchNotes": [
+        {
+            "version": "1.12.18",
+            "date": "2027-01-01",
+            "title": "Immersive Panoramas · Cool Rain 감성 연출 2종 추가",
+            "items": [
+                "[메인 화면 360° 파노라마] 클라이언트 전용 Immersive Panoramas 1.2-26.3 추가 — 월드/서버 퇴장 시 마지막 위치를 360° 촬영해 타이틀 배경으로 표시합니다. (Iris 셰이더 호환 · 제외/허용 목록 설정 · 인게임 FPS 영향 0)",
+                "[재질별 동적 빗소리] 클라이언트 전용 Cool Rain 1.4.0-26.3 추가 — 금속·천·유리·나뭇잎·수정·소리 블록·종·용암 등 비가 닿는 재질과 거리에 따라 빗소리가 달라지며, Mod Menu에서 재질별 볼륨을 조절할 수 있습니다.",
+                "[한국어 완역 · 가이드] McDongari_Korean_v1.zip(105개 네임스페이스 · 11,329개 항목, MidnightLib 설정 키 35개 포함 완역) 및 dongari-guide 1.0.17+26.3 갱신"
+            ]
+        },
         {
             "version": "1.12.17",
             "date": "2027-01-01",
@@ -1824,9 +1834,9 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.16+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.16+26.3.jar",
-            "size": 178528,
+            "file": "dongari-guide-1.0.17+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.17+26.3.jar",
+            "size": 179382,
             "category": "편의 · 최적화",
             "name": "동아리 통합 가이드 (안내 마을)",
             "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 충돌 정리(v4: KJ Foliage [ 키) 및 안내 마을 모드",
@@ -2079,6 +2089,32 @@
             "guide": [
                 "별도 설정 없이 자동으로 동작합니다. (Iris 1.12.3에 포함된 표지판·지도·반짝임 생략에 더해 현수막·방패 무늬를 추가로 최적화합니다.)"
             ]
+        },
+        {
+            "file": "immersivepanoramas-fabric-1.2-26.3.jar",
+            "url": "https://cdn.modrinth.com/data/U4f1Udr7/versions/QmajzYhN/immersivepanoramas-fabric-1.2-26.3.jar",
+            "size": 114589,
+            "category": "그래픽 · 연출",
+            "name": "Immersive Panoramas (메인 화면 360° 파노라마)",
+            "desc": "월드/서버 퇴장 시 마지막 위치를 360° 파노라마로 촬영해 메인 타이틀 화면 배경으로 보여 주는 클라이언트 전용 모드입니다.",
+            "keys": [],
+            "guide": [
+                "퇴장 시 자동 촬영되며 인게임 FPS에는 영향을 주지 않습니다. (Iris 셰이더 호환)",
+                "Mod Menu → Immersive Panoramas에서 해상도와 제외/허용 월드·서버 목록을 설정할 수 있습니다."
+            ]
+        },
+        {
+            "file": "coolrain-1.4.0-26.3.jar",
+            "url": "https://cdn.modrinth.com/data/iDyqnQLT/versions/K9R06E1l/coolrain-1.4.0-26.3.jar",
+            "size": 4140002,
+            "category": "그래픽 · 연출",
+            "name": "Cool Rain (재질별 동적 빗소리)",
+            "desc": "비가 닿는 블록 재질(금속·천·유리·나뭇잎·수정·소리 블록·종·용암 등)과 거리에 따라 빗소리가 달라지는 클라이언트 전용 사운드 모드입니다.",
+            "keys": [],
+            "guide": [
+                "Particle Rain · Weather Glass와 함께 비 오는 날 몰입감을 높여 줍니다.",
+                "Mod Menu → Cool Rain에서 재질별 음량·폭풍우 바람·추가 천둥 빈도를 조절할 수 있습니다."
+            ]
         }
     ],
     "resourcePacks": [
@@ -2105,7 +2141,7 @@
         {
             "file": "McDongari_Korean_v1.zip",
             "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-            "size": 351520
+            "size": 353676
         }
     ],
     "shaderLangPack": {
