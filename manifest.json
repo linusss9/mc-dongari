@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.18",
+    "packVersion": "1.12.19",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -10,13 +10,22 @@
     "serverAddress": "lr-regardless.tun.ply.gg",
     "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
     "launcherUpdate": {
-        "version": "1.2.8",
+        "version": "1.2.9",
         "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/bin/McDongariLauncher.exe",
-        "size": 431616,
-        "sha256": "fc68e9093911f2216ba70f92a9c7856a4e331e1eb0aa481244d76c18378a7a02",
-        "notes": "Iris Extra 1.0.0+26.3(그림자 컬링·캐싱) · Faster Shadow Mapper 1.0.2 추가 및 4단계 프리셋 연동"
+        "size": 435200,
+        "sha256": "e14da50e87b114d67ed9972d784f5b93e70a8fe44ef8f118c161c88f445fd306",
+        "notes": "Complementary Reimagined 셰이더 제거 및 BSL Shaders 기본 셰이더 지정"
     },
     "patchNotes": [
+        {
+            "version": "1.12.19",
+            "date": "2027-01-01",
+            "title": "기본 셰이더 BSL Shaders 변경 · Complementary 제거 (런처 v1.2.9)",
+            "items": [
+                "[셰이더 구성 정리] Complementary Reimagined 셰이더를 팩에서 제거하고, 동기화 시 기존 설치 파일(ComplementaryReimagined_r5.10.1.zip 및 설정)을 자동 정리합니다.",
+                "[기본 셰이더 변경] 런처 v1.2.9에서 미선택·신규 설치·중/고사양/최고품질 기본 셰이더를 BSL Shaders로 지정했습니다. (기존 Complementary 선택자는 자동으로 BSL로 전환)"
+            ]
+        },
         {
             "version": "1.12.18",
             "date": "2027-01-01",
@@ -1050,7 +1059,7 @@
                 "F9|셰이더 리로드"
             ],
             "guide": [
-                "게임 중 언제든 I 키를 눌러 Complementary, BSL, Photon, Bliss 4가지 셰이더를 바로 바꿔볼 수 있습니다.",
+                "게임 중 언제든 I 키를 눌러 BSL, Photon, Bliss, Rethinking Voxels 4가지 셰이더를 바로 바꿔볼 수 있습니다.",
                 "전투나 건축 중 프레임이 필요할 때는 K 키 한 번으로 셰이더를 껐다 켤 수 있고, F9 키로 셰이더를 다시 불러옵니다."
             ]
         },
@@ -2177,13 +2186,6 @@
         }
     ],
     "shaders": [
-        {
-            "id": "reimagined",
-            "label": "Complementary Reimagined (깔끔한 바닐라 감성)",
-            "file": "ComplementaryReimagined_r5.10.1.zip",
-            "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
-            "size": 567666
-        },
         {
             "id": "bsl",
             "label": "BSL Shaders (화사하고 따뜻한 감성)",
