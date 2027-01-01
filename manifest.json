@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.19",
+    "packVersion": "1.12.20",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -17,6 +17,16 @@
         "notes": "Complementary Reimagined 셰이더 제거 및 BSL Shaders 기본 셰이더 지정"
     },
     "patchNotes": [
+        {
+            "version": "1.12.20",
+            "date": "2027-01-01",
+            "title": "Traveler's Lantern (허리띠 휴대용 랜턴) 추가 및 키 충돌 자동 정리",
+            "items": [
+                "[허리띠 휴대용 랜턴] 서버·클라이언트 공용 Traveler's Lantern 0.4.37+26.3 추가 — 왼손에 방패·토템을 들어도 허리에 찬 랜턴이 주변을 밝히며 멀티에서 친구들에게도 함께 보입니다.",
+                "[키 충돌 자동 정리] Emotecraft 이모트(B)와 겹치던 탈착 기본 키를 V 키로 자동 재배치했습니다. (dongari-guide 1.0.18+26.3 v5 마이그레이션)",
+                "[호환성 · 한국어 완역] BackSlot 허리 방향(왼쪽/오른쪽) 전환 및 LambDynamicLights 병용 안내, McDongari_Korean_v1.zip(107개 네임스페이스 · 11,457개 항목, 내장 profet_settings 71키 포함 완역)"
+            ]
+        },
         {
             "version": "1.12.19",
             "date": "2027-01-01",
@@ -1843,9 +1853,9 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.17+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.17+26.3.jar",
-            "size": 179382,
+            "file": "dongari-guide-1.0.18+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.18+26.3.jar",
+            "size": 180006,
             "category": "편의 · 최적화",
             "name": "동아리 통합 가이드 (안내 마을)",
             "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 충돌 정리(v4: KJ Foliage [ 키) 및 안내 마을 모드",
@@ -2124,6 +2134,21 @@
                 "Particle Rain · Weather Glass와 함께 비 오는 날 몰입감을 높여 줍니다.",
                 "Mod Menu → Cool Rain에서 재질별 음량·폭풍우 바람·추가 천둥 빈도를 조절할 수 있습니다."
             ]
+        },
+        {
+            "file": "travelers_lantern-0.4.37-26.3-fabric.jar",
+            "url": "https://mediafilez.forgecdn.net/files/10706/439/travelers_lantern-0.4.37-26.3-fabric.jar",
+            "size": 798999,
+            "category": "그래픽 · 연출",
+            "name": "Traveler's Lantern (허리띠 휴대용 랜턴)",
+            "desc": "허리띠에 흔들리는 랜턴을 걸어 왼손에 방패·토템을 들어도 주변을 밝히는 모드 (서버·클라이언트 공용)",
+            "keys": [
+                "V|허리띠 랜턴 착용 / 해제 (Emotecraft B 충돌 방지 자동 재배치)"
+            ],
+            "guide": [
+                "인벤토리에 랜턴을 소지한 채 V 키를 눌러 착용/해제합니다. (멀티에서 친구들에게도 함께 보입니다.)",
+                "Mod Menu → Traveler's Lantern에서 착용 방향(왼쪽/오른쪽), 크기, 달그락 소리, 부드러운 조명을 조절할 수 있습니다."
+            ]
         }
     ],
     "resourcePacks": [
@@ -2150,7 +2175,7 @@
         {
             "file": "McDongari_Korean_v1.zip",
             "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/resourcepacks/McDongari_Korean_v1.zip",
-            "size": 353676
+            "size": 356910
         }
     ],
     "shaderLangPack": {
