@@ -1,6 +1,6 @@
 {
     "appName": "마크동아리",
-    "packVersion": "1.12.20",
+    "packVersion": "1.12.21",
     "minecraftVersion": "26.3",
     "fabricLoader": "0.20.1",
     "profileId": "mc-dongari-26-3",
@@ -17,6 +17,16 @@
         "notes": "Complementary Reimagined 셰이더 제거 및 BSL Shaders 기본 셰이더 지정"
     },
     "patchNotes": [
+        {
+            "version": "1.12.21",
+            "date": "2027-01-01",
+            "title": "통합 모험서(dongari-guide 1.0.19) 초보자 중심 개편",
+            "items": [
+                "[처음 시작 탭 신설] F8 키와 모험서 우클릭 모두 첫 화면(처음 시작)으로 열리며, 허리띠 랜턴[기본 V] · 지도/집 저장[M/N] · 조합법[가방에서 R/U] · 등/허리 교체[평상시 G/R] · 자동 정리 · 비석 · 요리·사계절 핵심 7가지 카드를 클릭해 바로 볼 수 있습니다.",
+                "[초반 → 중반 → 후반 → 자동 정리] 모든 탭을 진행 순서대로 정렬하고 섹션 구분선을 추가했으며, 파도·물살·연결된 유리·3D 풀·낙엽·빗소리·그림자 최적화 등 자동 적용 모드 12종을 탐험 탭 맨 뒤(자동)로 분리했습니다.",
+                "[안내 · 안정성 개선] 기초 장비 자동 지급 문구 정정, 가변 높이 스크롤 계산(reveal) 수정, F3(overlay+modifier) 공용 키 충돌 판정 통일, 키바인드 마이그레이션 선검사 강화"
+            ]
+        },
         {
             "version": "1.12.20",
             "date": "2027-01-01",
@@ -1853,17 +1863,17 @@
             ]
         },
         {
-            "file": "dongari-guide-1.0.18+26.3.jar",
-            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.18+26.3.jar",
-            "size": 180006,
+            "file": "dongari-guide-1.0.19+26.3.jar",
+            "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.19+26.3.jar",
+            "size": 185075,
             "category": "편의 · 최적화",
             "name": "동아리 통합 가이드 (안내 마을)",
-            "desc": "F8/모험서로 여는 한국어 모드 통합 도감, 실데이터 조합·드롭 조회, 키 충돌 정리(v4: KJ Foliage [ 키) 및 안내 마을 모드",
+            "desc": "F8/모험서로 여는 초보자 중심 한국어 통합 가이드(처음 시작 핵심 7가지 · 초반→중반→후반→자동 정렬), 조합·드롭 조회 및 안내 마을 모드",
             "keys": [
                 "F8|통합 인게임 가이드 열기 (어느 차원에서든 가능)"
             ],
             "guide": [
-                "KJ Foliage · Fancy World Animations · Rustling Leaves 가이드 및 키 충돌 정리가 추가되었습니다."
+                "처음 시작 핵심 7가지 빠른 시작 카드와 초반→중반→후반→자동(AUTO) 정렬이 적용되었습니다."
             ]
         },
         {
