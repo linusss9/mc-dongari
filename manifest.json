@@ -1,6 +1,6 @@
 {
     "appName":  "마크동아리",
-    "packVersion":  "1.12.25",
+    "packVersion":  "1.12.26",
     "minecraftVersion":  "26.3",
     "fabricLoader":  "0.20.1",
     "profileId":  "mc-dongari-26-3",
@@ -17,6 +17,15 @@
                            "notes":  "KJ Foliage 2.1.0 업그레이드 및 리소스팩 잔디(packGrass) 기본 활성화"
                        },
     "patchNotes":  [
+                       {
+                           "version":  "1.12.26",
+                           "date":  "2027-01-02",
+                           "title":  "Undead Nights 제거 (Warband 우민 공성전 중심으로 정리)",
+                           "items":  [
+                                         "[Undead Nights 제거] 좀비 습격의 밤(14일 주기) 모드를 서버·클라이언트에서 완전히 제거했습니다. 기존 몬스터·보스(The Graveyard · Mutant Monsters · Variants\u0026Ventures · Friends\u0026Foes)와 Warband 우민 진영·공성전은 그대로 유지됩니다.",
+                                         "[통합 가이드 정리] dongari-guide 1.0.22+26.3 — 51개 항목으로 정리(Undead Nights 항목 제거 및 전투·방어 안내 문구를 Warband 중심으로 정비)."
+                                     ]
+                       },
                        {
                            "version":  "1.12.25",
                            "date":  "2027-01-02",
@@ -1277,24 +1286,6 @@
                      "desc":  "모드 구동을 위한 필수 핵심 라이브러리"
                  },
                  {
-                     "file":  "UndeadNights-3.0.0-Fabric-mc26.3.jar",
-                     "url":  "https://cdn.modrinth.com/data/g0mmcQV2/versions/KT2c3Zx4/UndeadNights-3.0.0-Fabric-mc26.3.jar",
-                     "size":  1436164,
-                     "category":  "기지방어 · 습격",
-                     "name":  "Undead Nights",
-                     "desc":  "14일마다 밤에 대규모 연합 습격(좀비·스켈레톤·약탈자·얼음술사·파괴수)",
-                     "keys":  [
-                                  "/undeadnights status|다음 습격까지 남은 일수 확인",
-                                  "/undeadnights spawn_horde|즉시 습격 소환 (OP)",
-                                  "/undeadnights horde_mobs remove_all|습격 몹 정리 (OP)"
-                              ],
-                     "guide":  [
-                                   "14일마다 밤이 되면 대규모 연합 습격(좀비·스켈레톤·약탈자·얼음술사·파괴수)이 우리 동네로 몰려옵니다.",
-                                   "습격의 밤에는 침대로 잠을 자서 넘길 수 없으며, 호드 좀비는 서로 목마를 타고 벽을 기어오릅니다.",
-                                   "벽 위쪽에 턱(처마)을 만들고 친구들과 함께 동네를 방어해 보세요!"
-                               ]
-                 },
-                 {
                      "file":  "xaerominimap-fabric-26.3-26.6.8.jar",
                      "url":  "https://cdn.modrinth.com/data/1bokaNcj/versions/p9LXA4V1/xaerominimap-fabric-26.3-26.6.8.jar",
                      "size":  2233172,
@@ -1886,9 +1877,9 @@
                                ]
                  },
                  {
-                     "file":  "dongari-guide-1.0.21+26.3.jar",
-                     "url":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.21+26.3.jar",
-                     "size":  187688,
+                     "file":  "dongari-guide-1.0.22+26.3.jar",
+                     "url":  "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.22%2B26.3.jar",
+                     "size":  188973,
                      "category":  "편의 · 최적화",
                      "name":  "동아리 통합 가이드 (안내 마을)",
                      "desc":  "F8/모험서로 여는 초보자 중심 한국어 통합 가이드(핵심 7가지 · 초반→중반→후반→자동 정렬), 키 충돌 정리(v6: Punchy!/Immersive Eating) 및 안내 마을 모드",
