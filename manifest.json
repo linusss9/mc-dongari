@@ -1,6 +1,6 @@
 {
   "appName": "마크동아리",
-  "packVersion": "1.12.28",
+  "packVersion": "1.12.29",
   "minecraftVersion": "26.3",
   "fabricLoader": "0.20.1",
   "profileId": "mc-dongari-26-3",
@@ -17,6 +17,18 @@
     "notes": "KJ Foliage 2.1.0 업그레이드 및 리소스팩 잔디(packGrass) 기본 활성화"
   },
   "patchNotes": [
+    {
+      "version": "1.12.29",
+      "date": "2027-01-02",
+      "title": "보스 레이드 · 파티 · 무기 교체 단축키 자동 정리 (v7)",
+      "items": [
+        "BackSlot 무기 교체 G(등) / R(허리띠) 충돌 해소: OPAC 파티 빠른 열기를 ,(쉼표)로 자동 이동",
+        "Boss Checklist 보스 처치 도감 열기 키를 .(마침표)로 자동 지정 (M 월드맵 옆 한 줄 배치)",
+        "OPAC 전체 메뉴 키를 =(등호)로 이동해 신규 설치 환경의 Immersive Eating(') 충돌까지 예방",
+        "AFK Cinematics 설정 열기(J)를 미지정으로 정리해 Villager 진행도(J) 충돌 해소",
+        "동아리 통합 가이드 1.0.25 갱신 (단축키 안내 동기화, 기존 월드·설정 보존)"
+      ]
+    },
     {
       "version": "1.12.28",
       "date": "2027-01-02",
@@ -1887,12 +1899,12 @@
       ]
     },
     {
-      "file": "dongari-guide-1.0.24+26.3.jar",
-      "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.24+26.3.jar",
-      "size": 192555,
+      "file": "dongari-guide-1.0.25+26.3.jar",
+      "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/mods/dongari-guide-1.0.25+26.3.jar",
+      "size": 192858,
       "category": "편의 · 최적화",
       "name": "동아리 통합 가이드 (안내 마을)",
-      "desc": "F8/모험서로 여는 초보자 중심 한국어 통합 가이드(핵심 7가지 · 초반→중반→후반→자동 정렬), 키 충돌 정리(v6: Punchy!/Immersive Eating) 및 안내 마을 모드",
+      "desc": "F8/모험서로 여는 초보자 중심 한국어 통합 가이드(핵심 7가지 · 초반→중반→후반→자동 정렬), 키 충돌 정리(v7: 무기 교체 G/R · 파티 , · 보스 도감 .) 및 안내 마을 모드",
       "keys": [
         "F8|통합 인게임 가이드 열기 (어느 차원에서든 가능)"
       ],
@@ -2439,7 +2451,8 @@
       "name": "Open Parties and Claims (파티 결성 · 미니맵 공유)",
       "desc": "친구들과 파티를 맺어 Xaero 미니맵·월드맵 실시간 위치 공유와 동맹 관리를 지원합니다. (땅 클레임 보호는 기본 OFF)",
       "keys": [
-        "조작키 설정에서 지정|파티 및 설정 메뉴 열기",
+        ", (쉼표)|파티 화면 열기 (G 무기 교체 충돌 해소)",
+        "=|OPAC 전체 메뉴 열기",
         "/openpac-parties|명령어로 파티 생성·초대·관리"
       ],
       "guide": [
@@ -2470,7 +2483,7 @@
       "name": "Boss Checklist (보스 처치 도감)",
       "desc": "서버의 보스 목록과 처치 현황·스폰 조건·드롭 아이템을 한눈에 확인할 수 있는 체크리스트 도감입니다.",
       "keys": [
-        "조작키 설정에서 지정|보스 체크리스트 열기"
+        ". (마침표)|보스 체크리스트 열기"
       ],
       "guide": [
         "친구들과 다음 레이드 목표 보스를 정하고 클리어 현황을 추적할 수 있습니다."
