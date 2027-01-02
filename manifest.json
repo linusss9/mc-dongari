@@ -10,11 +10,11 @@
   "serverAddress": "lr-regardless.tun.ply.gg",
   "remoteManifestUrl": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/manifest.json",
   "launcherUpdate": {
-    "version": "1.2.11",
+    "version": "1.2.12",
     "url": "https://raw.githubusercontent.com/linusss9/mc-dongari/main/bin/McDongariLauncher.exe",
-    "size": 486400,
-    "sha256": "8bb906c279995e4d63a089c86c0e732b979b284794338d331063bf76263cbf56",
-    "notes": "KJ Foliage 2.1.0 업그레이드 및 리소스팩 잔디(packGrass) 기본 활성화"
+    "size": 446976,
+    "sha256": "902f6bad4be9012d3d690851f6e98dfeafed74a5e3764433c1b3bcc448f98a9a",
+    "notes": "모든 퀵 프리셋 기본 셰이더를 Bliss(저사양 셰이더 끔) · 텍스처를 Ashen 16x로 통일"
   },
   "patchNotes": [
     {
